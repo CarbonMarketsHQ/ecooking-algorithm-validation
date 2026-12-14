@@ -1,7 +1,7 @@
-"""Decide which cases apply to an implementation, from its methodology version and declarations.
+"""Decide which cases apply to an implementation.
 
-A case is in scope when the declared methodology version is among the versions the case
-applies to. An in-scope case is:
+A case is in scope when its methodology and version match the declarations file and its
+vector's layer is among the layers under test. An in-scope case is:
 
 - applicable when every declaration the case assumes equals the developer's declared value,
   or the value the vector settles for that version where it settles one;
@@ -39,12 +39,33 @@ class Mismatch:
 
 
 @dataclass(frozen=True)
+class Scope:
+    """What the run covers: one methodology version, and one or both layers."""
+
+    methodology: str
+    version: str
+    layers: tuple[int, ...] = (1, 2)
+
+    def excludes(self, case: Case) -> str | None:
+        """Why the case is out of scope, or ``None`` when it is in scope."""
+        vector = case.vector
+        if vector.methodology != self.methodology:
+            return f"methodology {vector.methodology}, not {self.methodology}"
+        if self.version not in case.versions:
+            return f"applies to version {', '.join(case.versions)} only"
+        if vector.layer not in self.layers:
+            return f"layer {vector.layer}, outside the layers under test"
+        return None
+
+
+@dataclass(frozen=True)
 class Selection:
     """Why a case does or does not run."""
 
     applicability: Applicability
     mismatches: list[Mismatch] = field(default_factory=list)
     undeclared: list[str] = field(default_factory=list)
+    out_of_scope_because: str | None = None
 
 
 def values_equal(a: Any, b: Any) -> bool:
@@ -56,13 +77,15 @@ def values_equal(a: Any, b: Any) -> bool:
     return type(a) is type(b) and bool(a == b)
 
 
-def select(case: Case, version: str, declared: JSONObject) -> Selection:
-    """Classify one case for a methodology version and a set of declared values.
+def select(case: Case, scope: Scope, declared: JSONObject) -> Selection:
+    """Classify one case for a scope and a set of declared values.
 
     A declared value of ``None`` counts as not declared.
     """
-    if version not in case.versions:
-        return Selection("out-of-scope")
+    reason = scope.excludes(case)
+    if reason is not None:
+        return Selection("out-of-scope", out_of_scope_because=reason)
+    version = scope.version
     mismatches: list[Mismatch] = []
     undeclared: list[str] = []
     for name, case_value in case.declared.items():

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import datetime
 import hashlib
 import json
 import subprocess
@@ -182,9 +183,33 @@ def _declarations(raw: list[JSONObject]) -> dict[str, Declaration]:
     return result
 
 
+def as_json_data(value: Any) -> Any:
+    """YAML data as JSON would carry it: mapping keys as strings, dates as ISO 8601 strings.
+
+    A vector can validate against the schema and still hold an unquoted date or a numeric
+    key (``2025: 0.66``) that YAML reads as a date or an integer. An engine receives JSON, so
+    the runner compares against the JSON form.
+    """
+    if isinstance(value, dict):
+        return {_json_key(k): as_json_data(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [as_json_data(v) for v in value]
+    if isinstance(value, datetime.date):
+        return value.isoformat()
+    return value
+
+
+def _json_key(key: Any) -> str:
+    if isinstance(key, bool) or key is None:
+        return json.dumps(key)
+    if isinstance(key, datetime.date):
+        return key.isoformat()
+    return str(key)
+
+
 def _load_vector(path: Path, schema: JSONObject) -> Vector:
     try:
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+        raw = as_json_data(yaml.safe_load(path.read_text(encoding="utf-8")))
     except (OSError, yaml.YAMLError) as err:
         raise SuiteError(f"cannot read {path.name}: {err}") from err
     try:

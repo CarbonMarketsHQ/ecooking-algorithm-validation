@@ -37,6 +37,13 @@ def test_report_validates(suite: Suite, witnessed_report: dict[str, Any]) -> Non
         pytest.param(lambda r: r["results"][0].update(verdict="unknown"), id="bad verdict"),
         pytest.param(lambda r: r["counts"]["by_verdict"].pop("undeclared"), id="count missing"),
         pytest.param(lambda r: r.update(extra=1), id="unknown key"),
+        pytest.param(lambda r: r.pop("scope"), id="no scope"),
+        pytest.param(lambda r: r["scope"].update(layers=[3]), id="unknown layer"),
+        pytest.param(lambda r: r["results"][0].update(verdict="out-of-scope"), id="out of scope without reason"),
+        pytest.param(
+            lambda r: r["results"][0].update(verdict="out-of-scope", out_of_scope_because="layer 1", output={}),
+            id="out of scope with output",
+        ),
     ],
 )
 def test_report_schema_rejects_bad_reports(suite: Suite, witnessed_report: dict[str, Any], spoil: Any) -> None:
@@ -75,6 +82,10 @@ def test_markdown_summary(witnessed_report: dict[str, Any]) -> None:
     text = render(witnessed_report)
     assert text.startswith("# Conformance report: runner-test 0.0.0")
     assert "| Mode | witnessed |" in text
+    assert (
+        "| Layers under test | 1 (raw telemetry to device energy) and 2 (device energy to emission reductions) |"
+        in text
+    )
     assert "## Cases that did not pass" in text
     assert "### L1-01a (L1-01 v1.0.0): failed" in text
     assert "Matches the known error: All readings summed without a ceiling check" in text

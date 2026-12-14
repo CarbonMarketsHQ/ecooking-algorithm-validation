@@ -14,12 +14,13 @@ from ecooking_validation import RUNNER_NAME, __version__
 from ecooking_validation.adapters import Adapter, AdapterError
 from ecooking_validation.compare import compare, json_safe, known_errors, verdict_for
 from ecooking_validation.declarations import DeclarationsFile, declaration_warnings
-from ecooking_validation.selection import select
+from ecooking_validation.selection import Scope, select
 from ecooking_validation.suite import REPORT_SCHEMA, Case, JSONObject, Suite
 
 Mode = Literal["self-test", "witnessed"]
 
-VERDICTS = ("passed", "failed", "missing", "error", "not-applicable", "undeclared")
+VERDICTS = ("passed", "failed", "missing", "error", "not-applicable", "undeclared", "out-of-scope")
+LAYERS = (1, 2)
 STATUSES = ("fixed", "declared", "proposal")
 FAILING = ("failed", "missing")
 REPORT_FORMAT = "1.0"
@@ -30,23 +31,28 @@ class ReportError(Exception):
 
 
 def _shows_expected(mode: Mode, verdict: str) -> bool:
-    # Witnessed mode follows NIST ACVP: expected values are disclosed only for failing cases.
+    # Out-of-scope cases are not part of the run. Otherwise witnessed mode follows NIST ACVP:
+    # expected values are disclosed only for failing cases.
+    if verdict == "out-of-scope":
+        return False
     return mode == "self-test" or verdict in FAILING
 
 
-def run_case(case: Case, version: str, declared: JSONObject, adapter: Adapter, mode: Mode) -> JSONObject | None:
-    """The result of one case, or ``None`` when the case is out of scope for ``version``."""
-    selection = select(case, version, declared)
-    if selection.applicability == "out-of-scope":
-        return None
+def run_case(case: Case, scope: Scope, declared: JSONObject, adapter: Adapter, mode: Mode) -> JSONObject:
+    """The result of one case. The adapter is called only when the case is applicable."""
+    selection = select(case, scope, declared)
     result: JSONObject = {
         "case_id": case.case_id,
         "vector_id": case.vector.vector_id,
         "vector_version": case.vector.version,
+        "layer": case.vector.layer,
         "status": case.status,
         "declared": case.declared,
     }
-    if selection.applicability == "not-applicable":
+    if selection.applicability == "out-of-scope":
+        result["verdict"] = "out-of-scope"
+        result["out_of_scope_because"] = selection.out_of_scope_because
+    elif selection.applicability == "not-applicable":
         result["verdict"] = "not-applicable"
         result["not_applicable_because"] = [m.as_json() for m in selection.mismatches]
         if selection.undeclared:
@@ -72,7 +78,7 @@ def run_case(case: Case, version: str, declared: JSONObject, adapter: Adapter, m
                 if named:
                     result["known_errors"] = named
     if _shows_expected(mode, result["verdict"]):
-        result["expected"] = case.expected
+        result["expected"] = json_safe(case.expected)
     return result
 
 
@@ -83,7 +89,8 @@ def _counts(results: list[JSONObject]) -> JSONObject:
         by_verdict[result["verdict"]] += 1
         by_status[result["status"]]["total"] += 1
         by_status[result["status"]][result["verdict"]] += 1
-    return {"total": len(results), "by_verdict": by_verdict, "by_status": by_status}
+    in_scope = len(results) - by_verdict["out-of-scope"]
+    return {"total": len(results), "in_scope": in_scope, "by_verdict": by_verdict, "by_status": by_status}
 
 
 def _not_tested(results: list[JSONObject]) -> list[JSONObject]:
@@ -128,27 +135,25 @@ def run_suite(
     declarations: DeclarationsFile,
     adapter: Adapter,
     mode: Mode = "self-test",
+    layers: tuple[int, ...] = LAYERS,
     clock: Callable[[], str] = _now,
 ) -> JSONObject:
-    """Run every in-scope case and return the conformance report."""
+    """Run every in-scope case and return the conformance report.
+
+    ``layers`` limits the run to layer 1 (raw telemetry to device energy), layer 2 (device
+    energy to emission reductions) or both, for systems that split the two steps between
+    components. Cases of other layers are out of scope and do not count as failures.
+    """
     generated_at = clock()
     version = declarations.methodology_version
+    scope = Scope(declarations.methodology_name, version, tuple(sorted(set(layers))))
     warnings = declaration_warnings(suite, declarations)
-    results: list[JSONObject] = []
-    out_of_scope: list[JSONObject] = []
-    for case in suite.cases:
-        if case.vector.methodology != declarations.methodology_name:
-            out_of_scope.append({"case_id": case.case_id, "reason": f"methodology {case.vector.methodology}"})
-            continue
-        result = run_case(case, version, declarations.values, adapter, mode)
-        if result is None:
-            out_of_scope.append(
-                {"case_id": case.case_id, "reason": f"applies to version {', '.join(case.versions)} only"}
-            )
-        else:
-            results.append(result)
-    if not results:
-        warnings.append(f"no case applies to methodology {declarations.methodology_name} version {version}")
+    results = [run_case(case, scope, declarations.values, adapter, mode) for case in suite.cases]
+    if all(r["verdict"] == "out-of-scope" for r in results):
+        layer_text = " and ".join(str(n) for n in scope.layers)
+        warnings.append(
+            f"no case applies to methodology {declarations.methodology_name} version {version} in layer {layer_text}"
+        )
     return {
         "report_format": REPORT_FORMAT,
         "suite": suite.info().as_json(),
@@ -159,6 +164,7 @@ def run_suite(
             "build_hash": declarations.implementation["build_hash"],
         },
         "methodology": {"name": declarations.methodology_name, "version": version},
+        "scope": {"layers": list(scope.layers)},
         "declarations": {
             "file": declarations.path.name,
             "sha256": declarations.sha256,
@@ -169,7 +175,6 @@ def run_suite(
         "generated_at": generated_at,
         "counts": _counts(results),
         "results": results,
-        "out_of_scope": out_of_scope,
         "undeclared": _undeclared(results),
         "not_tested": _not_tested(results),
         "warnings": warnings,
@@ -201,6 +206,8 @@ def write_report(report: JSONObject, suite: Suite, path: Path | None) -> str:
 
 
 def exit_status(report: JSONObject) -> int:
-    """0 when every applicable case passed and nothing was left undeclared, otherwise 1."""
+    """0 when every applicable case passed and nothing was left undeclared, otherwise 1.
+
+    Cases that are not applicable or out of scope do not affect the status."""
     counts: dict[str, Any] = report["counts"]["by_verdict"]
     return 1 if any(counts[v] for v in ("failed", "missing", "error", "undeclared")) else 0

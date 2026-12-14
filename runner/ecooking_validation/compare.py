@@ -38,7 +38,7 @@ class Difference:
     def as_json(self, show_expected: bool) -> JSONObject:
         item: JSONObject = {"path": self.path, "kind": self.kind}
         if show_expected:
-            item["expected"] = self.expected
+            item["expected"] = json_safe(self.expected)
         if self.kind != "missing":
             item["got"] = json_safe(self.got)
         return item

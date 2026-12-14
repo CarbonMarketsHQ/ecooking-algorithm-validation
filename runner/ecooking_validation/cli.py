@@ -15,6 +15,7 @@ from ecooking_validation.declarations import DeclarationsError, load_declaration
 from ecooking_validation.export import ExportError, export
 from ecooking_validation.report_md import render
 from ecooking_validation.run import (
+    LAYERS,
     Mode,
     ReportError,
     exit_status,
@@ -50,14 +51,15 @@ def _cmd_run(args: argparse.Namespace) -> int:
     suite = _suite(args)
     declarations = load_declarations(Path(args.declarations), suite)
     adapter = load_adapter(args.adapter, timeout=args.timeout)
-    report = run_suite(suite, declarations, adapter, mode=cast(Mode, args.mode))
+    layers = (args.layer,) if args.layer is not None else LAYERS
+    report = run_suite(suite, declarations, adapter, mode=cast(Mode, args.mode), layers=layers)
     out = Path(args.out) if args.out else None
     text = write_report(report, suite, out)
     if out is None:
         sys.stdout.write(text)
     counts = report["counts"]["by_verdict"]
     summary = ", ".join(f"{counts[v]} {v}" for v in counts)
-    print(f"{report['counts']['total']} cases in scope: {summary}", file=sys.stderr)
+    print(f"{report['counts']['in_scope']} cases in scope: {summary}", file=sys.stderr)
     for warning in report["warnings"]:
         print(f"warning: {warning}", file=sys.stderr)
     return exit_status(report)
@@ -107,6 +109,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--declarations", required=True, metavar="FILE", help="declarations file, JSON or YAML")
     p.add_argument("--adapter", required=True, metavar="ADAPTER", help="cmd:<shell command> or py:<module>:<function>")
     p.add_argument("--mode", choices=["self-test", "witnessed"], default="self-test")
+    p.add_argument(
+        "--layer",
+        type=int,
+        choices=LAYERS,
+        help="run only layer 1 (telemetry to device energy) or layer 2 (energy to emission reductions)",
+    )
     p.add_argument("--out", metavar="FILE", help="report file (default: standard output)")
     p.add_argument("--timeout", type=float, default=60.0, metavar="SECONDS", help="per case, for cmd adapters")
     p.set_defaults(handler=_cmd_run)

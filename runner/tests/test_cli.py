@@ -135,3 +135,16 @@ def test_report_rejects_a_file_that_is_not_a_report(tmp_path: Path, capsys: pyte
     path.write_text(json.dumps({"results": []}))
     assert main(["report", str(path)]) == 2
     assert "is not a conformance report" in capsys.readouterr().err
+
+
+def test_run_one_layer(write_declarations: WriteDeclarations, export_dir: Path, tmp_path: Path) -> None:
+    declarations = write_declarations("2.0", TYPICAL_2_0)
+    report_path = tmp_path / "layer-2.json"
+    adapter = f'cmd:"{sys.executable}" "{TESTS_DIR / "echo_adapter.py"}" "{export_dir}"'
+    args = ["run", "--suite", str(REPO_ROOT), "--declarations", str(declarations), "--adapter", adapter]
+    assert main([*args, "--layer", "2", "--out", str(report_path)]) == 0
+    report = json.loads(report_path.read_text())
+    assert report["scope"] == {"layers": [2]}
+    assert {r["verdict"] for r in report["results"] if r["layer"] == 1} == {"out-of-scope"}
+    with pytest.raises(SystemExit):
+        main([*args, "--layer", "3"])

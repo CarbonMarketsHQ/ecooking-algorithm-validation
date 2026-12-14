@@ -14,11 +14,14 @@ import pytest
 from ecooking_validation.adapters import CommandAdapter, PythonAdapter, load_adapter
 from ecooking_validation.compare import known_errors
 from ecooking_validation.run import exit_status, run_case, run_suite, validate_report
+from ecooking_validation.selection import Scope
 from ecooking_validation.suite import Case, Suite
 
 from conftest import TESTS_DIR, TYPICAL_2_0, LoadDeclarations, WriteDeclarations
 from echo_adapter import adapt
 from wrong_adapters import spoil
+
+V20 = Scope("MECD", "2.0")
 
 
 def contains_number(value: Any) -> bool:
@@ -45,7 +48,7 @@ def test_echo_passes_every_case_under_its_own_declarations(suite: Suite, version
     for case in suite.cases:
         if version not in case.versions:
             continue
-        result = run_case(case, version, case.declared, echo, "self-test")
+        result = run_case(case, Scope("MECD", version), case.declared, echo, "self-test")
         assert result is not None
         assert result["verdict"] == "passed", result
         ran += 1
@@ -59,7 +62,7 @@ def test_echo_passes_every_applicable_case(suite: Suite, declarations_for: LoadD
     counts = report["counts"]["by_verdict"]
     assert counts["passed"] > 0
     assert counts["failed"] == counts["missing"] == counts["error"] == counts["undeclared"] == 0
-    assert counts["passed"] + counts["not-applicable"] == report["counts"]["total"]
+    assert counts["passed"] + counts["not-applicable"] == report["counts"]["in_scope"]
     assert exit_status(report) == 0
 
 
@@ -77,7 +80,7 @@ def test_plus_one_fails_every_case_with_a_number(suite: Suite, declarations_for:
     validate_report(report, suite)
     cases = {c.case_id: c for c in suite.cases}
     for result in report["results"]:
-        if result["verdict"] == "not-applicable":
+        if result["verdict"] in ("not-applicable", "out-of-scope"):
             continue
         if contains_number(cases[result["case_id"]].expected):
             assert result["verdict"] == "failed", result["case_id"]
@@ -108,7 +111,7 @@ def test_every_known_error_is_named(suite: Suite, version: str) -> None:
             continue
         detect = case.detects[index]
         adapter = PythonAdapter("spoiled", returning(spoil(case.expected, detect.output)))
-        result = run_case(case, version, case.declared, adapter, "self-test")
+        result = run_case(case, Scope("MECD", version), case.declared, adapter, "self-test")
         assert result is not None
         assert result["verdict"] in ("failed", "missing"), (case.case_id, detect.error)
         assert detect.error in result["known_errors"], (case.case_id, detect.error)
@@ -156,7 +159,7 @@ def test_adapter_crash_is_an_error(suite: Suite, declarations_for: LoadDeclarati
 )
 def test_broken_command_is_an_error(suite: Suite, command: str, message: str) -> None:
     case = next(c for c in suite.cases if c.case_id == "L2-01a")
-    result = run_case(case, "2.0", {}, CommandAdapter(command), "self-test")
+    result = run_case(case, V20, {}, CommandAdapter(command), "self-test")
     assert result is not None
     assert result["verdict"] == "error"
     assert message in result["error"]
@@ -164,7 +167,7 @@ def test_broken_command_is_an_error(suite: Suite, command: str, message: str) ->
 
 def test_command_timeout_is_an_error(suite: Suite) -> None:
     case = next(c for c in suite.cases if c.case_id == "L2-01a")
-    result = run_case(case, "2.0", {}, CommandAdapter("sleep 5", timeout=0.2), "self-test")
+    result = run_case(case, V20, {}, CommandAdapter("sleep 5", timeout=0.2), "self-test")
     assert result is not None
     assert result["verdict"] == "error"
     assert "timed out" in result["error"]
@@ -173,7 +176,7 @@ def test_command_timeout_is_an_error(suite: Suite) -> None:
 def test_nan_output_fails_and_report_stays_strict_json(suite: Suite) -> None:
     case = next(c for c in suite.cases if c.case_id == "L2-05e")
     output = {**case.expected, "BE_unc_t": float("nan")}
-    result = run_case(case, "2.1", case.declared, PythonAdapter("nan", returning(output)), "self-test")
+    result = run_case(case, Scope("MECD", "2.1"), case.declared, PythonAdapter("nan", returning(output)), "self-test")
     assert result is not None
     assert result["verdict"] == "failed"
     assert result["output"]["BE_unc_t"] == "NaN"
@@ -202,7 +205,9 @@ def test_witnessed_mode_hides_expected_values_for_passing_cases(
 def test_self_test_mode_shows_expected_values_for_every_case(suite: Suite, declarations_for: LoadDeclarations) -> None:
     report = run_suite(suite, declarations_for("2.0", TYPICAL_2_0), load_adapter("py:echo_adapter:adapt"))
     assert report["mode"] == "self-test"
-    assert all("expected" in r for r in report["results"])
+    in_scope = [r for r in report["results"] if r["verdict"] != "out-of-scope"]
+    assert in_scope
+    assert all("expected" in r for r in in_scope)
 
 
 @pytest.mark.usefixtures("expected_env")
@@ -226,7 +231,11 @@ def test_report_records_identity_counts_and_untested_options(
     assert report["generated_at"] == "2026-12-14T10:00:00Z"
     by_status = report["counts"]["by_status"]
     assert sum(s["total"] for s in by_status.values()) == report["counts"]["total"]
-    assert [o["case_id"] for o in report["out_of_scope"]] == ["L2-05e"]
+    out_of_scope = [r["case_id"] for r in report["results"] if r["verdict"] == "out-of-scope"]
+    assert out_of_scope == [c.case_id for c in suite.cases if "2.0" not in c.versions]
+    assert "L2-05e" in out_of_scope
+    assert report["counts"]["in_scope"] == report["counts"]["total"] - len(out_of_scope)
+    assert report["scope"] == {"layers": [1, 2]}
     untested = {(n["declaration"], n["option"]): n["cases"] for n in report["not_tested"]}
     assert untested[("cap_scope", "each household (§14.1.4(b))")] == ["L2-05d"]
     assert untested[("gap_fill", "no replacement (missing days add nothing)")] == ["L1-02b", "L1-05b"]
@@ -240,7 +249,9 @@ def test_undeclared_values_are_reported(suite: Suite, declarations_for: LoadDecl
     undeclared = {u["declaration"]: u["cases"] for u in report["undeclared"]}
     assert undeclared["ceiling_rule"] == ["L1-01a", "L1-01b"]
     assert "cap_in_method_2" not in undeclared  # settled for 2.1
-    fixed = [r for r in report["results"] if r["status"] == "fixed" and not r["declared"]]
+    fixed = [
+        r for r in report["results"] if r["status"] == "fixed" and not r["declared"] and r["verdict"] != "out-of-scope"
+    ]
     assert fixed
     assert all(r["verdict"] == "passed" for r in fixed)
     assert exit_status(report) == 1
@@ -250,6 +261,48 @@ def test_undeclared_values_are_reported(suite: Suite, declarations_for: LoadDecl
 def test_other_methodology_puts_every_case_out_of_scope(suite: Suite, declarations_for: LoadDeclarations) -> None:
     report = run_suite(suite, declarations_for("2.0", {}, methodology="RECH"), load_adapter("py:echo_adapter:adapt"))
     validate_report(report, suite)
-    assert report["results"] == []
-    assert len(report["out_of_scope"]) == len(suite.cases)
+    assert len(report["results"]) == len(suite.cases)
+    assert all(r["verdict"] == "out-of-scope" for r in report["results"])
+    assert report["counts"]["in_scope"] == 0
     assert any("no case applies" in w for w in report["warnings"])
+    assert exit_status(report) == 0
+
+
+def echo_layer_crash_other(layer: int) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """Echoes cases of one layer and raises on the other, like a component that handles one
+    step only. Test use only."""
+
+    def adapter(case: dict[str, Any]) -> dict[str, Any]:
+        if case["layer"] != layer:
+            raise RuntimeError(f"this component does not handle layer {case['layer']}")
+        return adapt(case)
+
+    return adapter
+
+
+@pytest.mark.usefixtures("expected_env")
+@pytest.mark.parametrize("layer", [1, 2])
+def test_layer_scope_runs_one_layer_only(suite: Suite, declarations_for: LoadDeclarations, layer: int) -> None:
+    adapter = PythonAdapter(f"layer{layer}", echo_layer_crash_other(layer))
+    declarations = declarations_for("2.0", TYPICAL_2_0)
+    report = run_suite(suite, declarations, adapter, layers=(layer,))
+    validate_report(report, suite)
+    assert report["scope"] == {"layers": [layer]}
+    versions = {c.case_id: c.versions for c in suite.cases}
+    for result in report["results"]:
+        if result["layer"] != layer:
+            assert result["verdict"] == "out-of-scope"
+            if "2.0" in versions[result["case_id"]]:
+                assert result["out_of_scope_because"] == f"layer {result['layer']}, outside the layers under test"
+            assert "expected" not in result
+        else:
+            assert result["verdict"] in ("passed", "not-applicable", "out-of-scope")
+    counts = report["counts"]["by_verdict"]
+    assert counts["error"] == 0
+    assert counts["passed"] > 0
+    assert counts["out-of-scope"] >= sum(1 for c in suite.cases if c.vector.layer != layer)
+    assert exit_status(report) == 0
+    # The same component run against both layers fails on the layer it does not handle.
+    both = run_suite(suite, declarations, adapter)
+    assert both["counts"]["by_verdict"]["error"] > 0
+    assert exit_status(both) == 1

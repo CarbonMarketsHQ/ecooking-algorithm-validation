@@ -49,11 +49,8 @@
     "declarations": {
       "type": "object",
       "description": "Declaration name to declared value. A value is compared with the value a case assumes: strings exactly, numbers by value. null means not declared.",
-      "propertyNames": {
-        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
-      },
       "additionalProperties": {
-        "type": ["string", "number", "boolean", "null"]
+        "description": "Usually a string or a number, as the cases write it. Any JSON value is accepted."
       }
     },
     "guide": {

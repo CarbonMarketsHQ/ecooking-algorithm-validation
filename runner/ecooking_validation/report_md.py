@@ -39,6 +39,8 @@ def _note(result: JSONObject) -> str:
         return "needs " + ", ".join(result["undeclared"])
     if verdict == "error":
         return str(result["error"])
+    if verdict == "out-of-scope":
+        return str(result["out_of_scope_because"])
     if verdict in ("failed", "missing"):
         keys = ", ".join(d["path"] for d in result["differences"])
         known = result.get("known_errors")
@@ -46,12 +48,19 @@ def _note(result: JSONObject) -> str:
     return ""
 
 
+_LAYER_NAMES = {1: "1 (raw telemetry to device energy)", 2: "2 (device energy to emission reductions)"}
+
+
+def _layers_line(report: JSONObject) -> str:
+    return " and ".join(_LAYER_NAMES.get(n, str(n)) for n in report["scope"]["layers"])
+
+
 def _out_of_scope_line(report: JSONObject) -> str:
-    n = len(report["out_of_scope"])
+    n = report["counts"]["by_verdict"]["out-of-scope"]
     if n == 0:
         return "Every case in the suite is in scope."
     verb = "case is" if n == 1 else "cases are"
-    return f"{n} {verb} out of scope for this methodology version and listed at the end."
+    return f"{n} {verb} out of scope for this methodology version or layer."
 
 
 def render(report: JSONObject) -> str:
@@ -67,6 +76,7 @@ def render(report: JSONObject) -> str:
             [
                 ["Implementation", f"{impl['name']} {impl['version']}, build {impl['build_hash']}"],
                 ["Methodology", f"{meth['name']} {meth['version']}"],
+                ["Layers under test", _layers_line(report)],
                 ["Mode", report["mode"]],
                 ["Run at (UTC)", report["generated_at"]],
                 ["Suite", _suite_line(report["suite"])],
@@ -79,7 +89,7 @@ def render(report: JSONObject) -> str:
         "",
         "## Summary",
         "",
-        f"{counts['by_verdict']['passed']} of {counts['total']} cases in scope passed. {_out_of_scope_line(report)}",
+        f"{counts['by_verdict']['passed']} of {counts['in_scope']} cases in scope passed. {_out_of_scope_line(report)}",
         "",
         *_table(["Verdict", "Cases"], [[v, counts["by_verdict"][v]] for v in VERDICTS]),
         "",
@@ -136,15 +146,10 @@ def render(report: JSONObject) -> str:
         lines += [""]
     lines += ["## All cases", ""]
     lines += _table(
-        ["Case", "Vector", "Status", "Verdict", "Note"],
+        ["Case", "Vector", "Layer", "Status", "Verdict", "Note"],
         [
-            [r["case_id"], f"{r['vector_id']} v{r['vector_version']}", r["status"], r["verdict"], _note(r)]
+            [r["case_id"], f"{r['vector_id']} v{r['vector_version']}", r["layer"], r["status"], r["verdict"], _note(r)]
             for r in report["results"]
         ],
     )
-    if report["out_of_scope"]:
-        lines += [
-            "",
-            "Out of scope: " + ", ".join(f"{o['case_id']} ({o['reason']})" for o in report["out_of_scope"]) + ".",
-        ]
     return "\n".join(lines) + "\n"
