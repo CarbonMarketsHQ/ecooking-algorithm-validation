@@ -1,0 +1,99 @@
+id: L2-10
+version: 1.0.0
+title: Ambition adjustment in a period that spans two vintages
+layer: 2
+basis: clause-derived
+tests: >-
+  The downward adjustment factor is applied to each vintage's uncertainty-adjusted baseline,
+  with the factor for that vintage under MECD v2.1 and with the one factor fixed for the
+  crediting period under MECD v2.0. The factor is applied once to each vintage and does not
+  compound, and the period's crediting baseline is the sum over its vintages.
+methodology: {name: MECD, versions: ["2.0", "2.1"], method: "all methods"}
+clauses:
+  - ref: MECD v2.0 §7.4.4.2, Eq. 15
+    text: "BE_adj,y = BE_unc,y × (1 − DAF_NetZero)"
+  - ref: MECD v2.0 parameter MECD 13
+    text: "It is applied as a fixed percentage reduction throughout the crediting period and does not compound mathematically. … Fixed for the crediting period."
+  - ref: MECD v2.1 parameter MECD 13
+    text: "It is applied as a fixed percentage reduction for the corresponding vintage and does not compound mathematically. … Applied to the corresponding vintage year."
+sources:
+  - id: MECD-2.0
+    locator: §7.4.4 and parameter table MECD 13
+  - id: MECD-2.1
+    locator: §7.4.4 and parameter table MECD 13
+parameters:
+  note: >-
+    Factor values are illustrative. A real activity takes them from Gold Standard's
+    Methodology Tool 05 for its host country and start date. The uncertainty-adjusted
+    baseline of each vintage is an input here, because vectors L2-05 and L2-08 test how it
+    is reached. The per-capita cap does not bind.
+  DAF_by_vintage: {"2026": 0.10, "2027": 0.12}
+  DAF_crediting_period: 0.10
+cases:
+  - id: L2-10a
+    status: fixed
+    applies_to: ["2.1"]
+    description: >-
+      A monitoring period from 1 October 2026 to 31 March 2027, with each vintage's
+      uncertainty-adjusted baseline given. Each vintage takes its own factor.
+    input:
+      period: {start: "2026-10-01", end: "2027-03-31"}
+      BE_unc_by_vintage_t: {"2026": 86.4, "2027": 57.6}
+    expected:
+      BE_adj_by_vintage_t: {"2026": 77.76, "2027": 50.688}
+      BE_adj_t: 128.448
+      BAU_t: 144.0
+      BE_t: 128.448
+      delta_t: 15.552
+    working:
+      - "BE_adj_2026 = 86.4 × (1 − 0.10) = 77.76"
+      - "BE_adj_2027 = 57.6 × (1 − 0.12) = 50.688"
+      - "BE_adj_t = 77.76 + 50.688 = 128.448"
+      - "BAU_t = 86.4 + 57.6 = 144.0"
+      - "BE_t = MIN(128.448, 144.0) = 128.448"
+      - "delta_t = 144.0 − 128.448 = 15.552"
+    detects:
+      - error: The first vintage's factor applied to the whole period
+        output: {BE_adj_t: 129.6}
+      - error: The last vintage's factor applied to the whole period
+        output: {BE_adj_t: 126.72}
+      - error: The two factors compounded for the second vintage
+        output: {BE_adj_by_vintage_t: {"2026": 77.76, "2027": 45.6192}, BE_adj_t: 123.3792}
+  - id: L2-10b
+    status: fixed
+    applies_to: ["2.0"]
+    description: >-
+      The same period and baselines under MECD v2.0. The factor fixed for the crediting
+      period applies to both vintages.
+    input:
+      period: {start: "2026-10-01", end: "2027-03-31"}
+      BE_unc_by_vintage_t: {"2026": 86.4, "2027": 57.6}
+    expected:
+      BE_adj_by_vintage_t: {"2026": 77.76, "2027": 51.84}
+      BE_adj_t: 129.6
+      BAU_t: 144.0
+      BE_t: 129.6
+      delta_t: 14.4
+    working:
+      - "BE_adj_2026 = 86.4 × (1 − 0.10) = 77.76"
+      - "BE_adj_2027 = 57.6 × (1 − 0.10) = 51.84"
+      - "BE_adj_t = 77.76 + 51.84 = 129.6"
+      - "BAU_t = 86.4 + 57.6 = 144.0"
+      - "BE_t = MIN(129.6, 144.0) = 129.6"
+      - "delta_t = 144.0 − 129.6 = 14.4"
+    detects:
+      - error: A factor for each vintage applied under v2.0
+        output: {BE_adj_t: 128.448}
+tolerance:
+  absolute: 0.000001
+  note: tCO2e.
+randomisation:
+  vary:
+    - start and end dates of the period, crossing one year boundary or none
+    - uncertainty-adjusted baseline of each vintage between 0 and 10,000 tCO2e
+    - factors between 0 and 0.3, equal or different between vintages
+  invariant: >-
+    Each vintage's adjusted baseline equals its uncertainty-adjusted baseline times one minus
+    the factor that applies to it, the period's adjusted baseline is the sum over vintages,
+    and no factor is applied twice.
+checklist_rows: [16, 17]
