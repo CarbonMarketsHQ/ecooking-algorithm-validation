@@ -6,7 +6,7 @@ basis: documented-failure
 tests: >-
   Energy recorded before a device was registered to its end user is excluded and reported,
   and energy from the registration date onwards is kept.
-methodology: {name: MECD, version: "2.0"}
+methodology: {name: MECD, versions: ["2.0", "2.1"]}
 clauses:
   - ref: MECD v2.0 §14.1.3(b)
     text: "Technology model/type (p) and Date of commissioning."
@@ -31,6 +31,7 @@ parameters:
   period: {start: "2024-08-22", end: "2024-08-27"}
 cases:
   - id: L1-04a
+    status: declared
     description: Three days of readings before registration and three days from registration.
     declared: {start_rule: "registration date of the end user, inclusive"}
     input:

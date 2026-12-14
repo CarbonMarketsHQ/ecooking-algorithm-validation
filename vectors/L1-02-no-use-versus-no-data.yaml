@@ -7,7 +7,7 @@ tests: >-
   A day on which the device reported and recorded zero use counts as available data. A day
   with no record counts as missing data. The gap rule is then applied to the missing days
   only, using the device's available days, zeros included.
-methodology: {name: MECD, version: "2.0"}
+methodology: {name: MECD, versions: ["2.0", "2.1"]}
 clauses:
   - ref: MECD v2.0 §14.4.3.1(a)
     text: "If the missing data constitutes less than 50% of the possible data for that device during the monitoring period, the activity developer may use the 25th percentile of the available tracked energy consumption for that specific device as a conservative replacement for the missing data."
@@ -43,6 +43,7 @@ parameters:
     - {date: "2024-03-10", kwh: 1.0}
 cases:
   - id: L1-02a
+    status: declared
     description: Two zero-use days and two days without a record, with the 25th-percentile replacement.
     declared: {gap_fill: "25th percentile", percentile_method: "linear interpolation between closest ranks (inclusive)", percentile_basis: "daily totals on days with a record, zeros included"}
     input: {}
@@ -70,6 +71,7 @@ cases:
       - error: Zero-use days treated as missing, so the gap is overstated and filled
         output: {days_with_data: 6, days_missing: 4, gap_share: 0.4, p25_kwh: 1.025, energy_credited_kwh: 11.1}
   - id: L1-02b
+    status: declared
     description: The same device without the optional replacement.
     declared: {gap_fill: "no replacement (missing days add nothing)"}
     input: {}

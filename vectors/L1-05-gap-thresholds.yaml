@@ -7,7 +7,7 @@ tests: >-
   A device missing less than half of its possible data stays in the calculation, with its
   gap filled from its own 25th percentile if the developer has declared that option. A
   device missing half or more is excluded for the period.
-methodology: {name: MECD, version: "2.0"}
+methodology: {name: MECD, versions: ["2.0", "2.1"]}
 clauses:
   - ref: MECD v2.0 §14.4.3.1(a)
     text: "If the missing data constitutes less than 50% of the possible data for that device during the monitoring period, the activity developer may use the 25th percentile of the available tracked energy consumption for that specific device as a conservative replacement for the missing data."
@@ -31,6 +31,7 @@ parameters:
     period. A null value means no record for those days.
 cases:
   - id: L1-05a
+    status: declared
     description: 49% missing, with the replacement declared.
     declared: {gap_fill: "25th percentile", possible_data_unit: "device-days"}
     input: {daily_kwh_runs: [[1.0, 25], [2.0, 26], [null, 49]]}
@@ -51,6 +52,7 @@ cases:
       - "energy_filled_kwh = 49 × 1.0 = 49.0"
       - "energy_credited_kwh = 77.0 + 49.0 = 126.0"
   - id: L1-05b
+    status: declared
     description: 49% missing, without the replacement.
     declared: {gap_fill: "no replacement (missing days add nothing)", possible_data_unit: "device-days"}
     input: {daily_kwh_runs: [[1.0, 25], [2.0, 26], [null, 49]]}
@@ -67,6 +69,7 @@ cases:
       - "gap_share = 49 ÷ 100 = 0.49"
       - "energy_credited_kwh = 25 × 1.0 + 26 × 2.0 = 77.0"
   - id: L1-05c
+    status: declared
     description: Exactly 50% missing.
     declared: {gap_fill: "25th percentile", possible_data_unit: "device-days"}
     input: {daily_kwh_runs: [[1.0, 25], [2.0, 25], [null, 50]]}
@@ -85,6 +88,7 @@ cases:
       - error: Threshold applied as greater than 50% instead of 50% or more
         output: {gap_treatment: fill, energy_credited_kwh: 125.0, included: true}
   - id: L1-05d
+    status: declared
     description: 51% missing.
     declared: {gap_fill: "25th percentile", possible_data_unit: "device-days"}
     input: {daily_kwh_runs: [[1.0, 24], [2.0, 25], [null, 51]]}

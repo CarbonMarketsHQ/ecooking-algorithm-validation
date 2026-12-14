@@ -6,7 +6,7 @@ basis: clause-derived
 tests: >-
   The replacement value for missing days follows the percentile method the developer has
   declared. Three common methods give three different answers on the same small dataset.
-methodology: {name: MECD, version: "2.0"}
+methodology: {name: MECD, versions: ["2.0", "2.1"]}
 clauses:
   - ref: MECD v2.0 §14.4.3.1(a)
     text: "the activity developer may use the 25th percentile of the available tracked energy consumption for that specific device as a conservative replacement for the missing data."
@@ -29,6 +29,7 @@ parameters:
   input_format: daily_kwh lists one value per day from the first day of the period. null means no record.
 cases:
   - id: L1-06a
+    status: declared
     description: Inclusive linear interpolation.
     declared: {percentile_method: "linear interpolation between closest ranks (inclusive), as Excel PERCENTILE.INC", percentile_basis: "daily totals on days with a record"}
     input: {}
@@ -42,6 +43,7 @@ cases:
       - "energy_filled_kwh = 4 × 0.85 = 3.4"
       - "energy_credited_kwh = 8.3 + 3.4 = 11.7"
   - id: L1-06b
+    status: declared
     description: Exclusive interpolation.
     declared: {percentile_method: "exclusive interpolation, as Excel PERCENTILE.EXC", percentile_basis: "daily totals on days with a record"}
     input: {}
@@ -52,6 +54,7 @@ cases:
       - "energy_filled_kwh = 4 × 0.725 = 2.9"
       - "energy_credited_kwh = 8.3 + 2.9 = 11.2"
   - id: L1-06c
+    status: declared
     description: Nearest rank.
     declared: {percentile_method: "nearest rank (the smallest value with at least 25% of values at or below it)", percentile_basis: "daily totals on days with a record"}
     input: {}

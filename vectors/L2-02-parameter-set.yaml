@@ -6,7 +6,7 @@ basis: documented-failure
 tests: >-
   Activity emissions from electricity use the grid factor and grid losses in the parameter
   set supplied for the period, and the result names the values it used.
-methodology: {name: MECD, version: "2.0", method: "all methods, electric devices"}
+methodology: {name: MECD, versions: ["2.0", "2.1"], method: "all methods, electric devices"}
 clauses:
   - ref: MECD v2.0 §8.4.4, Eq. 24
     text: "AE_elec,y = Σ_d EG_p,d,y,adj × EF_el,y × (1 + TDL_y)"
@@ -27,6 +27,7 @@ parameters:
   devices_mwh: {D-0801: 0.300, D-0802: 0.450, D-0803: 0.250}
 cases:
   - id: L2-02a
+    status: fixed
     description: Three devices, maximum permissible error below 2.5%.
     input: {}
     expected:

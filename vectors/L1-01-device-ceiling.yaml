@@ -7,7 +7,7 @@ tests: >-
   A reading that exceeds what the device could physically draw is flagged and kept out of
   the device's energy total, a reading exactly at the limit is kept, and the share of
   flagged readings is compared with the declared investigation threshold.
-methodology: {name: MECD, version: "2.0"}
+methodology: {name: MECD, versions: ["2.0", "2.1"]}
 clauses:
   - ref: MECD v2.0 §14.4.2.1
     text: "The CTEC data management system shall include automated checks to identify outliers, errors, or potential tampering."
@@ -40,6 +40,7 @@ parameters:
   device_max_power_w: 2000
 cases:
   - id: L1-01a
+    status: declared
     description: One hourly reading above the ceiling.
     declared: {hourly_ceiling_wh: 2000, ceiling_rule: "greater than the ceiling"}
     input:
@@ -58,6 +59,7 @@ cases:
       - error: All readings summed without a ceiling check
         output: {energy_recorded_kwh: 6.200}
   - id: L1-01b
+    status: declared
     description: One hourly reading exactly at the ceiling, which a full hour at maximum power produces.
     declared: {hourly_ceiling_wh: 2000, ceiling_rule: "greater than the ceiling"}
     input:
@@ -76,6 +78,7 @@ cases:
       - error: Readings equal to the ceiling removed, contrary to the declared rule
         output: {energy_recorded_kwh: 4.050, readings_used: 5}
   - id: L1-01c
+    status: declared
     description: Only daily totals reach the calculation, and one day exceeds the daily ceiling.
     declared: {daily_ceiling_kwh: 48, flagged_day_treatment: "treated as missing data, so the gap rule applies"}
     input:
@@ -97,6 +100,7 @@ cases:
       - error: Flagged day counted as zero use instead of missing data
         output: {energy_recorded_kwh: 10.1, days_with_data: 5, days_missing: 0}
   - id: L1-01d
+    status: declared
     description: Flagged readings above the investigation threshold.
     declared: {investigation_threshold: "share of flagged readings greater than 1%"}
     input: {readings_in_period: 1000, readings_flagged: 12}
@@ -105,6 +109,7 @@ cases:
       - "flagged_share = 12 ÷ 1000 = 0.012"
       - "0.012 is greater than 0.01, so investigation is required."
   - id: L1-01e
+    status: declared
     description: Flagged readings exactly at the investigation threshold.
     declared: {investigation_threshold: "share of flagged readings greater than 1%"}
     input: {readings_in_period: 1000, readings_flagged: 10}

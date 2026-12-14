@@ -7,7 +7,7 @@ tests: >-
   The Layer 1 results for four devices, one gap-filled and one excluded, run through every
   Method 2 step to net emission reductions, with each intermediate value reported as
   §7.7.1 requires.
-methodology: {name: MECD, version: "2.0", method: "Method 2 (CCT), electric devices"}
+methodology: {name: MECD, versions: ["2.0", "2.1"], method: "Method 2 (CCT), electric devices"}
 clauses:
   - ref: MECD v2.0 Eqs. 2, 9, 11, 13, 15 to 19, 24, 28 to 30
     text: "As quoted in vectors L2-01 to L2-06."
@@ -19,6 +19,7 @@ sources:
 declarations:
   - name: cap_in_method_2
     meaning: As in L2-05.
+    settled: {"2.1": "applies (§7.4.2.1)"}
   - name: users_count
     meaning: Devices counted when N_users is derived from operational devices.
     options: ["devices included in the calculation", "all operational devices"]
@@ -44,6 +45,7 @@ parameters:
   cohort: {devices: 4, commissioned: "2025-03-01", durable: true}
 cases:
   - id: L2-09a
+    status: declared
     description: Four devices, cap not binding, 2% default leakage.
     declared: {cap_in_method_2: "applies (§7.4.2.1)", users_count: "devices included in the calculation", leakage_option: "2% default (MECD v2.0 Option 2)"}
     input: {}

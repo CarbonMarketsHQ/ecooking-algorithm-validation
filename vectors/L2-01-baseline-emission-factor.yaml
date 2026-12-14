@@ -7,7 +7,7 @@ tests: >-
   The baseline emission factor is computed from each fuel's own share and factors, matched
   by fuel name rather than by position, and a fuel mix whose shares do not sum to one is
   rejected.
-methodology: {name: MECD, version: "2.0", method: "Methods 2 and 3"}
+methodology: {name: MECD, versions: ["2.0", "2.1"], method: "Methods 2 and 3"}
 clauses:
   - ref: MECD v2.0 §7.3.7.3, Eq. 2
     text: "EF_b,input = Σ_i,j (Prop_i,j × (EF_b,i,CO2 × fNRB_i,y + EF_b,i,non-CO2 + UEF_b,i))"
@@ -34,6 +34,7 @@ parameters:
   units: {EF_CO2: tCO2/TJ, EF_nonCO2: tCO2e/TJ, UEF: tCO2e/TJ, prop: fraction of baseline input energy}
 cases:
   - id: L2-01a
+    status: fixed
     description: Three baseline fuels.
     input: {}
     expected: {EF_b_input: 67.16}
@@ -46,6 +47,7 @@ cases:
       - error: Shares of natural gas and LPG swapped
         output: {EF_b_input: 67.24}
   - id: L2-01b
+    status: fixed
     description: Shares that sum to 0.98.
     input:
       fuels:

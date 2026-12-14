@@ -7,7 +7,7 @@ tests: >-
   For a device registered part way through the monitoring period, the gap share is
   computed against the possible data the developer has declared, and the result follows
   from that declaration.
-methodology: {name: MECD, version: "2.0"}
+methodology: {name: MECD, versions: ["2.0", "2.1"]}
 clauses:
   - ref: MECD v2.0 §14.4.3.1(a)
     text: "If the missing data constitutes less than 50% of the possible data for that device during the monitoring period"
@@ -30,6 +30,7 @@ parameters:
     number of days] from the registration date. null means no record.
 cases:
   - id: L1-07a
+    status: declared
     description: Possible data counted from the registration date.
     declared: {possible_data_start: "registration date of the end user"}
     input: {}
@@ -50,6 +51,7 @@ cases:
       - "energy_filled_kwh = 16 × 1.0 = 16.0"
       - "energy_credited_kwh = 36.0 + 16.0 = 52.0"
   - id: L1-07b
+    status: declared
     description: Possible data counted from the start of the monitoring period.
     declared: {possible_data_start: "start of the monitoring period"}
     input: {}

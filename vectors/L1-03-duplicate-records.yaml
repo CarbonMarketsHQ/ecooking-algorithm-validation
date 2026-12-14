@@ -7,7 +7,7 @@ tests: >-
   Each device-day counts once. Identical repeats collapse to one record, rows with no value
   add nothing, and two different values for the same device-day are raised as an exception
   rather than added together or resolved silently.
-methodology: {name: MECD, version: "2.0"}
+methodology: {name: MECD, versions: ["2.0", "2.1"]}
 clauses:
   - ref: MECD v2.0 §14.4.2.1
     text: "The CTEC data management system shall include automated checks to identify outliers, errors, or potential tampering."
@@ -30,6 +30,7 @@ parameters:
   period: {start: "2024-01-01", end: "2024-01-03", days: 3}
 cases:
   - id: L1-03a
+    status: declared
     description: An exact repeat and an empty row from a table join.
     declared: {duplicate_rule: "identical records collapse to one; empty records add nothing; conflicting values are an exception and the day counts as missing until resolved"}
     input:
@@ -53,6 +54,7 @@ cases:
       - error: Repeated rows summed
         output: {energy_recorded_kwh: 4.4}
   - id: L1-03b
+    status: declared
     description: Two different values for one device-day.
     declared: {duplicate_rule: "identical records collapse to one; empty records add nothing; conflicting values are an exception and the day counts as missing until resolved"}
     input:

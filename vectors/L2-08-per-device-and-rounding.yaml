@@ -6,7 +6,7 @@ basis: proposal
 tests: >-
   Emission reductions calculated device by device, and vintage by vintage, sum to the
   fleet result. Rounding to whole tonnes happens once, at the total, and is rounded down.
-methodology: {name: MECD, version: "2.0", method: "Method 2 (CCT)"}
+methodology: {name: MECD, versions: ["2.0", "2.1"], method: "Method 2 (CCT)"}
 clauses:
   - ref: MECD v2.0 §8.3.1.1, Eq. 19
     text: "The total input energy consumed by the activity (EG_p,input,y) is the sum of the metered consumption of 100% of the devices (d) operating during the monitoring period (y)."
@@ -49,6 +49,7 @@ parameters:
     D-1104: {mwh: 0.0, included: false, note: excluded by the gap rule, still within its embodied-emission cohort}
 cases:
   - id: L2-08a
+    status: proposal
     description: One calendar year, per device and for the fleet.
     input: {period: {start: "2026-01-01", end: "2026-12-31"}}
     expected:
@@ -79,6 +80,7 @@ cases:
       - error: Each device rounded to the nearest tonne before summing
         output: {credits: 4}
   - id: L2-08b
+    status: proposal
     description: A period that spans two calendar years, reported by vintage.
     declared: {vintage_allocation_of_annual_terms: "by days in each year"}
     input:

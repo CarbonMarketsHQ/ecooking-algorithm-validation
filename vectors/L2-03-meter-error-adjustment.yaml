@@ -7,7 +7,7 @@ tests: >-
   When the meter's maximum permissible error exceeds 2.5%, metered energy is raised by that
   percentage in the activity-emissions calculation. At 2.5% or below there is no
   adjustment. The raised value does not reach the baseline, in Method 2 or in Method 1.
-methodology: {name: MECD, version: "2.0", method: "Methods 1 and 2, electric devices"}
+methodology: {name: MECD, versions: ["2.0", "2.1"], method: "Methods 1 and 2, electric devices"}
 clauses:
   - ref: MECD v2.0 §8.4.1.2
     text: "If the Maximum Permissible Error (MPE) of the metering equipment (as defined by relevant recognized international standards, e.g., OIML, IEC, or ISO smart-metering guidelines) exceeds 2.5%, the total metered consumption (EG_p,input,y) shall be adjusted upwards by the MPE percentage to ensure activity emissions are not underestimated. If MPE ≤ 2.5%, no adjustment is required."
@@ -37,6 +37,7 @@ parameters:
   EF_b_input: 100
 cases:
   - id: L2-03a
+    status: declared
     description: Method 2, MPE exactly 2.5%.
     declared: {mpe_reading: "activity emissions only"}
     input: {meter_mpe: 0.025}
@@ -47,6 +48,7 @@ cases:
       - "AE_elec_t = 10.000 × 0.60 × (1 + 0.10) = 6.6"
       - "BE_unc_t = 10.000 × 0.0036 × 8.0 × 100 = 28.8"
   - id: L2-03b
+    status: declared
     description: Method 2, MPE 4%.
     declared: {mpe_reading: "activity emissions only"}
     input: {meter_mpe: 0.04}
@@ -59,6 +61,7 @@ cases:
       - error: Raised energy also used for the baseline
         output: {BE_unc_t: 29.952}
   - id: L2-03c
+    status: declared
     description: Method 2, MPE just above the threshold.
     declared: {mpe_reading: "activity emissions only"}
     input: {meter_mpe: 0.026}
@@ -70,6 +73,7 @@ cases:
       - error: Threshold applied as 2.5% or more, or the adjustment skipped between 2.5% and 3%
         output: {AE_elec_t: 6.6}
   - id: L2-03d
+    status: declared
     description: >-
       Method 1, MPE 4%, project efficiency taken at its lower bound because the 90/10 rule
       is not met. Two different adjusted energies meet here.

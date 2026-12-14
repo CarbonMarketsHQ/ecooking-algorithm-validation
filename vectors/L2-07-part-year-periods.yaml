@@ -7,7 +7,7 @@ tests: >-
   Quantities the methodology defines per year, the per-capita cap and the annual
   embodied-emission deduction, are scaled to the length of the monitoring period as
   declared, and period totals are labelled as period totals.
-methodology: {name: MECD, version: "2.0", method: "Method 2 (CCT)"}
+methodology: {name: MECD, versions: ["2.0", "2.1"], method: "Method 2 (CCT)"}
 clauses:
   - ref: MECD v2.0 §7.4.2.4
     text: "Cap Values (P_CAP) and Thresholds: The caps are defined in energy equivalent terms (TJ Input Energy/person/year)."
@@ -26,6 +26,7 @@ declarations:
     options: ["scaled by D ÷ 365", "applied in full to each period"]
   - name: cap_in_method_2
     meaning: As in L2-05.
+    settled: {"2.1": "applies (§7.4.2.1)"}
 parameters:
   note: Parameter values are illustrative.
   period: {start: "2026-01-01", end: "2026-03-14", days: 73}
@@ -38,6 +39,7 @@ parameters:
   embodied: {devices_in_cohort: 100, commissioned: "2025-06-01", EM_EF_t_per_device: 0.017, durable: true}
 cases:
   - id: L2-07a
+    status: declared
     description: Annual quantities scaled to 73 days.
     declared: {annual_scaling: "scaled by D ÷ 365", cap_in_method_2: "applies (§7.4.2.1)"}
     input: {}
@@ -50,6 +52,7 @@ cases:
       - "BE_unc_t = 0.512 × 100 = 51.2"
       - "LE_embodied_t = 100 × 0.017 ÷ 5 × 0.2 = 0.068"
   - id: L2-07b
+    status: declared
     description: Annual quantities applied in full to the same 73 days.
     declared: {annual_scaling: "applied in full to each period", cap_in_method_2: "applies (§7.4.2.1)"}
     input: {}

@@ -7,7 +7,7 @@ tests: >-
   Market leakage is zero under the de minimis option and 2% of baseline minus activity
   emissions under the default option. No placeholder or default from another option, or
   from another version of the methodology, reaches the result.
-methodology: {name: MECD, version: "2.0"}
+methodology: {name: MECD, versions: ["2.0", "2.1"]}
 clauses:
   - ref: MECD v2.0 §9.3.2.1, Option 1
     text: "Justification of Negligible Leakage (De Minimis): The activity developer may justify the application of LE_Market,y = 0, only if the following condition is verifiably demonstrated to the satisfaction of the VVB"
@@ -40,6 +40,7 @@ parameters:
   LE_embodied_t: 0.068
 cases:
   - id: L2-04a
+    status: declared
     description: De minimis option.
     declared: {leakage_option: "de minimis (MECD v2.0 Option 1)"}
     input: {}
@@ -51,6 +52,7 @@ cases:
       - error: MECD v1.1 Option 1 discount applied because the option number is 1
         output: {LE_market_t: 0.966, ER_t: 18.286}
   - id: L2-04b
+    status: declared
     description: 2% default option.
     declared: {leakage_option: "2% default (MECD v2.0 Option 2)"}
     input: {}

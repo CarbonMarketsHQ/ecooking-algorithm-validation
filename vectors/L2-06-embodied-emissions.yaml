@@ -7,7 +7,7 @@ tests: >-
   Durable devices carry one fifth of the embodied-emission factor in each of the five
   years after their commissioning, whether or not they are still in use. Short-lived
   devices carry the whole factor in their first monitoring period.
-methodology: {name: MECD, version: "2.0"}
+methodology: {name: MECD, versions: ["2.0", "2.1"]}
 clauses:
   - ref: MECD v2.0 §9.2.2.1
     text: "A mandatory, deduction of 17.0 kg CO2e per device (0.017 tCO2e/device) shall be applied to account for the cradle-to-gate embodied emissions"
@@ -31,6 +31,7 @@ parameters:
     - {commissioned: "2026-01-01", devices: 500, technical_life_years: 10}
 cases:
   - id: L2-06a
+    status: declared
     description: Durable devices, monitoring year 2026, cumulative-cohort reading.
     declared: {cohort_reading: "cumulative cohort, five years from commissioning (text)"}
     input: {period: {start: "2026-01-01", end: "2026-12-31"}}
@@ -40,6 +41,7 @@ cases:
       - "devices_deducted = 1000 + 500 = 1500"
       - "LE_embodied_t = 1500 × 0.017 ÷ 5 = 5.1"
   - id: L2-06b
+    status: declared
     description: The same year, with N read as units disseminated in that year.
     declared: {cohort_reading: "units disseminated in year y (Eq. 28 definition)"}
     input: {period: {start: "2026-01-01", end: "2026-12-31"}}
@@ -47,6 +49,7 @@ cases:
     working:
       - "LE_embodied_t = 500 × 0.017 ÷ 5 = 1.7"
   - id: L2-06c
+    status: declared
     description: Monitoring year 2030, when the first cohort has completed its five years.
     declared: {cohort_reading: "cumulative cohort, five years from commissioning (text)"}
     input: {period: {start: "2030-01-01", end: "2030-12-31"}}
@@ -58,6 +61,7 @@ cases:
       - error: Deduction continued beyond five years
         output: {devices_deducted: 1500, LE_embodied_t: 5.1}
   - id: L2-06d
+    status: fixed
     description: Short-lived devices in their first monitoring period.
     input:
       period: {start: "2026-01-01", end: "2026-12-31"}
