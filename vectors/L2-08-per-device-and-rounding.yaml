@@ -13,8 +13,8 @@ clauses:
   - ref: MECD v2.0 §7.7.1
     text: "the emission reduction calculation sheets shall explicitly display the step-by-step mathematical flow: Unadjusted Emissions, Uncertainty-Adjusted Emissions, and the final Crediting Baseline."
 sources:
-  - id: STUDY-WSC
-    locator: Section 2.2.v and Table 6, row 16
+  - id: STUDY-FINAL
+    locator: Section 5.2.5 and Table 17, row 16
     note: >-
       The study proposes calculating emission reductions per device and per vintage so that
       each credit can be traced to the devices that earned it.

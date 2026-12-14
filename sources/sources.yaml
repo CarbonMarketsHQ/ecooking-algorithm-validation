@@ -16,6 +16,27 @@ MECD-2.0:
   role: reference
   note: Layer 1 vectors rest on its clause text (§§14.1.3, 14.1.4, 14.4). Layer 2 vectors rest on its equations (Eqs. 2 to 30).
 
+MECD-2.1:
+  cite: "Gold Standard, 2026e"
+  citation: "Gold Standard. (2026, December 3). Metered and measured energy cooking devices (MECD) (Version 2.1, PAA-M400-09). In force 2 January 2027."
+  url: https://globalgoals.goldstandard.org/standards/431_V2.1_PAA_M400-09_MECD.pdf
+  role: reference
+  note: Keeps the clause and equation numbers of v2.0 and leaves Section 14 unchanged in substance. §7.4.3.1 applies the per-capita cap to Methods 1 and 2 (vector L2-05), and parameter MECD 13 applies the downward adjustment factor by vintage (vector L2-10).
+
+GS-DMRV-CONSULT:
+  cite: "Gold Standard, 2026f"
+  citation: "Gold Standard. (2026, October 22). Requirements for digital MRV solutions (Draft for public consultation, Version 1.0). Consultation open until 21 November 2026."
+  url: https://www.goldstandard.org/consultations/requirements-digital-mrv-solutions
+  role: anchor
+  note: Not adopted. Cited for reproducibility (§3.4.2), completeness (§3.5), plausibility limits (§3.6.7), conformity levels (§3.7), the deployment control statement (§3.8), model evaluation (§4), change control (§5), open-source components (§6.3), recognition (§§6.4 and 6.5) and VVB reporting (§8.6).
+
+A64-DOE-SAMPLING:
+  cite: "Article 6.4 Supervisory Body, 2026"
+  citation: "Article 6.4 Supervisory Body. (2026). Information note: Sampling and surveys requirements for designated operational entities (Version 01.0, A6.4-SBM023-A21)."
+  url: https://unfccc.int/sites/default/files/resource/A6.4-SBM023-A21.pdf
+  role: anchor
+  note: Paragraphs 9 to 12 set acceptance sampling with an acceptable and an unacceptable discrepancy rate fixed in advance and a 10% risk of a wrong decision either way. Used as a cross-check on the production sample.
+
 MECD-1.1:
   cite: "Gold Standard, 2022"
   citation: "Gold Standard. (2022, October 25). Methodology for metered & measured energy cooking devices (Version 1.1)."
@@ -97,23 +118,12 @@ ICVCM-2026:
   role: anchor
   note: §6.2 re-approval triggers; §6.7 disclosure or independently reviewed alternative; §§6.10 to 6.12 full data pipeline and conservative deductions. These are working-group recommendations, not CCP requirements.
 
-STUDY-WSA:
-  cite: "Workstream A"
-  citation: "Workstream A. (2026). Mapping of dMRV initiatives, platforms and interactions [Draft deliverable]. Study on the end-to-end digital value chain of an eCooking carbon credit, Modern Energy Cooking Services."
+STUDY-FINAL:
+  cite: "Prajapati et al., 2026"
+  citation: "Prajapati, G., Costenoble, V. and Perros, T. (2026). The end-to-end digital value chain of an eCooking carbon credit: A practical systems specification for metered electric cooking. Modern Energy Cooking Services programme, UK."
+  url: https://mecs.org.uk/wp-content/uploads/2026/12/Final-Report-v1.3-designed.pdf
   role: anchor
-  note: Source of the four dMRV levels (Level 0 to Level 3) and the weakest-link rule used for grading.
-
-STUDY-WSB:
-  cite: "Workstream B"
-  citation: "Workstream B. (2026). Standards and integrity [Draft deliverable, Version 1.2]. Study on the end-to-end digital value chain of an eCooking carbon credit, Modern Energy Cooking Services."
-  role: anchor
-  note: Section 3.2 (five-step validation procedure), Section 3.5 (evidence package), Table 4 (integrity controls), Table 7 action A1.
-
-STUDY-WSC:
-  cite: "Workstream C"
-  citation: "Workstream C. (2026). Project-level dMRV architecture [Draft deliverable, Version 1.1]. Study on the end-to-end digital value chain of an eCooking carbon credit, Modern Energy Cooking Services."
-  role: anchor
-  note: Table 6 (23 operating requirements) is the backbone of the checklist. Box 1 sets out the GS11817 calculation.
+  note: Section 2.2 (four dMRV levels and the weakest-link rule), Section 4.2.2 (five-step validation procedure), Section 4.2.5 (evidence package), Section 5.6 (GS11817 against the levels), Table 17 in Section 6.2 (36 requirements, the checklist's backbone), Section 6.3 (issuance record) and recommendation R1.
 
 VERIFIER-INTERVIEW-2026-08:
   cite: "interview with a verification body, 24 August 2026"
