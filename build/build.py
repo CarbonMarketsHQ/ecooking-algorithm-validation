@@ -113,7 +113,7 @@ def t_checklist():
         rows.append([str(r["row"]), r["stage"], r["requirement"], basis, ", ".join(r["evidence"]),
                      f"{r['test']}\nAccept: {r['acceptance']}", ", ".join(r["vectors"]) or "None"])
     return dict(cap="Graded checklist for metered electric-cooking dMRV", header=header, rows=rows, shade=shade,
-                widths=[0.3, 0.75, 1.45, 1.15, 0.6, 2.55, 0.7], size=7.5,
+                widths=[0.3, 0.95, 1.45, 1.15, 0.6, 2.35, 0.7], size=7.5,
                 note="Rows and requirement wording as in Prajapati et al. (2026), Table 17. Shaded rows are Required by MECD: a failure is a nonconformity. A Conditional row is a nonconformity where its condition applies. A Proposed row is reported as a gap and does not change the grade until a programme adopts it. GS consultation: clauses of Gold Standard's draft requirements for digital MRV solutions (22 October 2026), not adopted. Evidence items as in Annex A. Acceptance criteria are proposals for consultation.")
 
 
@@ -128,7 +128,7 @@ def t_vectors():
         rows.append([f"{v['id']}\n{v['title']}", v["tests"], BASIS[v["basis"]],
                      "\n".join(c["ref"].replace("MECD v2.0 ", "") for c in v["clauses"]),
                      f"{len(v['cases'])}\n({mix})", ", ".join(map(str, v["checklist_rows"]))])
-    return dict(cap="Test vectors", header=header, rows=rows, widths=[1.35, 2.55, 0.85, 1.15, 0.45, 0.45], size=7.5,
+    return dict(cap="Test vectors", header=header, rows=rows, widths=[1.35, 2.3, 0.85, 1.15, 0.75, 0.45], size=7.5,
                 note="L1: raw telemetry to device energy (MECD §14.4.2.3). L2: device energy to emission reductions (§14.1.3(e)). Every vector applies to MECD v2.0 and v2.1, and clause references are to v2.0 unless stated: v2.1 keeps the numbers. Case status: fixed means the methodology fixes the expected output, declared means it follows the developer's declared reading or value, and proposal means the case tests a study proposal.")
 
 

@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.0, December 2026
+
+First release. Built on the study's final report (version 1.3, published by MECS on
+11 December 2026), MECD v2.1 and Gold Standard's consultation draft on requirements for digital
+MRV solutions.
+
+- Checklist rebuilt on the final report's 36 requirements (Table 17), with its status words
+  and clauses of the consultation draft. Evidence items renumbered as in the report (1.1 to 2.6),
+  with four project documents added (P2 to P5).
+- Every vector applies to MECD v2.0 and v2.1. Each case carries a status (fixed, declared or
+  proposal), and cases for one version only carry `applies_to`.
+- New cases: L2-05e (zero baseline under v2.1) and L2-10 (the downward adjustment factor by
+  vintage). L2-05c applies only to v2.0. Q09 is recorded as resolved in v2.1 (§7.4.3.1).
+- Runner and conformance report.
+- Procedure aligned with the final report's Section 4.2.2, with the Article 6.4 acceptance
+  sampling as a cross-check on the production sample and the consultation draft's change plan
+  in the re-test triggers.
+- Copyright named as Loughborough University. Governance file added.
+
 ## 0.1.0, 12 October 2026 (draft, not tagged)
 
 First draft for review by the study team.
