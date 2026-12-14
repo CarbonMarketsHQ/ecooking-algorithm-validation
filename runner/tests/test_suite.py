@@ -96,3 +96,19 @@ def test_invalid_vector_is_rejected(synthetic_suite: Suite) -> None:
     path.write_text(SYNTHETIC.replace("layer: 1", "layer: 3"))
     with pytest.raises(SuiteError, match="does not match the vector schema"):
         load_suite(synthetic_suite.root)
+
+
+def test_yaml_declarations_file(synthetic_suite: Suite, tmp_path: Path) -> None:
+    path = tmp_path / "declarations.yaml"
+    path.write_text(
+        "methodology: {name: MECD, version: '2.0'}\n"
+        "implementation: {name: x, version: '1', build_hash: abc}\n"
+        "declarations: {name with spaces: chosen, window: [1, 2], unused_date: 2026-12-14}\n"
+    )
+    declarations = load_declarations(path, synthetic_suite)
+    assert declarations.values["unused_date"] == "2026-12-14"
+    report = run_suite(synthetic_suite, declarations, PythonAdapter("echo", echo))
+    validate_report(report, synthetic_suite)
+    assert report["results"][0]["verdict"] == "passed"
+    assert any("unused_date is not used" in w for w in report["warnings"])
+    json.dumps(report, allow_nan=False)

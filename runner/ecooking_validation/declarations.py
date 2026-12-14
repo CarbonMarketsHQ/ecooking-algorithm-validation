@@ -12,7 +12,7 @@ import jsonschema
 import yaml
 
 from ecooking_validation.selection import values_equal
-from ecooking_validation.suite import DECLARATIONS_SCHEMA, JSONObject, Suite, SuiteError
+from ecooking_validation.suite import DECLARATIONS_SCHEMA, JSONObject, Suite, SuiteError, as_json_data
 
 
 class DeclarationsError(Exception):
@@ -38,7 +38,7 @@ def load_declarations(path: Path, suite: Suite) -> DeclarationsFile:
     except OSError as err:
         raise DeclarationsError(f"cannot read {path}: {err}") from err
     try:
-        raw = yaml.safe_load(data.decode("utf-8"))
+        raw = as_json_data(yaml.safe_load(data.decode("utf-8")))
     except (UnicodeDecodeError, yaml.YAMLError) as err:
         raise DeclarationsError(f"{path} is neither JSON nor YAML: {err}") from err
     try:
