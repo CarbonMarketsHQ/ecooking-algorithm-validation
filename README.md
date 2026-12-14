@@ -64,11 +64,19 @@ Corrections and new vectors are welcome as issues or pull requests. A proposed v
 clause or a public record behind it, and its expected outputs must be worked independently of
 any implementation.
 
-## Licence
+## Copyright, licence and funding
 
-Text, checklist, procedure and vectors: Creative Commons Attribution 4.0 International
-(CC BY 4.0), see `LICENSE`. Scripts in `build/` and `demonstration/`: MIT, see `LICENSE-CODE`.
-Copyright CMHQ (CarbonMarketsHQ), 2026.
+Copyright © 2026 Loughborough University. CarbonMarketsHQ prepared the package for Loughborough
+University under the Modern Energy Cooking Services (MECS) programme, and maintains it.
+
+Licences, pending Loughborough University's permission to publish: text, checklist, procedure
+and vectors under Creative Commons Attribution 4.0 International (CC BY 4.0), see `LICENSE`.
+Scripts in `build/` and `demonstration/` under MIT, see `LICENSE-CODE`.
+
+MECS is funded by the UK government's Foreign, Commonwealth & Development Office (FCDO) through
+its Global Research and Technology Development (GRTD) portfolio, and forms part of the UK's
+Ayrton Fund. The views expressed here are those of the authors and do not necessarily reflect
+the official policy or positions of the UK government's FCDO or its partners.
 
 Methodology extracts quoted in the vectors remain Gold Standard's. Records of the GS11817
 project are cited from the Gold Standard assurance platform and registry and from Hedera

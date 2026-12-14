@@ -5,5 +5,7 @@ version: 0.1.0
 date-released: 2026-10-12
 license: CC-BY-4.0
 authors:
-  - name: "CMHQ (CarbonMarketsHQ)"
+  - family-names: Prajapati
+    given-names: Gautam
+    affiliation: CarbonMarketsHQ
 keywords: [dMRV, MECD, electric cooking, carbon credits, verification, test vectors]
