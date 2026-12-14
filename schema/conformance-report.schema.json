@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conformance report",
+  "description": "The record of one run of the test vectors against one build of an implementation. Written by the runner, which validates it against this schema before writing it.",
+  "type": "object",
+  "required": [
+    "report_format",
+    "suite",
+    "runner",
+    "implementation",
+    "methodology",
+    "declarations",
+    "adapter",
+    "mode",
+    "generated_at",
+    "counts",
+    "results",
+    "out_of_scope",
+    "undeclared",
+    "not_tested",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "description": "In witnessed mode, expected values appear only for failing cases.",
+      "if": {"properties": {"mode": {"const": "witnessed"}}},
+      "then": {
+        "properties": {
+          "results": {
+            "items": {
+              "if": {"properties": {"verdict": {"enum": ["passed", "error", "not-applicable", "undeclared"]}}},
+              "then": {"not": {"required": ["expected"]}}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "report_format": {
+      "const": "1.0"
+    },
+    "suite": {
+      "type": "object",
+      "required": ["release", "commit", "vectors_modified", "vectors_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "release": {
+          "type": "string",
+          "description": "Contents of the suite's VERSION file."
+        },
+        "commit": {
+          "type": ["string", "null"],
+          "description": "Git commit of the suite, or null where git is not available."
+        },
+        "vectors_modified": {
+          "type": ["boolean", "null"],
+          "description": "Whether vectors/ or VERSION differ from that commit, or null where git is not available."
+        },
+        "vectors_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 over every vector file name and its bytes, in name order."
+        }
+      }
+    },
+    "runner": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"}
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "required": ["name", "version", "build_hash"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"},
+        "build_hash": {"type": "string"}
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": "string"}
+      }
+    },
+    "declarations": {
+      "type": "object",
+      "required": ["file", "sha256", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File name of the declarations file."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the declarations file's bytes."
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": {
+            "type": ["string", "number", "boolean", "null"]
+          }
+        }
+      }
+    },
+    "adapter": {
+      "type": "string",
+      "pattern": "^(cmd|py):"
+    },
+    "mode": {
+      "enum": ["self-test", "witnessed"],
+      "description": "self-test shows expected values for every case. witnessed shows them only for failing cases."
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "UTC date and time the run started."
+    },
+    "counts": {
+      "type": "object",
+      "required": ["total", "by_verdict", "by_status"],
+      "additionalProperties": false,
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "by_verdict": {"$ref": "#/$defs/verdictCounts"},
+        "by_status": {
+          "type": "object",
+          "required": ["fixed", "declared", "proposal"],
+          "additionalProperties": false,
+          "properties": {
+            "fixed": {"$ref": "#/$defs/statusCounts"},
+            "declared": {"$ref": "#/$defs/statusCounts"},
+            "proposal": {"$ref": "#/$defs/statusCounts"}
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/result"}
+    },
+    "out_of_scope": {
+      "type": "array",
+      "description": "Cases that do not apply to the declared methodology or version.",
+      "items": {
+        "type": "object",
+        "required": ["case_id", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "case_id": {"$ref": "#/$defs/caseId"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "undeclared": {
+      "type": "array",
+      "description": "Declarations that in-scope cases need, that the developer did not give and that the vectors do not settle for this version.",
+      "items": {
+        "type": "object",
+        "required": ["declaration", "cases"],
+        "additionalProperties": false,
+        "properties": {
+          "declaration": {"type": "string"},
+          "cases": {"type": "array", "items": {"$ref": "#/$defs/caseId"}}
+        }
+      }
+    },
+    "not_tested": {
+      "type": "array",
+      "description": "Declaration options that cases assume but the declarations rule out, so those cases did not run.",
+      "items": {
+        "type": "object",
+        "required": ["declaration", "option", "value_in_force", "source", "cases"],
+        "additionalProperties": false,
+        "properties": {
+          "declaration": {"type": "string"},
+          "option": {"$ref": "#/$defs/declaredValue"},
+          "value_in_force": {"$ref": "#/$defs/declaredValue"},
+          "source": {"enum": ["developer", "settled"]},
+          "cases": {"type": "array", "items": {"$ref": "#/$defs/caseId"}}
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  },
+  "$defs": {
+    "caseId": {
+      "type": "string",
+      "pattern": "^L[12]-[0-9]{2}[a-z]$"
+    },
+    "declaredValue": {
+      "type": ["string", "number", "boolean"]
+    },
+    "verdictCounts": {
+      "type": "object",
+      "required": ["passed", "failed", "missing", "error", "not-applicable", "undeclared"],
+      "additionalProperties": false,
+      "properties": {
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "missing": {"type": "integer", "minimum": 0},
+        "error": {"type": "integer", "minimum": 0},
+        "not-applicable": {"type": "integer", "minimum": 0},
+        "undeclared": {"type": "integer", "minimum": 0}
+      }
+    },
+    "statusCounts": {
+      "type": "object",
+      "required": ["total", "passed", "failed", "missing", "error", "not-applicable", "undeclared"],
+      "additionalProperties": false,
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "missing": {"type": "integer", "minimum": 0},
+        "error": {"type": "integer", "minimum": 0},
+        "not-applicable": {"type": "integer", "minimum": 0},
+        "undeclared": {"type": "integer", "minimum": 0}
+      }
+    },
+    "difference": {
+      "type": "object",
+      "required": ["path", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string"},
+        "kind": {
+          "enum": ["missing", "value", "type", "length"],
+          "description": "missing: the key is absent. value: present with a different value. type: present with a value of another JSON type. length: a list of another length."
+        },
+        "expected": {"description": "Present in self-test mode, and for failing cases in witnessed mode."},
+        "got": {"description": "What the implementation returned. Absent when the key is missing."}
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": ["case_id", "vector_id", "vector_version", "status", "declared", "verdict"],
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {"$ref": "#/$defs/caseId"},
+        "vector_id": {"type": "string", "pattern": "^L[12]-[0-9]{2}$"},
+        "vector_version": {"type": "string"},
+        "status": {"enum": ["fixed", "declared", "proposal"]},
+        "declared": {"type": "object"},
+        "verdict": {"enum": ["passed", "failed", "missing", "error", "not-applicable", "undeclared"]},
+        "expected": {"type": "object"},
+        "output": {"type": "object"},
+        "differences": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/difference"}},
+        "known_errors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string"},
+          "description": "Known wrong implementations, from the case's detects list, whose outputs match what was returned."
+        },
+        "error": {"type": "string"},
+        "not_applicable_because": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["declaration", "case_value", "value_in_force", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "declaration": {"type": "string"},
+              "case_value": {"$ref": "#/$defs/declaredValue"},
+              "value_in_force": {"$ref": "#/$defs/declaredValue"},
+              "source": {"enum": ["developer", "settled"]}
+            }
+          }
+        },
+        "undeclared": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"verdict": {"const": "passed"}}},
+          "then": {
+            "required": ["output"],
+            "not": {"anyOf": [{"required": ["differences"]}, {"required": ["error"]}, {"required": ["known_errors"]}]}
+          }
+        },
+        {
+          "if": {"properties": {"verdict": {"enum": ["failed", "missing"]}}},
+          "then": {"required": ["output", "differences", "expected"]}
+        },
+        {
+          "if": {"properties": {"verdict": {"const": "error"}}},
+          "then": {"required": ["error"], "not": {"required": ["output"]}}
+        },
+        {
+          "if": {"properties": {"verdict": {"const": "not-applicable"}}},
+          "then": {"required": ["not_applicable_because"], "not": {"required": ["output"]}}
+        },
+        {
+          "if": {"properties": {"verdict": {"const": "undeclared"}}},
+          "then": {"required": ["undeclared"], "not": {"required": ["output"]}}
+        }
+      ]
+    }
+  }
+}
