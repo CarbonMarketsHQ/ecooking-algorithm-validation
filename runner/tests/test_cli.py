@@ -128,3 +128,10 @@ def test_run_and_report_through_the_module(write_declarations: WriteDeclarations
     )
     assert status == 0
     assert "| Mode | witnessed |" in md_path.read_text()
+
+
+def test_report_rejects_a_file_that_is_not_a_report(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    path = tmp_path / "not-a-report.json"
+    path.write_text(json.dumps({"results": []}))
+    assert main(["report", str(path)]) == 2
+    assert "is not a conformance report" in capsys.readouterr().err

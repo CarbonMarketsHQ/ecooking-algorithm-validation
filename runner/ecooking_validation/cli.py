@@ -67,7 +67,10 @@ def _cmd_report(args: argparse.Namespace) -> int:
     report = json.loads(Path(args.report).read_text(encoding="utf-8"))
     if args.validate:
         validate_report(report, _suite(args))
-    text = render(report)
+    try:
+        text = render(report)
+    except (KeyError, TypeError, AttributeError) as err:
+        raise ReportError(f"{args.report} is not a conformance report (try --validate): {err!r}") from err
     if args.out:
         Path(args.out).write_text(text, encoding="utf-8")
     else:
