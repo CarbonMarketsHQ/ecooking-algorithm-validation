@@ -22,7 +22,9 @@ steps:
     note: >-
       The declarations come from the monitoring plan. A declaration missing from the plan is
       a finding, because the expected output of the matching vector cannot be fixed without
-      it.
+      it. Until a programme fixes a reading, the VVB accepts a declared reading only if the
+      monitoring plan discloses it and it is the more conservative of the readings, or the
+      programme has accepted it in writing.
 
   - step: 2
     name: Run the vectors
@@ -37,9 +39,13 @@ steps:
       - the seed and parameters of every fresh instance drawn (see the principle below)
     note: >-
       The developer runs the vectors on the frozen system as a self-test and supplies the
-      report. The VVB then runs or witnesses a second session in which expected values are
-      shown only for failing cases. Layer 1 vectors apply to the step from raw readings to
-      device energy and Layer 2 vectors to the step from energy to emission reductions.
+      report. The VVB inspects the adapter, or watches it call the frozen system, and then
+      runs or witnesses a second session in which expected values are shown only for
+      failing cases. Layer 1 vectors apply to the step from raw readings to device energy and
+      Layer 2 vectors to the step from energy to emission reductions. Where two components
+      share the steps, each is run against its own layer and the VVB checks that the device
+      energy passed between them is the same. Until the generator exists, the VVB keeps the
+      inputs and working of each fresh instance, at least one for each applicable vector.
 
   - step: 3
     name: Replay production records
@@ -51,9 +57,11 @@ steps:
       - how the sample was drawn, and the seed
       - for each sampled device, the reported and reproduced energy and emission reductions
     note: >-
-      The VVB reprocesses the sampled devices itself, from items 1.2 to 1.4 of the evidence
-      package, using the reproduction instructions (item 1.10). The developer does not choose
-      the devices. This is the test of reproducibility by a party other than the developer or
+      The VVB recalculates the sampled devices itself, starting from the raw readings (item
+      1.2), by hand, in a spreadsheet or with its own tool, and uses items 1.3, 1.4 and the
+      reproduction instructions (item 1.10) to follow the developer's steps. Rerunning the
+      developer's own code shows only that it is repeatable, so the comparison is with an
+      independent recalculation. The developer does not choose the devices. This is the test of reproducibility by a party other than the developer or
       the provider in the consultation version (§3.4.2), and it works whether or not the
       source code is disclosed.
 
