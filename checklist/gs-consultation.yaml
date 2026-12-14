@@ -1,0 +1,44 @@
+# Where the package meets Gold Standard's Requirements for digital MRV solutions, draft for
+# public consultation of 22 October 2026 (Gold Standard, 2026f). The draft is not adopted.
+# Clause numbers are the consultation version's.
+
+rows:
+  - clause: "§§3.2.1, 3.2.3"
+    asks: Every record carries the identity of its device, the version of the solution core and of any model applied, and the time of observation. The running version can be shown on demand.
+    package: The freeze step records the version and a hash of the creditable data chain. Checklist rows 13 and 20.
+  - clause: "§§3.4.1, 3.4.2"
+    asks: The value as recorded is retained, and every transformation is recorded so that a party other than the developer or provider can reproduce the certified quantity.
+    package: Production replay (step 3) is that test. Checklist rows 10 and 22, evidence items 1.2 to 1.4 and 1.10.
+  - clause: "§§3.4.3, 4.7.3"
+    asks: Source code need not be disclosed. Reproducibility is the operative test for a proprietary component.
+    package: The vectors run through an input and output contract, so a closed system can be tested the same way as an open one.
+  - clause: "§§3.5.1 to 3.5.3"
+    asks: Data availability for each monitoring parameter, and an absent observation recorded as absent.
+    package: Checklist rows 4 and 6, vectors L1-02 and L1-05.
+  - clause: "§§3.6.7 to 3.6.10"
+    asks: Plausibility limits stated in advance, flagged data recorded in the audit trail, and the share flagged reported.
+    package: Checklist rows 14 and 29, vector L1-01.
+  - clause: "§3.7.1"
+    asks: Each assessed core states the conformity level its deployments need, identical, configured or specified.
+    package: The freeze step records the level claimed and, for a configured deployment, the activity settings and their ranges.
+  - clause: "§3.8.1"
+    asks: A deployment control statement listing the controls the developer has to operate.
+    package: Project document P3, recorded at the freeze step.
+  - clause: "§§4.1.1, 4.1.4"
+    asks: A value derived other than by direct measurement is a model output and may not be described as measured.
+    package: Checklist row 1, which asks each reading to be labelled as measured or computed.
+  - clause: "§§5.1 to 5.5"
+    asks: A change log, an optional change plan with a test protocol, and changes assessed at the next verification.
+    package: Step 5 and the re-test triggers. A full run of a named release of the vectors can serve as a change plan's test protocol.
+  - clause: "§6.3"
+    asks: For an open-source component, the developer identifies the version, keeps a copy that can rebuild it and watches the channel where defects are published.
+    package: Releases are tagged and archived, a vector is never changed in place, and corrections are published in the changelog.
+  - clause: "§§6.4, 6.5"
+    asks: Recognition of a solution core at a stated version, on which a VVB may rely while still assessing each deployment.
+    package: A conformance report against a named release is evidence a recognition can draw on. It does not replace recognition or the assessment of the deployment.
+  - clause: "§8.4.1"
+    asks: Audit-team competence in data systems and data integrity, sensor measurement and calibration, and statistical sampling.
+    package: Steps 2 and 3 call on data-systems competence, checklist rows 2 and 3 on measurement, and the production sample on sampling.
+  - clause: "§8.6.1"
+    asks: The verification report states version identifiers, the conformity level, data availability and substitutions.
+    package: Handover items 2.3 and 2.5, which the runner's conformance report can supply.

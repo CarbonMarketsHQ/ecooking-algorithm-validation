@@ -1,37 +1,37 @@
-# Index of the study's outputs by audience, for the companion website. Links are added as
-# MECS publishes each deliverable; until then the entry shows its status.
+# Index of the study's published outputs by audience, for the package website.
 
 outputs:
-  D2: {title: "End-to-end map of digitised credit movement", workstream: "Workstream A", link: null}
-  D3: {title: "Standards assessment and priority gaps", workstream: "Workstream B", link: null}
-  D4: {title: "Project-level dMRV architecture", workstream: "Workstream C", link: null}
-  D5: {title: "Interoperability and registry-alignment plan", workstream: "Workstream D", link: null}
-  D6: {title: "Synthesis report", workstream: "All workstreams", link: null}
-  D8: {title: "Validating metered electric-cooking calculations", workstream: "Workstream E", link: "method.html"}
+  REPORT: {title: "The end-to-end digital value chain of an eCooking carbon credit (final report)", link: "https://mecs.org.uk/wp-content/uploads/2026/12/Final-Report-v1.3-designed.pdf"}
+  WEB-JOURNEY: {title: "From kitchen to registry (web edition)", link: "https://www.carbonmarketshq.com/ecooking-dmrv/credit-journey"}
+  WEB-COST: {title: "What digital monitoring costs, and when carbon covers it (web edition)", link: "https://www.carbonmarketshq.com/ecooking-dmrv/cost-of-proof"}
+  WEB-TRUST: {title: "Building trust in meters and software (web edition)", link: "https://www.carbonmarketshq.com/ecooking-dmrv/verifying-software"}
+  WEB-ROADMAP: {title: "Shared roadmap and systems specification (web edition)", link: "https://www.carbonmarketshq.com/ecooking-dmrv/what-to-do"}
+  WORKBOOK: {title: "Cost and credit workbook", link: "https://docs.google.com/spreadsheets/d/18Fc9pFl3La2RRG6Gte5eowzThFByiWvq/edit?usp=sharing"}
+  PACKAGE: {title: "Validating metered electric-cooking calculations (this package)", link: "method.html"}
 
 audiences:
   - name: VVBs
     intro: How to assess a metered electric-cooking dMRV system, from the device to issuance.
     items:
-      - {output: D8, use: "The graded checklist, test vectors and determination procedure."}
-      - {output: D3, use: "Assurance models, the digital evidence package and the proposed validation procedure (Section 3)."}
-      - {output: D4, use: "The 23 operating requirements the checklist is built on (Table 6) and the GS11817 worked example."}
+      - {output: PACKAGE, use: "The graded checklist, the test vectors, the runner and the determination procedure."}
+      - {output: WEB-TRUST, use: "Why shared test cases matter, and the evidence package an audit needs."}
+      - {output: REPORT, use: "Assurance models, the validation procedure and the GS11817 case (Sections 4.2 and 5)."}
   - name: Project developers
     intro: What a system has to produce for verification, and what it costs to run.
     items:
-      - {output: D4, use: "The reference architecture, the operating requirements and the per-stove cost of dMRV."}
-      - {output: D8, use: "What a verifier will ask for, and the declarations the monitoring plan needs to make."}
-      - {output: D3, use: "Digital evidence requirements across methodologies."}
-      - {output: D6, use: "The consolidated specification."}
-  - name: dMRV providers and device manufacturers
+      - {output: PACKAGE, use: "What a verifier will ask for, and the declarations the monitoring plan needs to make."}
+      - {output: WEB-ROADMAP, use: "Recommendations by lead actor and the 36-requirement specification."}
+      - {output: WEB-COST, use: "Credit and cost calculators for your own fleet."}
+      - {output: WORKBOOK, use: "Every cost and credit figure, with live formulas."}
+  - name: dMRV providers and device makers
     intro: How to build a system that can be validated.
     items:
-      - {output: D8, use: "The test vectors, to run against a system before it reaches a verifier."}
-      - {output: D3, use: "The electrotechnical standards relevant to meters, data systems and calculation software."}
-      - {output: D4, use: "Measurement, transmission and data-protection requirements."}
-  - name: Registries and host-country authorities
+      - {output: PACKAGE, use: "The test vectors and the runner, to test a system before it reaches a verifier."}
+      - {output: REPORT, use: "The electrotechnical standards relevant to meters, data systems and calculation software (Section 4.3)."}
+      - {output: WEB-TRUST, use: "Meter accuracy and the evidence package."}
+  - name: Crediting programmes, registries and host-country authorities
     intro: How credits move after issuance, and how a credit can be traced back to its data.
     items:
-      - {output: D2, use: "The map of how digitised credits move, and where the digital chain breaks."}
-      - {output: D5, use: "Registry alignment, Article 6 and meta-registries, with country case studies."}
-      - {output: D4, use: "The proposed public issuance record for each serial block (Section 4.5)."}
+      - {output: WEB-JOURNEY, use: "How a credit moves from kitchen to registry, and where the digital chain breaks."}
+      - {output: REPORT, use: "Registries and Article 6 (Chapter 3) and the record that links each credit to its data (Section 6.3)."}
+      - {output: PACKAGE, use: "The drafting questions for Gold Standard, and proposed values for the acceptance threshold, sample and re-test triggers."}

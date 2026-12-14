@@ -1,7 +1,7 @@
 """Build the package document and the companion website from the package's source files.
 
 Everything a reader sees comes from the files under checklist/, vectors/, procedure/,
-sources/, demonstration/, site/ and doc/d8.md. A clause reference is therefore right in the
+sources/, demonstration/, site/ and doc/package.md. A clause reference is therefore right in the
 document and the website, or wrong in both.
 
 Run from the package root:
@@ -39,6 +39,7 @@ SOURCES = load("sources/sources.yaml")
 GS11817 = load("demonstration/gs11817-recomputation/results.yaml")
 BOUNDARY = load("demonstration/mecd-v2.0-implementation/layer1-boundary.yaml")
 AUDIENCES = load("site/audiences.yaml")
+GSMAP = load("checklist/gs-consultation.yaml")["rows"]
 BASIS = {"documented-failure": "Documented failure", "clause-derived": "Clause-derived", "proposal": "Study proposal"}
 
 
@@ -202,9 +203,17 @@ def t_gs11817_checklist():
                 note="Sources: Earthood (2026), ATEC (2026), the Hedera record and the Gold Standard registry. GS11817 applied MECD v1.1.")
 
 
+def t_gs_consultation():
+    header = ["Clause", "What the consultation version asks", "Where the package answers it"]
+    rows = [[r["clause"], r["asks"], r["package"]] for r in GSMAP]
+    return dict(cap="The package against Gold Standard's draft requirements for digital MRV solutions", header=header, rows=rows,
+                widths=[0.85, 2.9, 2.9], size=8,
+                note="Source: Gold Standard (2026f), draft for public consultation of 22 October 2026, not adopted. Clause numbers as in that version.")
+
+
 TABLES = {"levels": t_levels, "checklist": t_checklist, "vectors": t_vectors, "open-questions": t_open_questions,
           "procedure-steps": t_procedure_steps, "procedure-parameters": t_procedure_parameters, "gs11817": t_gs11817,
-          "evidence": t_evidence, "gs11817-checklist": t_gs11817_checklist, "layer1-boundary": t_layer1_boundary}
+          "evidence": t_evidence, "gs11817-checklist": t_gs11817_checklist, "layer1-boundary": t_layer1_boundary, "gs-consultation": t_gs_consultation}
 ANNEX_TABLES = {"evidence": "A1", "gs11817-checklist": "B1"}
 
 
@@ -410,7 +419,7 @@ def build_docx(meta, blocks, template, out):
     tp = d.add_paragraph(style="Title")
     font(tp.add_run(meta["title"]), 26, False, color="000000")
     para(meta["subtitle"], italic=True, size=12, color="404040", after=60)
-    para(meta["deliverable"], size=9, color="555555", after=40)
+    para(meta["prepared"], size=9, color="555555", after=40)
     para(f"{meta['status']}. Package release {VERSION}.", size=9, color="555555")
 
     for i, b in enumerate(blocks):
@@ -555,7 +564,7 @@ def build_site(meta, blocks, out):
 
     # Method page: the whole document.
     parts, sec = [f"<h1>{h(meta['title'])}</h1><p class=\"sub\">{h(meta['subtitle'])}</p>"
-                  f"<p class=\"note\">{h(meta['deliverable'])}. {h(meta['status'])}.</p>"], 0
+                  f"<p class=\"note\">{h(meta['prepared'])}. {h(meta['status'])}.</p>"], 0
     for b in blocks:
         if b[0] == "h1":
             m = re.match(r"^(\d+)\.", b[1]); anchor = f"sec-{m.group(1)}" if m else re.sub(r"\W+", "-", b[1].lower()).strip("-")
@@ -665,7 +674,7 @@ def build_site(meta, blocks, out):
         li = []
         for it in a["items"]:
             o = outs[it["output"]]
-            name = f"{it['output']} {o['title']}"
+            name = o["title"]
             link = f"<a href=\"{h(o['link'])}\">{h(name)}</a>" if o.get("link") else f"{h(name)} <span class=\"tag\">publication pending</span>"
             li.append(f"<li>{link}: {h(it['use'][0].lower() + it['use'][1:])}</li>")
         cards.append(f"<div class=\"card\"><h3>{h(a['name'])}</h3><p>{h(a['intro'])}</p><ul>{''.join(li)}</ul></div>")
@@ -673,7 +682,7 @@ def build_site(meta, blocks, out):
             "<p class=\"sub\">Outputs of a study for Modern Energy Cooking Services and IEC, by audience.</p>"
             f"<div class=\"cards\">{''.join(cards)}</div>"
             "<h2>For VVBs: validating the calculation</h2>"
-            "<p>MECD v2.0 requires the verifier to validate the software that turns meter readings into credits, without saying how. "
+            "<p>MECD requires the verifier to validate the software that turns meter readings into credits, without saying how. "
             "The <a href=\"method.html\">VVB method</a> sets out a graded checklist, a determination procedure and "
             f"<a href=\"vectors/index.html\">{len(VECTORS)} test vectors</a> with expected outputs worked by hand from the methodology.</p>")
     (out / "index.html").write_text(page("eCooking dMRV study", home))
@@ -683,7 +692,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--template", help="a .docx whose styles and page set-up the document should use")
     args = ap.parse_args()
-    meta, blocks = parse((ROOT / "doc" / "d8.md").read_text())
+    meta, blocks = parse((ROOT / "doc" / "package.md").read_text())
     DIST.mkdir(exist_ok=True)
     build_docx(meta, blocks, args.template, DIST / "ecooking-algorithm-validation.docx")
     build_site(meta, blocks, DIST / "site")
