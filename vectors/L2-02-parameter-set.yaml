@@ -1,0 +1,55 @@
+id: L2-02
+version: 1.0.0
+title: Parameters come from the declared parameter set
+layer: 2
+basis: documented-failure
+tests: >-
+  Activity emissions from electricity use the grid factor and grid losses in the parameter
+  set supplied for the period, and the result names the values it used.
+methodology: {name: MECD, version: "2.0", method: "all methods, electric devices"}
+clauses:
+  - ref: MECD v2.0 §8.4.4, Eq. 24
+    text: "AE_elec,y = Σ_d EG_p,d,y,adj × EF_el,y × (1 + TDL_y)"
+sources:
+  - id: GS11817-VR
+    locator: Appendix 4, Table 2, CL#01 item 5, raised 7 August 2025, closed 29 October 2025
+    note: >-
+      The report applied grid losses of 10.06% for 2023-24, while the digital monitoring
+      report schema still showed 10.41% for 2021-22, left behind by schema versioning.
+declarations: []
+parameters:
+  note: Parameter values are illustrative.
+  meter_mpe: 0.01
+  parameter_set:
+    version: "2026-1"
+    EF_el: 0.60
+    TDL: 0.1006
+  devices_mwh: {D-0801: 0.300, D-0802: 0.450, D-0803: 0.250}
+cases:
+  - id: L2-02a
+    description: Three devices, maximum permissible error below 2.5%.
+    input: {}
+    expected:
+      EG_p_input_mwh: 1.000
+      AE_elec_t: 0.66036
+      parameters_used: {parameter_set_version: "2026-1", EF_el: 0.60, TDL: 0.1006}
+    working:
+      - "EG_p_input_mwh = 0.300 + 0.450 + 0.250 = 1.000"
+      - "MPE of 1% does not exceed 2.5%, so there is no adjustment (§8.4.1.2)."
+      - "AE_elec_t = 1.000 × 0.60 × (1 + 0.1006) = 0.66036"
+    detects:
+      - error: Grid losses taken from a value held in code or schema (10.41%)
+        output: {AE_elec_t: 0.66246}
+tolerance:
+  absolute: 0.000001
+  note: tCO2e.
+open_questions: []
+randomisation:
+  vary:
+    - number of devices between 1 and 50, energy between 0 and 2 MWh each
+    - grid factor between 0.1 and 1.2 tCO2e/MWh and grid losses between 0.03 and 0.25
+    - parameter-set version label
+  invariant: >-
+    Activity emissions equal total energy times the supplied grid factor times one plus the
+    supplied grid losses, and the result reports the parameter-set version and values used.
+checklist_rows: [17, 20]

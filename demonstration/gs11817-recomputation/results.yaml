@@ -1,0 +1,18 @@
+# Results of the GS11817 recomputation (see results.md for the method and the hand calculation).
+columns: ["Hand calculation", "Gold Standard tool", "Digital methodology (under test)", "Published"]
+rows:
+  - quantity: "EF_b,input (tCO2e/TJ)"
+    values: ["93.3324706", "93.3324706", "93.33247", "93.33247"]
+  - quantity: "BE (tCO2e)"
+    values: ["1,973.930557", "1,973.930557", "1,973.93056", "1,973.93056"]
+  - quantity: "PE (tCO2e)"
+    values: ["306.097238", "306.097238", "306.09724", "306.09724"]
+  - quantity: "ER (tCO2e)"
+    values: ["1,667.833319", "1,667.833319", "1,667.83 before rounding", "1,667"]
+  - quantity: "Credits"
+    values: ["1,667", "1,667", "1,667", "1,667"]
+note: >-
+  Device total 675,044.94 kWh from the Hedera device list (record 1774179241.748917704).
+  Parameters as carried in the monitoring-report credential (record 1774179365.862960000).
+  Gold Standard tool: the MECD v1.1 Method 2 tool published for GS11817, recalculated with the
+  second period's parameters.

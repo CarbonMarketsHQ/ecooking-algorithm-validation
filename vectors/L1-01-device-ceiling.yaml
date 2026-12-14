@@ -1,0 +1,134 @@
+id: L1-01
+version: 1.0.0
+title: Readings above the device's physical maximum
+layer: 1
+basis: documented-failure
+tests: >-
+  A reading that exceeds what the device could physically draw is flagged and kept out of
+  the device's energy total, a reading exactly at the limit is kept, and the share of
+  flagged readings is compared with the declared investigation threshold.
+methodology: {name: MECD, version: "2.0"}
+clauses:
+  - ref: MECD v2.0 §14.4.2.1
+    text: "The CTEC data management system shall include automated checks to identify outliers, errors, or potential tampering."
+  - ref: MECD v2.0 §14.4.3.1
+    text: "The following procedures shall be applied when metered data for a specific device (d) is missing due to technical failures (e.g., meter malfunction, transmission error)"
+  - ref: Gold Standard pilot VVB requirements v0.1 §3.2.2(b)
+    text: "Actual performance data with theoretical maximum output calculations."
+sources:
+  - id: GS11817-VR
+    locator: Appendix 4, Table 2, CL#03 item 2, raised 26 September 2025, VVB assessment 28 October 2025
+    note: >-
+      One stove recorded 69.23 kWh in a day against a theoretical maximum of 48 kWh. The
+      developer traced such values to hourly records with wrong timestamps and introduced a
+      rule that flags and excludes hourly readings exceeding 2,000 Wh, with further analysis
+      when flagged readings exceed 1% of the period's data.
+declarations:
+  - name: hourly_ceiling_wh
+    meaning: Highest energy the device can record in one hour, from its rated maximum power.
+  - name: ceiling_rule
+    meaning: Which readings the ceiling removes.
+    options: ["greater than the ceiling", "greater than or equal to the ceiling"]
+  - name: daily_ceiling_kwh
+    meaning: Highest energy the device can record in one day, used where only daily totals reach the calculation.
+  - name: flagged_day_treatment
+    meaning: How a device-day whose total exceeds the daily ceiling is treated.
+    options: ["treated as missing data, so the gap rule applies", "treated as zero use"]
+  - name: investigation_threshold
+    meaning: Share of flagged readings in a period above which the developer must investigate before the period's results are used.
+parameters:
+  device_max_power_w: 2000
+cases:
+  - id: L1-01a
+    description: One hourly reading above the ceiling.
+    declared: {hourly_ceiling_wh: 2000, ceiling_rule: "greater than the ceiling"}
+    input:
+      device: D-0101
+      date: "2024-01-23"
+      hourly_wh: [{hour: 7, wh: 450}, {hour: 8, wh: 1200}, {hour: 12, wh: 2150}, {hour: 13, wh: 800}, {hour: 18, wh: 1000}, {hour: 19, wh: 600}]
+    expected:
+      energy_recorded_kwh: 4.050
+      readings_used: 5
+      flags: [{hour: 12, wh: 2150, reason: above hourly ceiling}]
+    working:
+      - "The reading at hour 12 (2,150 Wh) is greater than 2,000 Wh and is flagged."
+      - "energy_wh = 450 + 1200 + 800 + 1000 + 600 = 4050"
+      - "energy_recorded_kwh = 4050 ÷ 1000 = 4.050"
+    detects:
+      - error: All readings summed without a ceiling check
+        output: {energy_recorded_kwh: 6.200}
+  - id: L1-01b
+    description: One hourly reading exactly at the ceiling, which a full hour at maximum power produces.
+    declared: {hourly_ceiling_wh: 2000, ceiling_rule: "greater than the ceiling"}
+    input:
+      device: D-0101
+      date: "2024-01-24"
+      hourly_wh: [{hour: 7, wh: 450}, {hour: 8, wh: 1200}, {hour: 12, wh: 2000}, {hour: 13, wh: 800}, {hour: 18, wh: 1000}, {hour: 19, wh: 600}]
+    expected:
+      energy_recorded_kwh: 6.050
+      readings_used: 6
+      flags: []
+    working:
+      - "2,000 Wh is not greater than the ceiling of 2,000 Wh, so every reading is kept."
+      - "energy_wh = 450 + 1200 + 2000 + 800 + 1000 + 600 = 6050"
+      - "energy_recorded_kwh = 6050 ÷ 1000 = 6.050"
+    detects:
+      - error: Readings equal to the ceiling removed, contrary to the declared rule
+        output: {energy_recorded_kwh: 4.050, readings_used: 5}
+  - id: L1-01c
+    description: Only daily totals reach the calculation, and one day exceeds the daily ceiling.
+    declared: {daily_ceiling_kwh: 48, flagged_day_treatment: "treated as missing data, so the gap rule applies"}
+    input:
+      device: D-0102
+      daily_kwh: [{date: "2024-01-22", kwh: 3.2}, {date: "2024-01-23", kwh: 69.23}, {date: "2024-01-24", kwh: 2.8}, {date: "2024-01-25", kwh: 0.0}, {date: "2024-01-26", kwh: 4.1}]
+    expected:
+      energy_recorded_kwh: 10.1
+      days_with_data: 4
+      days_missing: 1
+      flags: [{date: "2024-01-23", kwh: 69.23, reason: above daily ceiling}]
+    working:
+      - "daily_ceiling_kwh = 2000 × 24 ÷ 1000 = 48"
+      - "69.23 kWh on 23 January is greater than 48 kWh, so that day is flagged and counted as missing."
+      - "energy_recorded_kwh = 3.2 + 2.8 + 0.0 + 4.1 = 10.1"
+      - "The zero on 25 January is a recorded day without use and counts as data (see L1-02)."
+    detects:
+      - error: Flagged day kept in the total
+        output: {energy_recorded_kwh: 79.33}
+      - error: Flagged day counted as zero use instead of missing data
+        output: {energy_recorded_kwh: 10.1, days_with_data: 5, days_missing: 0}
+  - id: L1-01d
+    description: Flagged readings above the investigation threshold.
+    declared: {investigation_threshold: "share of flagged readings greater than 1%"}
+    input: {readings_in_period: 1000, readings_flagged: 12}
+    expected: {flagged_share: 0.012, investigation_required: true}
+    working:
+      - "flagged_share = 12 ÷ 1000 = 0.012"
+      - "0.012 is greater than 0.01, so investigation is required."
+  - id: L1-01e
+    description: Flagged readings exactly at the investigation threshold.
+    declared: {investigation_threshold: "share of flagged readings greater than 1%"}
+    input: {readings_in_period: 1000, readings_flagged: 10}
+    expected: {flagged_share: 0.010, investigation_required: false}
+    working:
+      - "flagged_share = 10 ÷ 1000 = 0.010"
+      - "0.010 is not greater than 0.01, so no investigation is required under the declared threshold."
+tolerance:
+  absolute: 0.0005
+  note: Energy in kWh. Counts and flags must match exactly.
+open_questions:
+  - id: Q01
+    text: >-
+      MECD v2.0 requires automated outlier checks (§14.4.2.1) but sets no physical limit or
+      treatment for readings that exceed one. Whether such a reading is missing data under
+      §14.4.3.1 or zero use changes the device's total once the gap rule applies.
+    effect: "Treated as missing, the day can be refilled from the 25th percentile; treated as zero, it lowers the device's total (L1-01c)."
+randomisation:
+  vary:
+    - device maximum power between 1,000 and 3,000 W, with the ceilings derived from it
+    - number of hourly readings between 4 and 24, with values drawn below the ceiling
+    - position and size of one to three readings placed above, at and just below the ceiling
+    - number of flagged readings placed either side of the investigation threshold
+  invariant: >-
+    Readings greater than the ceiling are flagged and excluded, readings equal to it are
+    kept, and the energy total equals the sum of the kept readings.
+checklist_rows: [14]

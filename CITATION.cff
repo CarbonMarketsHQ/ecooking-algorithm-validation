@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it as below, with the vector IDs and versions you ran."
+title: "Validating metered electric-cooking calculations: a method for VVBs, with test vectors for MECD v2.0"
+version: 0.1.0
+date-released: 2026-10-12
+license: CC-BY-4.0
+authors:
+  - name: "CMHQ (CarbonMarketsHQ)"
+keywords: [dMRV, MECD, electric cooking, carbon credits, verification, test vectors]

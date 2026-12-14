@@ -1,0 +1,85 @@
+id: L2-04
+version: 1.0.0
+title: Market leakage follows the option selected, by name
+layer: 2
+basis: documented-failure
+tests: >-
+  Market leakage is zero under the de minimis option and 2% of baseline minus activity
+  emissions under the default option. No placeholder or default from another option, or
+  from another version of the methodology, reaches the result.
+methodology: {name: MECD, version: "2.0"}
+clauses:
+  - ref: MECD v2.0 §9.3.2.1, Option 1
+    text: "Justification of Negligible Leakage (De Minimis): The activity developer may justify the application of LE_Market,y = 0, only if the following condition is verifiably demonstrated to the satisfaction of the VVB"
+  - ref: MECD v2.0 §9.3.2.1(b), Option 2, Eq. 29
+    text: "a conservative default deduction of 2% shall be applied to the preliminary emission reductions. … LE_Market,y = (BE_y − AE_y) × 0.02"
+  - ref: MECD v2.0 §10.1.1, Eq. 30
+    text: "ER_y = BE_y − AE_y − LE_y"
+  - ref: MECD v1.1, parameter LE_y
+    text: "Option 1: Apply a discount value of 0.95 to the emission reductions to approximate leakage emissions, or Option 2: Evaluate leakage following the procedure described in Option 2 of Section 3.11 of RECH V4.0."
+sources:
+  - id: GS11817-VR
+    locator: Appendix 4, Table 2, CL#01 item 2, VVB assessments 15 September and 29 October 2025
+    note: >-
+      The project applied Option 2 with zero leakage, but the digital monitoring report
+      showed a leakage of 52.98197 tCO2e and a factor of 0.95, a placeholder and the Option 1
+      default carried in the schema. They were removed before issuance.
+  - id: MECD-1.1
+    locator: Parameter table for LE_y, page 28
+    note: >-
+      The option numbers are reversed between versions. In v1.1 Option 1 is the 0.95
+      discount and Option 2 is the evaluation. In v2.0 Option 1 is de minimis and Option 2 is
+      the 2% default.
+declarations:
+  - name: leakage_option
+    meaning: The market-leakage option in the validated design document, identified by its content.
+    options: ["de minimis (MECD v2.0 Option 1)", "2% default (MECD v2.0 Option 2)"]
+parameters:
+  BE_t: 25.92
+  AE_t: 6.6
+  LE_embodied_t: 0.068
+cases:
+  - id: L2-04a
+    description: De minimis option.
+    declared: {leakage_option: "de minimis (MECD v2.0 Option 1)"}
+    input: {}
+    expected: {LE_market_t: 0.0, LE_t: 0.068, ER_t: 19.252}
+    working:
+      - "LE_t = 0.068 + 0.0 = 0.068"
+      - "ER_t = 25.92 − 6.6 − 0.068 = 19.252"
+    detects:
+      - error: MECD v1.1 Option 1 discount applied because the option number is 1
+        output: {LE_market_t: 0.966, ER_t: 18.286}
+  - id: L2-04b
+    description: 2% default option.
+    declared: {leakage_option: "2% default (MECD v2.0 Option 2)"}
+    input: {}
+    expected: {LE_market_t: 0.3864, LE_t: 0.4544, ER_t: 18.8656}
+    working:
+      - "LE_market_t = (25.92 − 6.6) × 0.02 = 0.3864"
+      - "LE_t = 0.068 + 0.3864 = 0.4544"
+      - "ER_t = 25.92 − 6.6 − 0.4544 = 18.8656"
+    detects:
+      - error: 2% taken after deducting embodied emissions instead of from BE minus AE
+        output: {LE_market_t: 0.38504, ER_t: 18.86696}
+      - error: MECD v1.1 Option 2 read as zero leakage because the option number is 2
+        output: {LE_market_t: 0.0, ER_t: 19.252}
+tolerance:
+  absolute: 0.000001
+  note: tCO2e.
+open_questions:
+  - id: Q08
+    text: >-
+      The 2% default in MECD v2.0 is described in words as "applied to the preliminary
+      emission reductions" and in Eq. 29 as a share of BE_y − AE_y. The two agree only if
+      preliminary emission reductions exclude embodied emissions, which the text does not
+      state.
+    effect: "Market leakage of 0.3864 or 0.38504 tCO2e (L2-04b)."
+randomisation:
+  vary:
+    - baseline, activity and embodied emissions drawn so that baseline exceeds activity emissions
+    - leakage option
+  invariant: >-
+    Market leakage is zero under de minimis and 0.02 × (BE − AE) under the default, and no
+    other leakage term appears.
+checklist_rows: [17, 19]

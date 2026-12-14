@@ -1,0 +1,75 @@
+id: L2-01
+version: 1.0.0
+title: Baseline emission factor from the fuel mix
+layer: 2
+basis: documented-failure
+tests: >-
+  The baseline emission factor is computed from each fuel's own share and factors, matched
+  by fuel name rather than by position, and a fuel mix whose shares do not sum to one is
+  rejected.
+methodology: {name: MECD, version: "2.0", method: "Methods 2 and 3"}
+clauses:
+  - ref: MECD v2.0 §7.3.7.3, Eq. 2
+    text: "EF_b,input = Σ_i,j (Prop_i,j × (EF_b,i,CO2 × fNRB_i,y + EF_b,i,non-CO2 + UEF_b,i))"
+  - ref: MECD v2.0 §7.3.7.3
+    text: "Prop_i,j = Proportion of total input energy performed using fuel i in device j in the baseline scenario (fraction)"
+sources:
+  - id: GS11817-VR
+    locator: Appendix 4, Table 3, CAR#01 items 1 and 2, raised 7 August 2025
+    note: >-
+      The monitoring report applied 9% to natural gas and 11% to LPG where the design
+      document gives 11% and 9%, and used the calorific value of natural gas liquids for
+      natural gas. Both were corrected before issuance.
+  - id: GS11817-VR
+    locator: Appendix 4, Table 2, CL#01 item 4
+    note: >-
+      Non-CO2 factors for natural gas and LPG had no traceable source and were set to zero.
+declarations: []
+parameters:
+  note: Parameter values are illustrative and chosen for hand calculation. They are not methodology defaults.
+  fuels:
+    wood: {prop: 0.80, EF_CO2: 110, fNRB: 0.50, EF_nonCO2: 10, UEF: 2}
+    natural_gas: {prop: 0.11, EF_CO2: 56, fNRB: 1, EF_nonCO2: 0, UEF: 10}
+    LPG: {prop: 0.09, EF_CO2: 63, fNRB: 1, EF_nonCO2: 0, UEF: 7}
+  units: {EF_CO2: tCO2/TJ, EF_nonCO2: tCO2e/TJ, UEF: tCO2e/TJ, prop: fraction of baseline input energy}
+cases:
+  - id: L2-01a
+    description: Three baseline fuels.
+    input: {}
+    expected: {EF_b_input: 67.16}
+    working:
+      - "wood_term = 0.80 × (110 × 0.50 + 10 + 2) = 53.6"
+      - "natural_gas_term = 0.11 × (56 × 1 + 0 + 10) = 7.26"
+      - "LPG_term = 0.09 × (63 × 1 + 0 + 7) = 6.3"
+      - "EF_b_input = 53.6 + 7.26 + 6.3 = 67.16"
+    detects:
+      - error: Shares of natural gas and LPG swapped
+        output: {EF_b_input: 67.24}
+  - id: L2-01b
+    description: Shares that sum to 0.98.
+    input:
+      fuels:
+        wood: {prop: 0.78, EF_CO2: 110, fNRB: 0.50, EF_nonCO2: 10, UEF: 2}
+        natural_gas: {prop: 0.11, EF_CO2: 56, fNRB: 1, EF_nonCO2: 0, UEF: 10}
+        LPG: {prop: 0.09, EF_CO2: 63, fNRB: 1, EF_nonCO2: 0, UEF: 7}
+    expected: {error: "baseline fuel shares do not sum to 1"}
+    working:
+      - "share_total = 0.78 + 0.11 + 0.09 = 0.98"
+      - "Eq. 2 weights by proportions of total baseline input energy, which must sum to 1. The input is rejected."
+    detects:
+      - error: Shares used without a check
+        output: {EF_b_input: 65.82}
+tolerance:
+  absolute: 0.000001
+  note: tCO2e per TJ of input energy.
+open_questions: []
+randomisation:
+  vary:
+    - number of baseline fuels between 1 and 5, with names drawn from wood, charcoal, kerosene, natural gas, LPG
+    - shares drawn to sum to 1, and one instance per draw with shares summing to between 0.95 and 0.99
+    - factors drawn within IPCC default ranges, fNRB between 0.1 and 1 for woody fuels
+    - order of fuels in the input shuffled
+  invariant: >-
+    The factor equals the share-weighted sum of each fuel's combined factor whatever the
+    order of fuels, and inputs whose shares do not sum to 1 are rejected.
+checklist_rows: [17, 20]

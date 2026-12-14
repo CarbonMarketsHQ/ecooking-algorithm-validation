@@ -1,0 +1,132 @@
+id: L2-05
+version: 1.0.0
+title: Per-capita cap, ambition adjustment and crediting baseline
+layer: 2
+basis: clause-derived
+tests: >-
+  The back-calculated baseline energy is compared with the per-capita cap, the uncertainty
+  adjustment is already in it, the downward adjustment factor is applied after the cap,
+  and the crediting baseline is the lower of the adjusted baseline and business as usual.
+  The difference between the two is reported.
+methodology: {name: MECD, version: "2.0", method: "Method 2 (CCT)"}
+clauses:
+  - ref: MECD v2.0 §7.4.2.1
+    text: "To ensure the back-calculated baseline consumption remains conservative, it shall be capped based on established per-capita consumption thresholds."
+  - ref: MECD v2.0 §7.4.2.2(b), Eq. 9
+    text: "EG_b,back-calc,y = EG_p,input,y × R_SC,stat"
+  - ref: MECD v2.0 §7.4.2.3, Eq. 11
+    text: "EG_b,adj = MIN(EG_b,back-calc,y, (P_CAP × N_users,y)). The total number of users (N_users,y) is calculated based on the monitored average household size (HS_p) and the number of operational devices"
+  - ref: MECD v2.0 §7.4.3.1(b), Eq. 13
+    text: "BE_unc,y = EG_p,input,y × R_SC,stat × EF_b,input"
+  - ref: MECD v2.0 §7.4.3.1(c), Eq. 14
+    text: "BE_unc,y = EG_b,adj × EF_b,input"
+  - ref: MECD v2.0 §§7.4.4 to 7.7, Eqs. 15 to 18
+    text: "BE_adj,y = BE_unc,y × (1 − DAF_NetZero); BAU_y = BE_unc,y; BE_y = MIN(BE_adj,y, BAU_y); Δ_y = BAU_y − BE_y"
+  - ref: MECD v2.0 §14.1.4(b)
+    text: "Multiple project stoves operating in a single household are permitted, provided their combined metered usage is aggregated against that single household's methodological baseline cap."
+sources:
+  - id: MECD-2.0
+    locator: §§7.4 to 7.7 and 14.1.4, pages 32 to 37 and 51
+declarations:
+  - name: cap_in_method_2
+    meaning: Whether the capped energy EG_b,adj feeds the Method 2 baseline.
+    options: ["applies (§7.4.2.1)", "Eq. 13 as printed (cap computed but not used)"]
+  - name: cap_scope
+    meaning: The level at which the cap is compared with back-calculated energy.
+    options: ["fleet, users = operational devices × household size", "fleet, users = households × household size", "each household (§14.1.4(b))"]
+parameters:
+  note: Parameter values are illustrative. P_CAP is the methodology value for charcoal or mixed baselines.
+  R_SC_stat: 8.0
+  EF_b_input: 100
+  DAF: 0.10
+  P_CAP_TJ_per_person_year: 0.0064
+  household_size: 4.0
+  period_days: 365
+cases:
+  - id: L2-05a
+    description: 100 devices, cap not binding.
+    declared: {cap_in_method_2: "applies (§7.4.2.1)", cap_scope: "fleet, users = operational devices × household size"}
+    input: {operational_devices: 100, EG_p_input_mwh: 50.0}
+    expected: {cap_TJ: 2.56, EG_b_back_calc_TJ: 1.44, EG_b_adj_TJ: 1.44, cap_binding: false, BE_unc_t: 144.0, BE_adj_t: 129.6, BAU_t: 144.0, BE_t: 129.6, delta_t: 14.4}
+    working:
+      - "cap_TJ = 0.0064 × 100 × 4.0 = 2.56"
+      - "EG_b_back_calc_TJ = 50.0 × 0.0036 × 8.0 = 1.44"
+      - "1.44 is below 2.56, so EG_b_adj_TJ = 1.44"
+      - "BE_unc_t = 1.44 × 100 = 144.0"
+      - "BE_adj_t = 144.0 × (1 − 0.10) = 129.6"
+      - "BE_t = MIN(129.6, 144.0) = 129.6"
+      - "delta_t = 144.0 − 129.6 = 14.4"
+  - id: L2-05b
+    description: 100 devices, cap binding, cap applied to Method 2.
+    declared: {cap_in_method_2: "applies (§7.4.2.1)", cap_scope: "fleet, users = operational devices × household size"}
+    input: {operational_devices: 100, EG_p_input_mwh: 100.0}
+    expected: {cap_TJ: 2.56, EG_b_back_calc_TJ: 2.88, EG_b_adj_TJ: 2.56, cap_binding: true, BE_unc_t: 256.0, BE_adj_t: 230.4, BAU_t: 256.0, BE_t: 230.4, delta_t: 25.6}
+    working:
+      - "EG_b_back_calc_TJ = 100.0 × 0.0036 × 8.0 = 2.88"
+      - "2.88 is above 2.56, so EG_b_adj_TJ = 2.56"
+      - "BE_unc_t = 2.56 × 100 = 256.0"
+      - "BE_adj_t = 256.0 × (1 − 0.10) = 230.4"
+      - "delta_t = 256.0 − 230.4 = 25.6"
+    detects:
+      - error: Downward adjustment applied before the cap
+        output: {BE_t: 256.0}
+  - id: L2-05c
+    description: The same fleet, with Eq. 13 applied as printed.
+    declared: {cap_in_method_2: "Eq. 13 as printed (cap computed but not used)", cap_scope: "fleet, users = operational devices × household size"}
+    input: {operational_devices: 100, EG_p_input_mwh: 100.0}
+    expected: {cap_TJ: 2.56, EG_b_back_calc_TJ: 2.88, cap_binding: true, BE_unc_t: 288.0, BE_adj_t: 259.2, BAU_t: 288.0, BE_t: 259.2, delta_t: 28.8}
+    working:
+      - "BE_unc_t = 100.0 × 0.0036 × 8.0 × 100 = 288.0"
+      - "BE_adj_t = 288.0 × (1 − 0.10) = 259.2"
+      - "delta_t = 288.0 − 259.2 = 28.8"
+  - id: L2-05d
+    description: >-
+      Two households, one with two devices. The cap is applied to each household's combined
+      use, as §14.1.4(b) describes.
+    declared: {cap_in_method_2: "applies (§7.4.2.1)", cap_scope: "each household (§14.1.4(b))"}
+    input:
+      households:
+        H1: {devices_mwh: {D-1001: 1.2, D-1002: 0.8}}
+        H2: {devices_mwh: {D-1003: 0.5}}
+    expected: {household_cap_TJ: 0.0256, EG_b_adj_TJ: 0.04, BE_unc_t: 4.0, BE_adj_t: 3.6, BAU_t: 4.0, BE_t: 3.6, delta_t: 0.4}
+    working:
+      - "household_cap_TJ = 0.0064 × 4.0 = 0.0256"
+      - "H1_back_calc_TJ = (1.2 + 0.8) × 0.0036 × 8.0 = 0.0576, above 0.0256, so H1 contributes 0.0256."
+      - "H2_back_calc_TJ = 0.5 × 0.0036 × 8.0 = 0.0144, below 0.0256, so H2 contributes 0.0144."
+      - "EG_b_adj_TJ = 0.0256 + 0.0144 = 0.04"
+      - "BE_unc_t = 0.04 × 100 = 4.0"
+      - "BE_adj_t = 4.0 × (1 − 0.10) = 3.6"
+    detects:
+      - error: Cap applied to the fleet with users counted from devices (3 × 4 = 12 users)
+        output: {EG_b_adj_TJ: 0.072, BE_unc_t: 7.2, BE_t: 6.48}
+      - error: Cap applied to the fleet with users counted from households (2 × 4 = 8 users)
+        output: {EG_b_adj_TJ: 0.0512, BE_unc_t: 5.12, BE_t: 4.608}
+tolerance:
+  absolute: 0.000001
+  note: tCO2e and TJ.
+open_questions:
+  - id: Q09
+    text: >-
+      §7.4.2.1 says the back-calculated baseline "shall be capped" and §7.4.2.3 computes the
+      capped energy for every method, but only the Method 3 equation (Eq. 14) uses it. The
+      Method 1 and Method 2 equations (Eqs. 12 and 13) compute uncertainty-adjusted baseline
+      emissions without it. In cases b and c the crediting baseline is 11% lower when the
+      cap is applied (230.4 against 259.2 tCO2e).
+    effect: "Crediting baseline of 230.4 or 259.2 tCO2e (L2-05b and L2-05c)."
+  - id: Q10
+    text: >-
+      Eq. 11 applies the cap to the fleet, with users counted from operational devices,
+      while §14.1.4(b) aggregates a household's devices against that household's cap. With
+      several devices in some households the three readings give 4.0, 5.12 and 7.2 tCO2e in
+      case d.
+    effect: "Uncertainty-adjusted baseline of 4.0, 5.12 or 7.2 tCO2e (L2-05d)."
+randomisation:
+  vary:
+    - number of devices and households, with one to three devices per household
+    - energy per device drawn so that the cap binds for some households and not others
+    - specific-consumption ratio between 3 and 12, P_CAP from the two methodology categories, household size between 3 and 7, DAF between 0 and 0.2
+  invariant: >-
+    The cap is compared with back-calculated energy before the downward adjustment factor,
+    the crediting baseline never exceeds business as usual, and the reported difference
+    equals business as usual minus the crediting baseline.
+checklist_rows: [17]

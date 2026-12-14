@@ -1,0 +1,23 @@
+# What a system has to expose for a VVB to test the step from raw readings to device energy.
+# Built from the 14 Layer 1 cases that could not be put to the MECD v2.0 implementation,
+# because it receives only each device's energy for the period (see results.md).
+
+requirements:
+  - need: Readings at least hourly for each device, with the physical ceiling applied and the rule used
+    cases: [L1-01a, L1-01b]
+  - need: Day-level records that tell a recorded zero from a day with no record, and flag days above the daily ceiling
+    cases: [L1-01c, L1-02a]
+  - need: The number of flagged readings in the period and the declared investigation threshold
+    cases: [L1-01d, L1-01e]
+  - need: The registration or commissioning date of each device
+    cases: [L1-04a]
+  - need: The declared gap-fill choice, including the choice not to fill
+    cases: [L1-02b, L1-05b]
+  - need: The declared percentile method and the values it is taken over
+    cases: [L1-06a, L1-06b, L1-06c]
+  - need: The declared start of possible data, and the day counts behind each device's gap share
+    cases: [L1-07a, L1-07b]
+note: >-
+  L1-05c and L1-05d were run on the implementation's gap rule and matched on the device's
+  treatment, but their day counts are also made before the implementation and fall under the
+  last requirement.

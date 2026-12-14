@@ -1,0 +1,92 @@
+id: L1-03
+version: 1.0.0
+title: Duplicate device-day records
+layer: 1
+basis: documented-failure
+tests: >-
+  Each device-day counts once. Identical repeats collapse to one record, rows with no value
+  add nothing, and two different values for the same device-day are raised as an exception
+  rather than added together or resolved silently.
+methodology: {name: MECD, version: "2.0"}
+clauses:
+  - ref: MECD v2.0 §14.4.2.1
+    text: "The CTEC data management system shall include automated checks to identify outliers, errors, or potential tampering."
+  - ref: MECD v2.0 §14.1.3(e)
+    text: "The VVB shall validate the data aggregation scripts/algorithms and audit the consolidated project database summaries (via spot-checking) to verify compliance."
+sources:
+  - id: GS11817-VR
+    locator: Appendix 4, Table 2, CL#03 item 1(c), raised 26 September 2025
+    note: >-
+      The verifier found repeated stove IDs for single days in the dataset it received. The
+      developer traced them to a join of two tables used to build the spreadsheet, which
+      added rows with empty values. The database connected to the digital methodology was
+      not affected.
+declarations:
+  - name: duplicate_rule
+    meaning: How repeated records for one device-day are resolved.
+    options: ["identical records collapse to one; empty records add nothing; conflicting values are an exception and the day counts as missing until resolved"]
+parameters:
+  device: D-0301
+  period: {start: "2024-01-01", end: "2024-01-03", days: 3}
+cases:
+  - id: L1-03a
+    description: An exact repeat and an empty row from a table join.
+    declared: {duplicate_rule: "identical records collapse to one; empty records add nothing; conflicting values are an exception and the day counts as missing until resolved"}
+    input:
+      daily_kwh:
+        - {date: "2024-01-01", kwh: 1.4}
+        - {date: "2024-01-01", kwh: null}
+        - {date: "2024-01-02", kwh: 0.8}
+        - {date: "2024-01-03", kwh: 1.1}
+        - {date: "2024-01-03", kwh: 1.1}
+    expected:
+      days_with_data: 3
+      days_missing: 0
+      records_collapsed: 2
+      energy_recorded_kwh: 3.3
+      exceptions: []
+    working:
+      - "1 January: one value (1.4) and one empty row, so one record of 1.4."
+      - "3 January: two identical values (1.1), so one record of 1.1."
+      - "energy_recorded_kwh = 1.4 + 0.8 + 1.1 = 3.3"
+    detects:
+      - error: Repeated rows summed
+        output: {energy_recorded_kwh: 4.4}
+  - id: L1-03b
+    description: Two different values for one device-day.
+    declared: {duplicate_rule: "identical records collapse to one; empty records add nothing; conflicting values are an exception and the day counts as missing until resolved"}
+    input:
+      daily_kwh:
+        - {date: "2024-01-01", kwh: 1.4}
+        - {date: "2024-01-02", kwh: 0.8}
+        - {date: "2024-01-02", kwh: 2.6}
+        - {date: "2024-01-03", kwh: 1.1}
+    expected:
+      days_with_data: 2
+      days_missing: 1
+      records_collapsed: 0
+      energy_recorded_kwh: 2.5
+      exceptions: [{date: "2024-01-02", values_kwh: [0.8, 2.6], reason: conflicting values for one device-day}]
+    working:
+      - "2 January carries 0.8 and 2.6 kWh. Neither can be preferred without the raw readings, so the day is an exception and counts as missing."
+      - "energy_recorded_kwh = 1.4 + 1.1 = 2.5"
+    detects:
+      - error: Conflicting values summed
+        output: {energy_recorded_kwh: 5.9}
+      - error: Larger value kept
+        output: {energy_recorded_kwh: 5.1}
+      - error: Smaller or first value kept without an exception
+        output: {energy_recorded_kwh: 3.3, exceptions: []}
+tolerance:
+  absolute: 0.0005
+  note: Energy in kWh. Counts and exceptions must match exactly.
+open_questions: []
+randomisation:
+  vary:
+    - number of devices between 1 and 20 and period length between 3 and 31 days
+    - number of exact repeats, empty rows and conflicting pairs, each between 0 and 5
+    - order of records shuffled
+  invariant: >-
+    The energy total equals the sum over distinct device-days with an unambiguous value, and
+    every device-day with conflicting values appears in the exceptions.
+checklist_rows: [10, 14]

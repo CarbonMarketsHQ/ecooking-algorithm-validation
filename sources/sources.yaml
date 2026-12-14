@@ -1,0 +1,135 @@
+# Sources register. Every vector, checklist row and clause anchor cites a key from this file.
+#
+# role:
+#   reference      - expected outputs are worked from this source
+#   failure-record - a public record of an error that a vector reproduces
+#   anchor         - a requirement or recommendation the package builds on
+#   under-test     - an implementation the demonstration runs; never a source of expected outputs
+#
+# Every source listed here is public. Interview material appears only where the
+# interviewee agreed to the attribution shown.
+
+MECD-2.0:
+  cite: "Gold Standard, 2026a"
+  citation: "Gold Standard. (2026, May 5). Metered and measured energy cooking devices (MECD) (Version 2.0, PAA-M400-09)."
+  url: https://globalgoals.goldstandard.org/standards/431_V2.0_PAA-M400-09_MECD.pdf
+  role: reference
+  note: Layer 1 vectors rest on its clause text (§§14.1.3, 14.1.4, 14.4). Layer 2 vectors rest on its equations (Eqs. 2 to 30).
+
+MECD-1.1:
+  cite: "Gold Standard, 2022"
+  citation: "Gold Standard. (2022, October 25). Methodology for metered & measured energy cooking devices (Version 1.1)."
+  url: https://globalgoals.goldstandard.org/standards/431_V1.1_EE_ICS_Methodology-for-Metered-and-Measured-Energy-Cooking-Devices.pdf
+  role: reference
+  note: The methodology GS11817 applied. Used for the demonstration recomputation and for the leakage-option numbering in vector L2-04.
+
+GS-ERTOOL-GS11817:
+  cite: "ATEC, 2025"
+  citation: "ATEC. (2025, August 8). GS 11817 Method 2, 431.2 V1.1 MECD ER verification calculation tool, Bangladesh, monitoring period 1 [Spreadsheet]. Gold Standard assurance platform."
+  url: https://assurance-platform.goldstandard.org/project-documents/GS11817
+  role: reference
+  note: Gold Standard's MECD v1.1 Method 2 emission-reduction tool, as filled in for GS11817 for its first monitoring period. The demonstration recalculates it with the second period's parameters and the device total from the Hedera record.
+
+GS-PILOT-VVB:
+  cite: "Gold Standard, 2025a"
+  citation: "Gold Standard. (2025, February 15). dMRV validation and verification requirements (Pilot VVB requirements, Version 0.1)."
+  url: https://globalgoals.goldstandard.org/standards/DMRV-Programme-VVB-Requirements-v.0.1.pdf
+  role: anchor
+  note: §3.2.1 independent calculations; §3.2.2 cross-checks against sales records and theoretical maximum output; §3.2.3 remote audit; §3.2.4 calibration records; §3.2.5 calculation and algorithm; §3.2.6 quality control and updates.
+
+GS-PILOT-REQ:
+  cite: "Gold Standard, 2024"
+  citation: "Gold Standard. (2024, October 10). Application of GS4GG requirements with dMRV solution (Pilot programme requirements, Version 0.1)."
+  url: https://globalgoals.goldstandard.org/standards/DMRV-Programme-DMRV-Requirements-pilot-v0.1.pdf
+  role: anchor
+
+GS-PILOT-DECISIONS-Q1-2025:
+  cite: "Gold Standard, 2025b"
+  citation: "Gold Standard. (2025). Pilot core document: Decision summary, Q1 2025."
+  url: https://globalgoals.goldstandard.org/standards/Pilot-decisions-Q1-2025.pdf
+  role: anchor
+  note: Admission of GS11817 to the dMRV pilot on 15 February 2025, with conditions on the energy use of the dMRV system and on data security.
+
+GS11817-VR:
+  cite: "Earthood, 2026"
+  citation: "Earthood. (2026, February 26). Verification report: ATEC eCook Bangladesh (GS11817), Interim Issuance Track [Project document]. Gold Standard assurance platform."
+  url: https://assurance-platform.goldstandard.org/project-documents/GS11817
+  role: failure-record
+  note: Findings CL#01, CL#02, CL#03 and CAR#01 (Appendix 4, Tables 2 and 3) record the errors that vectors L1-01 to L1-04, L2-01, L2-02, L2-04 and L2-07 reproduce.
+
+GS11817-MR:
+  cite: "ATEC, 2026"
+  citation: "ATEC. (2026, February 27). Monitoring report: ATEC eCook Bangladesh (GS11817), Interim Issuance Track [Project document]. Gold Standard assurance platform."
+  url: https://assurance-platform.goldstandard.org/project-documents/GS11817
+  role: reference
+
+GS11817-HEDERA:
+  cite: "Hedera record"
+  citation: "GS11817 record on Hedera mainnet. (2026, March 22). Records of the MECD digital methodology used for GS11817: policy message 1774178235.879591074; device list 1774179241.748917704; monitoring report 1774179365.862960000; token creation 1774179880.374887000. Retrieved 6 October 2026 through the Guardian indexer and the Hedera mirror node."
+  url: https://atlas.carbonmarketshq.com
+  role: reference
+  note: Source of the device total of 675,044.94 kWh used in the demonstration.
+
+GS11817-REGISTRY:
+  cite: "Gold Standard, 2026d"
+  citation: "Gold Standard. (2026). Electric Cooking Program in Bangladesh by ATEC-VPA02 [Project record and credit records]. Gold Standard registry. Retrieved 1 October 2026."
+  url: https://registry.goldstandard.org/projects/details/3838
+  role: reference
+
+D-SMART-1.0:
+  cite: "Gold Standard, 2026b"
+  citation: "Gold Standard. (2026, May 5). Methodology Tool 7: Digital stove monitoring, analysis and reporting (D-SMART) (Version 1.0, PAA-MT400-07)."
+  url: https://globalgoals.goldstandard.org/standards/407.6_V1.0_PAA_MT400-07_D-SMART.pdf
+  role: anchor
+  note: Annex A.3 is a precedent for stove-use monitors. Its 5% error rate and 50-file sample are not defaults for metered electricity.
+
+RECH-5.0:
+  cite: "Gold Standard, 2026c"
+  citation: "Gold Standard. (2026, May 5). Reduced emissions from cooking and heating (RECH) (Version 5.0, PAA-M400-08)."
+  url: https://globalgoals.goldstandard.org/standards/407_v5.0_PAA-M400-08_Reduced-Emission-from-Cooking-and-Heating.pdf
+  role: anchor
+  note: §14.1.4 retention period, used in checklist row 12.
+
+ICVCM-2026:
+  cite: "ICVCM, 2026"
+  citation: "ICVCM, Integrity Council for the Voluntary Carbon Market. (2026, September). Continuous Improvement Work Program report: Digital monitoring, reporting and verification (Version 1.0)."
+  url: https://icvcm.org/wp-content/uploads/2026/09/FINAL-CIWP-6-DMRV-Report-18Sep2026.pdf
+  role: anchor
+  note: §6.2 re-approval triggers; §6.7 disclosure or independently reviewed alternative; §§6.10 to 6.12 full data pipeline and conservative deductions. These are working-group recommendations, not CCP requirements.
+
+STUDY-WSA:
+  cite: "Workstream A"
+  citation: "Workstream A. (2026). Mapping of dMRV initiatives, platforms and interactions [Draft deliverable]. Study on the end-to-end digital value chain of an eCooking carbon credit, Modern Energy Cooking Services."
+  role: anchor
+  note: Source of the four dMRV levels (Level 0 to Level 3) and the weakest-link rule used for grading.
+
+STUDY-WSB:
+  cite: "Workstream B"
+  citation: "Workstream B. (2026). Standards and integrity [Draft deliverable, Version 1.2]. Study on the end-to-end digital value chain of an eCooking carbon credit, Modern Energy Cooking Services."
+  role: anchor
+  note: Section 3.2 (five-step validation procedure), Section 3.5 (evidence package), Table 4 (integrity controls), Table 7 action A1.
+
+STUDY-WSC:
+  cite: "Workstream C"
+  citation: "Workstream C. (2026). Project-level dMRV architecture [Draft deliverable, Version 1.1]. Study on the end-to-end digital value chain of an eCooking carbon credit, Modern Energy Cooking Services."
+  role: anchor
+  note: Table 6 (23 operating requirements) is the backbone of the checklist. Box 1 sets out the GS11817 calculation.
+
+VERIFIER-INTERVIEW-2026-08:
+  cite: "interview with a verification body, 24 August 2026"
+  citation: "Interview with a verification body, 24 August 2026 (study interview, cited by role because attribution has not been agreed)."
+  role: anchor
+  note: The verification body described its approach as output equivalence with the manual calculation. The objection that equivalence proves only the cases tested was the study team's, discussed in the interview.
+
+MECD-2.0-IMPL:
+  cite: "CarbonMarketsHQ, 2026b"
+  citation: "CarbonMarketsHQ. (2026). MECD v2.0 digital methodology for Hedera Guardian [Software]. hashgraph/guardian, Methodology Library."
+  url: https://github.com/hashgraph/guardian/tree/develop/Methodology%20Library/Gold%20Standard/Metered%20Energy%20Cooking/MECD%20v2.0
+  role: under-test
+  note: The implementation run in the demonstration. It is never a source of expected outputs.
+
+GS11817-IMPL:
+  cite: "CarbonMarketsHQ, 2026a"
+  citation: "CarbonMarketsHQ. (2026, March 22). MECD v1.2 digital methodology for Hedera Guardian, as used for GS11817 [Software]. Published on Hedera mainnet, policy message 1774178235.879591074."
+  role: under-test
+  note: Its calculation block is rerun in the demonstration on the Hedera record. It is never a source of expected outputs.

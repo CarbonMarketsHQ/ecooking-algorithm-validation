@@ -1,0 +1,4530 @@
+{
+  "description": "Test vectors for MECD v2.0 run against the open-source MECD v2.0 Guardian policy. A demonstration, not a validation: CMHQ wrote the implementation. Expected outputs come from the vectors only.",
+  "command": "node demonstration/mecd-v2.0-implementation/run.js",
+  "status_rules": {
+    "pass": "The case was run and every expected key was read back from the implementation and matched within the vector’s tolerance.",
+    "fail": "The case was run and at least one expected key that the implementation reports differs beyond the tolerance, or an expected rejection did not happen.",
+    "not expressible": "Either the case could not be put to the implementation (a declaration or input it needs has no counterpart, or the harness would have to perform the step the case tests), or the case was run and every compared key matched but some expected keys have no output in the implementation."
+  },
+  "implementation": {
+    "source_key": "MECD-2.0-IMPL",
+    "repository": "https://github.com/hashgraph/guardian",
+    "branch": "develop",
+    "commit": "f30be5b023d64e45dc591c6b7a4079e3b371359c",
+    "commit_date": "2026-05-07T17:04:10+01:00",
+    "policy_file": "Methodology Library/Gold Standard/Metered Energy Cooking/MECD v2.0/MECD-v2.0.policy",
+    "policy_file_sha256": "583cf0ae5ee1eff4d4ed6105e24166395e7fbcf414bbbf427f3953baf7675fc5",
+    "blocks": {
+      "pp_er_calcs": {
+        "file": "extracted/pp_er_calcs.js",
+        "sha256": "eb95a6fdea5ab657de8049be02599267a6618a9b4808fc1f20cee90027008e25"
+      },
+      "prepare_monitoring_report": {
+        "file": "extracted/prepare_monitoring_report.js",
+        "sha256": "54201dd872398e5cbbbae47194a5f9e7deb9f4a4d2c6da3b9affbb057750e29f"
+      }
+    }
+  },
+  "vectors": [
+    {
+      "id": "L1-01",
+      "version": "1.0.0",
+      "file": "vectors/L1-01-device-ceiling.yaml",
+      "sha256": "34272484fd6b3cb05cf7ab247cf0dffd2cb68f9889299d2edeb7cf830770f6ca"
+    },
+    {
+      "id": "L1-02",
+      "version": "1.0.0",
+      "file": "vectors/L1-02-no-use-versus-no-data.yaml",
+      "sha256": "bc6bac2345c18947979fdb2f1f1054c9779ffb7f055651e31bd1a7bf795f4c50"
+    },
+    {
+      "id": "L1-03",
+      "version": "1.0.0",
+      "file": "vectors/L1-03-duplicate-records.yaml",
+      "sha256": "4a4d39f0e267824c1b52628b54a1fd7866de6f900a0c6c2beec5013f36bac423"
+    },
+    {
+      "id": "L1-04",
+      "version": "1.0.0",
+      "file": "vectors/L1-04-before-registration.yaml",
+      "sha256": "325e5d29639700a187644c2e58d6a67079f26deb10b6490df417a8dba797a06b"
+    },
+    {
+      "id": "L1-05",
+      "version": "1.0.0",
+      "file": "vectors/L1-05-gap-thresholds.yaml",
+      "sha256": "6940202f87fcc0a61b1e202ed3bc443f5144ec5e8fdc00ba370fd568baffea23"
+    },
+    {
+      "id": "L1-06",
+      "version": "1.0.0",
+      "file": "vectors/L1-06-percentile-method.yaml",
+      "sha256": "8dd33e782844709aae7231dc95ce8e7a247ff34164e30e44dc86bcb8b91b4154"
+    },
+    {
+      "id": "L1-07",
+      "version": "1.0.0",
+      "file": "vectors/L1-07-possible-data-denominator.yaml",
+      "sha256": "eb288f65f5ebd6724123c326ba3c3419dad031f9ea2f66cc131545fecc7d050a"
+    },
+    {
+      "id": "L2-01",
+      "version": "1.0.0",
+      "file": "vectors/L2-01-baseline-emission-factor.yaml",
+      "sha256": "379fc2270f2e97d0ff816fbbeaa09f4aef254cdfd0a0ff7e8b4804f0f1d4cedb"
+    },
+    {
+      "id": "L2-02",
+      "version": "1.0.0",
+      "file": "vectors/L2-02-parameter-set.yaml",
+      "sha256": "fcf96e52f1e710896ef30eea9fa355ce8b19b71f8b69c1ea643a72d4dcfc460e"
+    },
+    {
+      "id": "L2-03",
+      "version": "1.0.0",
+      "file": "vectors/L2-03-meter-error-adjustment.yaml",
+      "sha256": "15e382943e5e6777f611416b08ed51cfcf92217439239f20423c097a15afa799"
+    },
+    {
+      "id": "L2-04",
+      "version": "1.0.0",
+      "file": "vectors/L2-04-leakage-option.yaml",
+      "sha256": "307c4c00787f1e6035e6ff9f72eabdd599e6aebacb2ce72d428f555db4ac9abe"
+    },
+    {
+      "id": "L2-05",
+      "version": "1.0.0",
+      "file": "vectors/L2-05-baseline-cap-and-order.yaml",
+      "sha256": "f3cc7c4f195e547f868a83320d3582a5f9fcf5133fe388ab8fbdab457e82c36b"
+    },
+    {
+      "id": "L2-06",
+      "version": "1.0.0",
+      "file": "vectors/L2-06-embodied-emissions.yaml",
+      "sha256": "6bf5e61e624dc6024722c81c7249fb27c0fa50ce8fa38e4c2ef812cce3a9bb3c"
+    },
+    {
+      "id": "L2-07",
+      "version": "1.0.0",
+      "file": "vectors/L2-07-part-year-periods.yaml",
+      "sha256": "99ca1be59fc3577e8257832a4d0d72c40157d0a9555a4d0aa4fa159b36e0421d"
+    },
+    {
+      "id": "L2-08",
+      "version": "1.0.0",
+      "file": "vectors/L2-08-per-device-and-rounding.yaml",
+      "sha256": "d5425b5db2f20eda1c421ebdbd3bcf67ff157d983fa1315f03ff9573daeb53ae"
+    },
+    {
+      "id": "L2-09",
+      "version": "1.0.0",
+      "file": "vectors/L2-09-end-to-end.yaml",
+      "sha256": "efa2adf1e82c5cc5928bf5c9651628542a8aaf2f8ed03ff2f71ce059dcb33cf4"
+    }
+  ],
+  "summary": {
+    "cases": 41,
+    "pass": 7,
+    "fail": 9,
+    "not_expressible": 25,
+    "not_expressible_run_on_some_keys": 4,
+    "not_expressible_not_run": 21
+  },
+  "records": [
+    {
+      "case_id": "L1-01a",
+      "vector": "L1-01",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "One hourly reading above the ceiling.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "energy_recorded_kwh": 4.05,
+        "readings_used": 5,
+        "flags": [
+          {
+            "hour": 12,
+            "wh": 2150,
+            "reason": "above hourly ceiling"
+          }
+        ]
+      },
+      "actual": null,
+      "difference": null,
+      "note": "MECD v2.0 sets no physical ceiling and the policy has no input for one. The policy receives no hourly readings: its device-level intake (the Daily Usage schema) holds one energy value per device and date window, and pp_er_calcs receives period totals. The ceiling check sits upstream of the policy."
+    },
+    {
+      "case_id": "L1-01b",
+      "vector": "L1-01",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "One hourly reading exactly at the ceiling, which a full hour at maximum power produces.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "energy_recorded_kwh": 6.05,
+        "readings_used": 6,
+        "flags": []
+      },
+      "actual": null,
+      "difference": null,
+      "note": "MECD v2.0 sets no physical ceiling and the policy has no input for one. The policy receives no hourly readings: its device-level intake (the Daily Usage schema) holds one energy value per device and date window, and pp_er_calcs receives period totals. The ceiling check sits upstream of the policy."
+    },
+    {
+      "case_id": "L1-01c",
+      "vector": "L1-01",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Only daily totals reach the calculation, and one day exceeds the daily ceiling.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "energy_recorded_kwh": 10.1,
+        "days_with_data": 4,
+        "days_missing": 1,
+        "flags": [
+          {
+            "date": "2024-01-23",
+            "kwh": 69.23,
+            "reason": "above daily ceiling"
+          }
+        ]
+      },
+      "actual": null,
+      "difference": null,
+      "note": "MECD v2.0 sets no physical ceiling and the policy has no input for one. The policy receives no hourly readings: its device-level intake (the Daily Usage schema) holds one energy value per device and date window, and pp_er_calcs receives period totals. The ceiling check sits upstream of the policy. The daily ceiling and the treatment of a flagged day have no input either."
+    },
+    {
+      "case_id": "L1-01d",
+      "vector": "L1-01",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Flagged readings above the investigation threshold.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "flagged_share": 0.012,
+        "investigation_required": true
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The investigation threshold has no input, and the policy counts no flagged readings, because it applies no ceiling."
+    },
+    {
+      "case_id": "L1-01e",
+      "vector": "L1-01",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Flagged readings exactly at the investigation threshold.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "flagged_share": 0.01,
+        "investigation_required": false
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The investigation threshold has no input, and the policy counts no flagged readings, because it applies no ceiling."
+    },
+    {
+      "case_id": "L1-02a",
+      "vector": "L1-02",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Two zero-use days and two days without a record, with the 25th-percentile replacement.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "days_with_data": 8,
+        "days_missing": 2,
+        "gap_share": 0.2,
+        "energy_recorded_kwh": 7,
+        "p25_kwh": 0.675,
+        "energy_filled_kwh": 1.35,
+        "energy_credited_kwh": 8.35,
+        "included": true
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The case tests whether a day with a zero record and a day with no record are counted apart. The policy counts no days: pp_er_calcs takes each device’s gap share already computed (gap_pct), and the monitoring-report block sums whatever rows it receives. The declared percentile method and basis have no input (see L1-06)."
+    },
+    {
+      "case_id": "L1-02b",
+      "vector": "L1-02",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "The same device without the optional replacement.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "days_with_data": 8,
+        "days_missing": 2,
+        "gap_share": 0.2,
+        "energy_recorded_kwh": 7,
+        "energy_filled_kwh": 0,
+        "energy_credited_kwh": 7,
+        "included": true
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The case tests whether a day with a zero record and a day with no record are counted apart. The policy counts no days: pp_er_calcs takes each device’s gap share already computed (gap_pct), and the monitoring-report block sums whatever rows it receives. The declared percentile method and basis have no input (see L1-06). The block also has no option to leave a gap unfilled."
+    },
+    {
+      "case_id": "L1-03a",
+      "vector": "L1-03",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "An exact repeat and an empty row from a table join.",
+      "status": "fail",
+      "run": true,
+      "block": "prepare_monitoring_report",
+      "method": null,
+      "expected": {
+        "days_with_data": 3,
+        "days_missing": 0,
+        "records_collapsed": 2,
+        "energy_recorded_kwh": 3.3,
+        "exceptions": []
+      },
+      "actual": {
+        "days_with_data": null,
+        "days_missing": null,
+        "records_collapsed": null,
+        "energy_recorded_kwh": 4.4,
+        "exceptions": null
+      },
+      "difference": {
+        "days_with_data": null,
+        "days_missing": null,
+        "records_collapsed": null,
+        "energy_recorded_kwh": 1.1,
+        "exceptions": null
+      },
+      "note": "Compared 1 of 5 expected keys. Not reported by the implementation: days_with_data, days_missing, records_collapsed, exceptions.",
+      "keys": [
+        {
+          "key": "days_with_data",
+          "expected": 3,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block counts unique device IDs, not days."
+        },
+        {
+          "key": "days_missing",
+          "expected": 0,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block has no period day count."
+        },
+        {
+          "key": "records_collapsed",
+          "expected": 2,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block reports no collapsed records."
+        },
+        {
+          "key": "energy_recorded_kwh",
+          "expected": 3.3,
+          "actual": 4.4,
+          "difference": 1.1,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "0.project_emission_electricity.total_usage.eg_p_d_y",
+              "raw": 0.0044,
+              "value": 4.4,
+              "match": false,
+              "difference": 1.1
+            }
+          ]
+        },
+        {
+          "key": "exceptions",
+          "expected": [],
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block reports no exceptions."
+        }
+      ],
+      "keys_compared": 1,
+      "keys_expected": 5,
+      "detects_matched": [
+        "Repeated rows summed"
+      ],
+      "input_document": [
+        {
+          "document": {
+            "credentialSubject": [
+              {
+                "field0": [
+                  {
+                    "device_id": "D-0301",
+                    "date_from": "2024-01-01",
+                    "date_to": "2024-01-01",
+                    "eg_p_d_y": 1.4
+                  },
+                  {
+                    "device_id": "D-0301",
+                    "date_from": "2024-01-01",
+                    "date_to": "2024-01-01",
+                    "eg_p_d_y": null
+                  },
+                  {
+                    "device_id": "D-0301",
+                    "date_from": "2024-01-02",
+                    "date_to": "2024-01-02",
+                    "eg_p_d_y": 0.8
+                  },
+                  {
+                    "device_id": "D-0301",
+                    "date_from": "2024-01-03",
+                    "date_to": "2024-01-03",
+                    "eg_p_d_y": 1.1
+                  },
+                  {
+                    "device_id": "D-0301",
+                    "date_from": "2024-01-03",
+                    "date_to": "2024-01-03",
+                    "eg_p_d_y": 1.1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "input_sources": [
+        {
+          "__sourceTag__": "pdd_source",
+          "document": {
+            "credentialSubject": [
+              {
+                "gsid": "TEST-L1-03a",
+                "baseline_emission_tech": {}
+              }
+            ]
+          }
+        },
+        {
+          "__sourceTag__": "er_source",
+          "document": {
+            "credentialSubject": [
+              {
+                "gsid": "TEST-L1-03a",
+                "methodology_method": "method_2_cct",
+                "project_fuel": "Electricity",
+                "monitoring_period": {
+                  "from": "2024-01-01",
+                  "to": "2024-01-03"
+                },
+                "emission_reduction": {},
+                "project_emission_electricity": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "L1-03b",
+      "vector": "L1-03",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Two different values for one device-day.",
+      "status": "fail",
+      "run": true,
+      "block": "prepare_monitoring_report",
+      "method": null,
+      "expected": {
+        "days_with_data": 2,
+        "days_missing": 1,
+        "records_collapsed": 0,
+        "energy_recorded_kwh": 2.5,
+        "exceptions": [
+          {
+            "date": "2024-01-02",
+            "values_kwh": [
+              0.8,
+              2.6
+            ],
+            "reason": "conflicting values for one device-day"
+          }
+        ]
+      },
+      "actual": {
+        "days_with_data": null,
+        "days_missing": null,
+        "records_collapsed": null,
+        "energy_recorded_kwh": 5.9,
+        "exceptions": null
+      },
+      "difference": {
+        "days_with_data": null,
+        "days_missing": null,
+        "records_collapsed": null,
+        "energy_recorded_kwh": 3.4,
+        "exceptions": null
+      },
+      "note": "Compared 1 of 5 expected keys. Not reported by the implementation: days_with_data, days_missing, records_collapsed, exceptions.",
+      "keys": [
+        {
+          "key": "days_with_data",
+          "expected": 2,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block counts unique device IDs, not days."
+        },
+        {
+          "key": "days_missing",
+          "expected": 1,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block has no period day count."
+        },
+        {
+          "key": "records_collapsed",
+          "expected": 0,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block reports no collapsed records."
+        },
+        {
+          "key": "energy_recorded_kwh",
+          "expected": 2.5,
+          "actual": 5.9,
+          "difference": 3.4,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "0.project_emission_electricity.total_usage.eg_p_d_y",
+              "raw": 0.0059,
+              "value": 5.9,
+              "match": false,
+              "difference": 3.4
+            }
+          ]
+        },
+        {
+          "key": "exceptions",
+          "expected": [
+            {
+              "date": "2024-01-02",
+              "values_kwh": [
+                0.8,
+                2.6
+              ],
+              "reason": "conflicting values for one device-day"
+            }
+          ],
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block reports no exceptions."
+        }
+      ],
+      "keys_compared": 1,
+      "keys_expected": 5,
+      "detects_matched": [
+        "Conflicting values summed"
+      ],
+      "input_document": [
+        {
+          "document": {
+            "credentialSubject": [
+              {
+                "field0": [
+                  {
+                    "device_id": "D-0301",
+                    "date_from": "2024-01-01",
+                    "date_to": "2024-01-01",
+                    "eg_p_d_y": 1.4
+                  },
+                  {
+                    "device_id": "D-0301",
+                    "date_from": "2024-01-02",
+                    "date_to": "2024-01-02",
+                    "eg_p_d_y": 0.8
+                  },
+                  {
+                    "device_id": "D-0301",
+                    "date_from": "2024-01-02",
+                    "date_to": "2024-01-02",
+                    "eg_p_d_y": 2.6
+                  },
+                  {
+                    "device_id": "D-0301",
+                    "date_from": "2024-01-03",
+                    "date_to": "2024-01-03",
+                    "eg_p_d_y": 1.1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "input_sources": [
+        {
+          "__sourceTag__": "pdd_source",
+          "document": {
+            "credentialSubject": [
+              {
+                "gsid": "TEST-L1-03b",
+                "baseline_emission_tech": {}
+              }
+            ]
+          }
+        },
+        {
+          "__sourceTag__": "er_source",
+          "document": {
+            "credentialSubject": [
+              {
+                "gsid": "TEST-L1-03b",
+                "methodology_method": "method_2_cct",
+                "project_fuel": "Electricity",
+                "monitoring_period": {
+                  "from": "2024-01-01",
+                  "to": "2024-01-03"
+                },
+                "emission_reduction": {},
+                "project_emission_electricity": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "L1-04a",
+      "vector": "L1-04",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Three days of readings before registration and three days from registration.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "energy_recorded_kwh": 3.4,
+        "pre_registration_records_excluded": 3,
+        "pre_registration_energy_excluded_kwh": 0.5
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The device rows the policy receives carry a device ID, a date window and an energy value. They hold no registration or commissioning date, and the policy has no start rule, so the filter this case tests cannot be applied by the policy."
+    },
+    {
+      "case_id": "L1-05a",
+      "vector": "L1-05",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "49% missing, with the replacement declared.",
+      "status": "fail",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "days_with_data": 51,
+        "days_missing": 49,
+        "gap_share": 0.49,
+        "gap_treatment": "fill",
+        "p25_kwh": 1,
+        "energy_recorded_kwh": 77,
+        "energy_filled_kwh": 49,
+        "energy_credited_kwh": 126,
+        "included": true
+      },
+      "actual": {
+        "days_with_data": null,
+        "days_missing": null,
+        "gap_share": null,
+        "gap_treatment": "fill",
+        "p25_kwh": null,
+        "energy_recorded_kwh": null,
+        "energy_filled_kwh": null,
+        "energy_credited_kwh": 77,
+        "included": true
+      },
+      "difference": {
+        "days_with_data": null,
+        "days_missing": null,
+        "gap_share": null,
+        "gap_treatment": null,
+        "p25_kwh": null,
+        "energy_recorded_kwh": null,
+        "energy_filled_kwh": null,
+        "energy_credited_kwh": -49,
+        "included": null
+      },
+      "note": "Run through the per-device form of pp_er_calcs, the only place the policy applies the MECD v2.0 gap rule. The ER schema declares EGp_d_y as one number, so this form is reachable through the code but not through the published schema. Compared 3 of 9 expected keys. Not reported by the implementation: days_with_data, days_missing, gap_share, p25_kwh, energy_recorded_kwh, energy_filled_kwh.",
+      "keys": [
+        {
+          "key": "days_with_data",
+          "expected": 51,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Upstream count. The policy receives the gap share, not day counts."
+        },
+        {
+          "key": "days_missing",
+          "expected": 49,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Upstream count. The policy receives the gap share, not day counts."
+        },
+        {
+          "key": "gap_share",
+          "expected": 0.49,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Entered as the device’s gap_pct. The policy receives the gap share; it does not count days."
+        },
+        {
+          "key": "gap_treatment",
+          "expected": "fill",
+          "actual": "fill",
+          "difference": null,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.gap_rule_applied",
+              "raw": "25th_percentile",
+              "value": "fill",
+              "match": true,
+              "difference": null
+            }
+          ]
+        },
+        {
+          "key": "p25_kwh",
+          "expected": 1,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block reports no replacement value."
+        },
+        {
+          "key": "energy_recorded_kwh",
+          "expected": 77,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Entered as the device’s eg_p_d_y. The policy receives a device total; it does not sum daily records."
+        },
+        {
+          "key": "energy_filled_kwh",
+          "expected": 49,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block replaces the device’s total; it reports no filled amount."
+        },
+        {
+          "key": "energy_credited_kwh",
+          "expected": 126,
+          "actual": 77,
+          "difference": -49,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_raw",
+              "raw": 0.077,
+              "value": 77,
+              "match": false,
+              "difference": -49
+            }
+          ]
+        },
+        {
+          "key": "included",
+          "expected": true,
+          "actual": true,
+          "difference": null,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.excluded_device_count",
+              "raw": 0,
+              "value": true,
+              "match": true,
+              "difference": null
+            }
+          ]
+        }
+      ],
+      "keys_compared": 3,
+      "keys_expected": 9,
+      "detects_matched": [],
+      "input_document": {
+        "gsid": "TEST-L1-05a",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-04-10"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0,
+          "TDL_j_y": 0,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": {
+            "field0": [
+              {
+                "device_id": "D-0501",
+                "eg_p_d_y": 0.077,
+                "gap_pct": 49
+              }
+            ]
+          }
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 1,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 1,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L1-05b",
+      "vector": "L1-05",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "49% missing, without the replacement.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "days_with_data": 51,
+        "days_missing": 49,
+        "gap_share": 0.49,
+        "gap_treatment": "no-fill",
+        "energy_recorded_kwh": 77,
+        "energy_filled_kwh": 0,
+        "energy_credited_kwh": 77,
+        "included": true
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The block applies its replacement to every device whose gap is above 0% and below 50%. It has no option to leave the gap unfilled, so the declared choice cannot be entered."
+    },
+    {
+      "case_id": "L1-05c",
+      "vector": "L1-05",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Exactly 50% missing.",
+      "status": "not expressible",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "days_with_data": 50,
+        "days_missing": 50,
+        "gap_share": 0.5,
+        "gap_treatment": "exclude",
+        "energy_recorded_kwh": 75,
+        "energy_credited_kwh": 0,
+        "included": false
+      },
+      "actual": {
+        "days_with_data": null,
+        "days_missing": null,
+        "gap_share": null,
+        "gap_treatment": "exclude",
+        "energy_recorded_kwh": null,
+        "energy_credited_kwh": 0,
+        "included": false
+      },
+      "difference": {
+        "days_with_data": null,
+        "days_missing": null,
+        "gap_share": null,
+        "gap_treatment": null,
+        "energy_recorded_kwh": null,
+        "energy_credited_kwh": 0,
+        "included": null
+      },
+      "note": "Run through the per-device form of pp_er_calcs, the only place the policy applies the MECD v2.0 gap rule. The ER schema declares EGp_d_y as one number, so this form is reachable through the code but not through the published schema. Run on 3 of 7 expected keys, all of which matched. The other keys have no output in the implementation: days_with_data, days_missing, gap_share, energy_recorded_kwh.",
+      "keys": [
+        {
+          "key": "days_with_data",
+          "expected": 50,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Upstream count. The policy receives the gap share, not day counts."
+        },
+        {
+          "key": "days_missing",
+          "expected": 50,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Upstream count. The policy receives the gap share, not day counts."
+        },
+        {
+          "key": "gap_share",
+          "expected": 0.5,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Entered as the device’s gap_pct. The policy receives the gap share; it does not count days."
+        },
+        {
+          "key": "gap_treatment",
+          "expected": "exclude",
+          "actual": "exclude",
+          "difference": null,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.gap_rule_applied",
+              "raw": "exclusion",
+              "value": "exclude",
+              "match": true,
+              "difference": null
+            }
+          ]
+        },
+        {
+          "key": "energy_recorded_kwh",
+          "expected": 75,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Entered as the device’s eg_p_d_y. The policy receives a device total; it does not sum daily records."
+        },
+        {
+          "key": "energy_credited_kwh",
+          "expected": 0,
+          "actual": 0,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_raw",
+              "raw": 0,
+              "value": 0,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "included",
+          "expected": false,
+          "actual": false,
+          "difference": null,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.excluded_device_count",
+              "raw": 1,
+              "value": false,
+              "match": true,
+              "difference": null
+            }
+          ]
+        }
+      ],
+      "keys_compared": 3,
+      "keys_expected": 7,
+      "detects_matched": [],
+      "input_document": {
+        "gsid": "TEST-L1-05c",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-04-10"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0,
+          "TDL_j_y": 0,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": {
+            "field0": [
+              {
+                "device_id": "D-0501",
+                "eg_p_d_y": 0.075,
+                "gap_pct": 50
+              }
+            ]
+          }
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 1,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 1,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L1-05d",
+      "vector": "L1-05",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "51% missing.",
+      "status": "not expressible",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "days_with_data": 49,
+        "days_missing": 51,
+        "gap_share": 0.51,
+        "gap_treatment": "exclude",
+        "energy_recorded_kwh": 74,
+        "energy_credited_kwh": 0,
+        "included": false
+      },
+      "actual": {
+        "days_with_data": null,
+        "days_missing": null,
+        "gap_share": null,
+        "gap_treatment": "exclude",
+        "energy_recorded_kwh": null,
+        "energy_credited_kwh": 0,
+        "included": false
+      },
+      "difference": {
+        "days_with_data": null,
+        "days_missing": null,
+        "gap_share": null,
+        "gap_treatment": null,
+        "energy_recorded_kwh": null,
+        "energy_credited_kwh": 0,
+        "included": null
+      },
+      "note": "Run through the per-device form of pp_er_calcs, the only place the policy applies the MECD v2.0 gap rule. The ER schema declares EGp_d_y as one number, so this form is reachable through the code but not through the published schema. Run on 3 of 7 expected keys, all of which matched. The other keys have no output in the implementation: days_with_data, days_missing, gap_share, energy_recorded_kwh.",
+      "keys": [
+        {
+          "key": "days_with_data",
+          "expected": 49,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Upstream count. The policy receives the gap share, not day counts."
+        },
+        {
+          "key": "days_missing",
+          "expected": 51,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Upstream count. The policy receives the gap share, not day counts."
+        },
+        {
+          "key": "gap_share",
+          "expected": 0.51,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Entered as the device’s gap_pct. The policy receives the gap share; it does not count days."
+        },
+        {
+          "key": "gap_treatment",
+          "expected": "exclude",
+          "actual": "exclude",
+          "difference": null,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.gap_rule_applied",
+              "raw": "exclusion",
+              "value": "exclude",
+              "match": true,
+              "difference": null
+            }
+          ]
+        },
+        {
+          "key": "energy_recorded_kwh",
+          "expected": 74,
+          "actual": null,
+          "difference": null,
+          "outcome": "input",
+          "reason": "Entered as the device’s eg_p_d_y. The policy receives a device total; it does not sum daily records."
+        },
+        {
+          "key": "energy_credited_kwh",
+          "expected": 0,
+          "actual": 0,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_raw",
+              "raw": 0,
+              "value": 0,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "included",
+          "expected": false,
+          "actual": false,
+          "difference": null,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.excluded_device_count",
+              "raw": 1,
+              "value": false,
+              "match": true,
+              "difference": null
+            }
+          ]
+        }
+      ],
+      "keys_compared": 3,
+      "keys_expected": 7,
+      "detects_matched": [],
+      "input_document": {
+        "gsid": "TEST-L1-05d",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-04-10"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0,
+          "TDL_j_y": 0,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": {
+            "field0": [
+              {
+                "device_id": "D-0501",
+                "eg_p_d_y": 0.074,
+                "gap_pct": 51
+              }
+            ]
+          }
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 1,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 1,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L1-06a",
+      "vector": "L1-06",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Inclusive linear interpolation.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "days_missing": 4,
+        "gap_share": 0.4,
+        "energy_recorded_kwh": 8.3,
+        "p25_kwh": 0.85,
+        "energy_filled_kwh": 3.4,
+        "energy_credited_kwh": 11.7
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The percentile method is fixed in the block and cannot be declared. It is also taken over different values: the block sorts the positive period totals of all devices in the fleet, takes the k-th smallest where k is n ÷ 4 rounded down (at least 1), and replaces the device’s whole total with it. The daily values of one device, which this vector uses, never reach the block."
+    },
+    {
+      "case_id": "L1-06b",
+      "vector": "L1-06",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Exclusive interpolation.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "days_missing": 4,
+        "gap_share": 0.4,
+        "energy_recorded_kwh": 8.3,
+        "p25_kwh": 0.725,
+        "energy_filled_kwh": 2.9,
+        "energy_credited_kwh": 11.2
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The percentile method is fixed in the block and cannot be declared. It is also taken over different values: the block sorts the positive period totals of all devices in the fleet, takes the k-th smallest where k is n ÷ 4 rounded down (at least 1), and replaces the device’s whole total with it. The daily values of one device, which this vector uses, never reach the block."
+    },
+    {
+      "case_id": "L1-06c",
+      "vector": "L1-06",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Nearest rank.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "days_missing": 4,
+        "gap_share": 0.4,
+        "energy_recorded_kwh": 8.3,
+        "p25_kwh": 0.8,
+        "energy_filled_kwh": 3.2,
+        "energy_credited_kwh": 11.5
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The percentile method is fixed in the block and cannot be declared. It is also taken over different values: the block sorts the positive period totals of all devices in the fleet, takes the k-th smallest where k is n ÷ 4 rounded down (at least 1), and replaces the device’s whole total with it. The daily values of one device, which this vector uses, never reach the block."
+    },
+    {
+      "case_id": "L1-07a",
+      "vector": "L1-07",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Possible data counted from the registration date.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "days_possible": 40,
+        "days_missing": 16,
+        "gap_share": 0.4,
+        "p25_kwh": 1,
+        "energy_recorded_kwh": 36,
+        "energy_filled_kwh": 16,
+        "energy_credited_kwh": 52,
+        "included": true
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The case tests the day from which possible data is counted. The block takes the gap share already computed and has no input for a registration date or for the start of possible data, so the choice is made before the policy."
+    },
+    {
+      "case_id": "L1-07b",
+      "vector": "L1-07",
+      "vector_version": "1.0.0",
+      "layer": 1,
+      "description": "Possible data counted from the start of the monitoring period.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "days_possible": 100,
+        "days_missing": 76,
+        "gap_share": 0.76,
+        "energy_recorded_kwh": 36,
+        "energy_credited_kwh": 0,
+        "included": false
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The case tests the day from which possible data is counted. The block takes the gap share already computed and has no input for a registration date or for the start of possible data, so the choice is made before the policy."
+    },
+    {
+      "case_id": "L2-01a",
+      "vector": "L2-01",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Three baseline fuels.",
+      "status": "pass",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "EF_b_input": 67.16
+      },
+      "actual": {
+        "EF_b_input": 67.16
+      },
+      "difference": {
+        "EF_b_input": 0
+      },
+      "note": "Each fuel’s share of baseline input energy was entered as its daily fuel use with NCV 1, because the block’s Method 2 factor weights each fuel by daily fuel use x NCV and does not read prop_i_j. The diagnostics show this: swapping prop_i_j between natural gas and LPG leaves the factor unchanged, and swapping daily fuel use changes it.",
+      "keys": [
+        {
+          "key": "EF_b_input",
+          "expected": 67.16,
+          "actual": 67.16,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.EFb_input",
+              "raw": 67.16,
+              "value": 67.16,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        }
+      ],
+      "keys_compared": 1,
+      "keys_expected": 1,
+      "detects_matched": [],
+      "diagnostics": [
+        {
+          "id": "prop_i_j swapped",
+          "description": "Same inputs, with prop_i_j swapped between natural gas and LPG (the documented GS11817 error) and daily fuel use unchanged.",
+          "error": null,
+          "outputs": {
+            "case2.EFb_input": 67.16
+          },
+          "detects_matched": [],
+          "input_document": {
+            "gsid": "TEST-L2-01a",
+            "monitoring_period": {
+              "from": "2026-01-01",
+              "to": "2026-12-31"
+            },
+            "methodology_method": "method_2_cct",
+            "project_fuel": "Electricity",
+            "transition_mode": "new_activity",
+            "leakage_option": "default_2pct",
+            "project_emission_electricity": {
+              "EFel_y": 0,
+              "TDL_j_y": 0,
+              "meter_mpe_pct": 0,
+              "mwhToTjConversionFactor_electricity": 0.0036,
+              "EGp_d_y": 0
+            },
+            "leakage_emission": {
+              "n_disseminated_y": 0,
+              "leakage_option": "default_2pct"
+            },
+            "performance_monitoring_summary": {
+              "last_performance_test_date": "2026-01-01",
+              "next_retest_due_date": "2028-01-01"
+            },
+            "baseline_consistency_check": {
+              "pdd_prop_value": 1,
+              "survey_prop_value": 1
+            },
+            "case2": {
+              "baseline_emission_case_common_values": [
+                {
+                  "fuel_type": "Wood",
+                  "apply_fNRB": true,
+                  "prop_i_j": 0.8,
+                  "ef_b_i_co2": 110,
+                  "fnrb_i_y": 0.5,
+                  "ef_b_i_non_co2": 10,
+                  "uef_b_i": 2,
+                  "dailyfuelUsageKg": 0.8,
+                  "netCalorificValueTJPerTonne_NCVb_fuel": 1
+                },
+                {
+                  "fuel_type": "Natural gas",
+                  "apply_fNRB": true,
+                  "prop_i_j": 0.09,
+                  "ef_b_i_co2": 56,
+                  "fnrb_i_y": 1,
+                  "ef_b_i_non_co2": 0,
+                  "uef_b_i": 10,
+                  "dailyfuelUsageKg": 0.11,
+                  "netCalorificValueTJPerTonne_NCVb_fuel": 1
+                },
+                {
+                  "fuel_type": "LPG",
+                  "apply_fNRB": true,
+                  "prop_i_j": 0.11,
+                  "ef_b_i_co2": 63,
+                  "fnrb_i_y": 1,
+                  "ef_b_i_non_co2": 0,
+                  "uef_b_i": 7,
+                  "dailyfuelUsageKg": 0.09,
+                  "netCalorificValueTJPerTonne_NCVb_fuel": 1
+                }
+              ],
+              "sc_b_mean": 1,
+              "sc_p_mean": 1,
+              "sc_ratio_precision_met": true,
+              "mwhToTjConversionFactor_case2": 0.0036
+            }
+          }
+        },
+        {
+          "id": "daily fuel use swapped",
+          "description": "Same inputs, with daily fuel use swapped between natural gas and LPG and prop_i_j unchanged.",
+          "error": null,
+          "outputs": {
+            "case2.EFb_input": 67.24
+          },
+          "detects_matched": [
+            "Shares of natural gas and LPG swapped"
+          ],
+          "input_document": {
+            "gsid": "TEST-L2-01a",
+            "monitoring_period": {
+              "from": "2026-01-01",
+              "to": "2026-12-31"
+            },
+            "methodology_method": "method_2_cct",
+            "project_fuel": "Electricity",
+            "transition_mode": "new_activity",
+            "leakage_option": "default_2pct",
+            "project_emission_electricity": {
+              "EFel_y": 0,
+              "TDL_j_y": 0,
+              "meter_mpe_pct": 0,
+              "mwhToTjConversionFactor_electricity": 0.0036,
+              "EGp_d_y": 0
+            },
+            "leakage_emission": {
+              "n_disseminated_y": 0,
+              "leakage_option": "default_2pct"
+            },
+            "performance_monitoring_summary": {
+              "last_performance_test_date": "2026-01-01",
+              "next_retest_due_date": "2028-01-01"
+            },
+            "baseline_consistency_check": {
+              "pdd_prop_value": 1,
+              "survey_prop_value": 1
+            },
+            "case2": {
+              "baseline_emission_case_common_values": [
+                {
+                  "fuel_type": "Wood",
+                  "apply_fNRB": true,
+                  "prop_i_j": 0.8,
+                  "ef_b_i_co2": 110,
+                  "fnrb_i_y": 0.5,
+                  "ef_b_i_non_co2": 10,
+                  "uef_b_i": 2,
+                  "dailyfuelUsageKg": 0.8,
+                  "netCalorificValueTJPerTonne_NCVb_fuel": 1
+                },
+                {
+                  "fuel_type": "Natural gas",
+                  "apply_fNRB": true,
+                  "prop_i_j": 0.11,
+                  "ef_b_i_co2": 56,
+                  "fnrb_i_y": 1,
+                  "ef_b_i_non_co2": 0,
+                  "uef_b_i": 10,
+                  "dailyfuelUsageKg": 0.09,
+                  "netCalorificValueTJPerTonne_NCVb_fuel": 1
+                },
+                {
+                  "fuel_type": "LPG",
+                  "apply_fNRB": true,
+                  "prop_i_j": 0.09,
+                  "ef_b_i_co2": 63,
+                  "fnrb_i_y": 1,
+                  "ef_b_i_non_co2": 0,
+                  "uef_b_i": 7,
+                  "dailyfuelUsageKg": 0.11,
+                  "netCalorificValueTJPerTonne_NCVb_fuel": 1
+                }
+              ],
+              "sc_b_mean": 1,
+              "sc_p_mean": 1,
+              "sc_ratio_precision_met": true,
+              "mwhToTjConversionFactor_case2": 0.0036
+            }
+          }
+        }
+      ],
+      "input_document": {
+        "gsid": "TEST-L2-01a",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0,
+          "TDL_j_y": 0,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": 0
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Wood",
+              "apply_fNRB": true,
+              "prop_i_j": 0.8,
+              "ef_b_i_co2": 110,
+              "fnrb_i_y": 0.5,
+              "ef_b_i_non_co2": 10,
+              "uef_b_i": 2,
+              "dailyfuelUsageKg": 0.8,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1
+            },
+            {
+              "fuel_type": "Natural gas",
+              "apply_fNRB": true,
+              "prop_i_j": 0.11,
+              "ef_b_i_co2": 56,
+              "fnrb_i_y": 1,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 10,
+              "dailyfuelUsageKg": 0.11,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1
+            },
+            {
+              "fuel_type": "LPG",
+              "apply_fNRB": true,
+              "prop_i_j": 0.09,
+              "ef_b_i_co2": 63,
+              "fnrb_i_y": 1,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 7,
+              "dailyfuelUsageKg": 0.09,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1
+            }
+          ],
+          "sc_b_mean": 1,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L2-01b",
+      "vector": "L2-01",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Shares that sum to 0.98.",
+      "status": "fail",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "error": "baseline fuel shares do not sum to 1"
+      },
+      "actual": {
+        "error": "no error raised"
+      },
+      "difference": {
+        "error": null
+      },
+      "note": "Each fuel’s share of baseline input energy was entered as its daily fuel use with NCV 1, because the block’s Method 2 factor weights each fuel by daily fuel use x NCV and does not read prop_i_j. The diagnostics show this: swapping prop_i_j between natural gas and LPG leaves the factor unchanged, and swapping daily fuel use changes it. Instead of rejecting the input, the block returned EF_b_input = 67.1632653.",
+      "keys": [
+        {
+          "key": "error",
+          "expected": "baseline fuel shares do not sum to 1",
+          "actual": "no error raised",
+          "difference": null,
+          "outcome": "mismatch",
+          "implementation_fields": []
+        }
+      ],
+      "keys_compared": 1,
+      "keys_expected": 1,
+      "detects_matched": [],
+      "input_document": {
+        "gsid": "TEST-L2-01b",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0,
+          "TDL_j_y": 0,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": 0
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Wood",
+              "apply_fNRB": true,
+              "prop_i_j": 0.78,
+              "ef_b_i_co2": 110,
+              "fnrb_i_y": 0.5,
+              "ef_b_i_non_co2": 10,
+              "uef_b_i": 2,
+              "dailyfuelUsageKg": 0.78,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1
+            },
+            {
+              "fuel_type": "Natural gas",
+              "apply_fNRB": true,
+              "prop_i_j": 0.11,
+              "ef_b_i_co2": 56,
+              "fnrb_i_y": 1,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 10,
+              "dailyfuelUsageKg": 0.11,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1
+            },
+            {
+              "fuel_type": "LPG",
+              "apply_fNRB": true,
+              "prop_i_j": 0.09,
+              "ef_b_i_co2": 63,
+              "fnrb_i_y": 1,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 7,
+              "dailyfuelUsageKg": 0.09,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1
+            }
+          ],
+          "sc_b_mean": 1,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L2-02a",
+      "vector": "L2-02",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Three devices, maximum permissible error below 2.5%.",
+      "status": "not expressible",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "EG_p_input_mwh": 1,
+        "AE_elec_t": 0.66036,
+        "parameters_used": {
+          "parameter_set_version": "2026-1",
+          "EF_el": 0.6,
+          "TDL": 0.1006
+        }
+      },
+      "actual": {
+        "EG_p_input_mwh": 1,
+        "AE_elec_t": 0.66036,
+        "parameters_used": {
+          "parameter_set_version": null,
+          "EF_el": 0.6,
+          "TDL": 0.1006
+        }
+      },
+      "difference": {
+        "EG_p_input_mwh": 0,
+        "AE_elec_t": 0,
+        "parameters_used": {
+          "parameter_set_version": null,
+          "EF_el": 0,
+          "TDL": 0
+        }
+      },
+      "note": "The parameter-set version label has no field in the ER schema. EFel_y and TDL_j_y appear in the output credential beside ae_elec_y, and the block computes with those same fields, so the values it names are the values it used. Run on 4 of 5 expected keys, all of which matched. The other keys have no output in the implementation: parameters_used.parameter_set_version.",
+      "keys": [
+        {
+          "key": "EG_p_input_mwh",
+          "expected": 1,
+          "actual": 1,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_raw",
+              "raw": 1,
+              "value": 1,
+              "match": true,
+              "difference": 0
+            },
+            {
+              "field": "case2.EGp_d_y",
+              "raw": 1,
+              "value": 1,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "AE_elec_t",
+          "expected": 0.66036,
+          "actual": 0.66036,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.ae_elec_y",
+              "raw": 0.66036,
+              "value": 0.66036,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "parameters_used.parameter_set_version",
+          "expected": "2026-1",
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The ER schema has no field for a parameter-set version."
+        },
+        {
+          "key": "parameters_used.EF_el",
+          "expected": 0.6,
+          "actual": 0.6,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.EFel_y",
+              "raw": 0.6,
+              "value": 0.6,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "parameters_used.TDL",
+          "expected": 0.1006,
+          "actual": 0.1006,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.TDL_j_y",
+              "raw": 0.1006,
+              "value": 0.1006,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        }
+      ],
+      "keys_compared": 4,
+      "keys_expected": 5,
+      "detects_matched": [],
+      "schema_form_check": {
+        "description": "Rerun with EGp_d_y entered as one number, the published schema form",
+        "compared_values_unchanged": true
+      },
+      "input_document": {
+        "gsid": "TEST-L2-02a",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0.6,
+          "TDL_j_y": 0.1006,
+          "meter_mpe_pct": 1,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": {
+            "field0": [
+              {
+                "device_id": "D-0801",
+                "eg_p_d_y": 0.3,
+                "gap_pct": 0
+              },
+              {
+                "device_id": "D-0802",
+                "eg_p_d_y": 0.45,
+                "gap_pct": 0
+              },
+              {
+                "device_id": "D-0803",
+                "eg_p_d_y": 0.25,
+                "gap_pct": 0
+              }
+            ]
+          }
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 100,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 1,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L2-03a",
+      "vector": "L2-03",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Method 2, MPE exactly 2.5%.",
+      "status": "pass",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "EG_p_input_mwh": 10,
+        "EG_adj_mwh": 10,
+        "AE_elec_t": 6.6,
+        "BE_unc_t": 28.8
+      },
+      "actual": {
+        "EG_p_input_mwh": 10,
+        "EG_adj_mwh": 10,
+        "AE_elec_t": 6.6,
+        "BE_unc_t": 28.8
+      },
+      "difference": {
+        "EG_p_input_mwh": 0,
+        "EG_adj_mwh": 0,
+        "AE_elec_t": 0,
+        "BE_unc_t": 0
+      },
+      "note": "",
+      "keys": [
+        {
+          "key": "EG_p_input_mwh",
+          "expected": 10,
+          "actual": 10,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_raw",
+              "raw": 10,
+              "value": 10,
+              "match": true,
+              "difference": 0
+            },
+            {
+              "field": "case2.EGp_d_y",
+              "raw": 10,
+              "value": 10,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "EG_adj_mwh",
+          "expected": 10,
+          "actual": 10,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_adj",
+              "raw": 10,
+              "value": 10,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "AE_elec_t",
+          "expected": 6.6,
+          "actual": 6.6,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.ae_elec_y",
+              "raw": 6.6,
+              "value": 6.6,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "BE_unc_t",
+          "expected": 28.8,
+          "actual": 28.8,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_unc_y",
+              "raw": 28.8,
+              "value": 28.8,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        }
+      ],
+      "keys_compared": 4,
+      "keys_expected": 4,
+      "detects_matched": [],
+      "schema_form_check": {
+        "description": "Rerun with EGp_d_y entered as one number, the published schema form",
+        "compared_values_unchanged": true
+      },
+      "input_document": {
+        "gsid": "TEST-L2-03a",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0.6,
+          "TDL_j_y": 0.1,
+          "meter_mpe_pct": 2.5,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": {
+            "field0": [
+              {
+                "device_id": "D-0901",
+                "eg_p_d_y": 4,
+                "gap_pct": 0
+              },
+              {
+                "device_id": "D-0902",
+                "eg_p_d_y": 6,
+                "gap_pct": 0
+              }
+            ]
+          }
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 100,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 8,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L2-03b",
+      "vector": "L2-03",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Method 2, MPE 4%.",
+      "status": "pass",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "EG_p_input_mwh": 10,
+        "EG_adj_mwh": 10.4,
+        "AE_elec_t": 6.864,
+        "BE_unc_t": 28.8
+      },
+      "actual": {
+        "EG_p_input_mwh": 10,
+        "EG_adj_mwh": 10.4,
+        "AE_elec_t": 6.864,
+        "BE_unc_t": 28.8
+      },
+      "difference": {
+        "EG_p_input_mwh": 0,
+        "EG_adj_mwh": 0,
+        "AE_elec_t": 0,
+        "BE_unc_t": 0
+      },
+      "note": "",
+      "keys": [
+        {
+          "key": "EG_p_input_mwh",
+          "expected": 10,
+          "actual": 10,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_raw",
+              "raw": 10,
+              "value": 10,
+              "match": true,
+              "difference": 0
+            },
+            {
+              "field": "case2.EGp_d_y",
+              "raw": 10,
+              "value": 10,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "EG_adj_mwh",
+          "expected": 10.4,
+          "actual": 10.4,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_adj",
+              "raw": 10.4,
+              "value": 10.4,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "AE_elec_t",
+          "expected": 6.864,
+          "actual": 6.864,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.ae_elec_y",
+              "raw": 6.864,
+              "value": 6.864,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "BE_unc_t",
+          "expected": 28.8,
+          "actual": 28.8,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_unc_y",
+              "raw": 28.8,
+              "value": 28.8,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        }
+      ],
+      "keys_compared": 4,
+      "keys_expected": 4,
+      "detects_matched": [],
+      "schema_form_check": {
+        "description": "Rerun with EGp_d_y entered as one number, the published schema form",
+        "compared_values_unchanged": true
+      },
+      "input_document": {
+        "gsid": "TEST-L2-03b",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0.6,
+          "TDL_j_y": 0.1,
+          "meter_mpe_pct": 4,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": {
+            "field0": [
+              {
+                "device_id": "D-0901",
+                "eg_p_d_y": 4,
+                "gap_pct": 0
+              },
+              {
+                "device_id": "D-0902",
+                "eg_p_d_y": 6,
+                "gap_pct": 0
+              }
+            ]
+          }
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 100,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 8,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L2-03c",
+      "vector": "L2-03",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Method 2, MPE just above the threshold.",
+      "status": "pass",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "EG_adj_mwh": 10.26,
+        "AE_elec_t": 6.7716,
+        "BE_unc_t": 28.8
+      },
+      "actual": {
+        "EG_adj_mwh": 10.26,
+        "AE_elec_t": 6.7716,
+        "BE_unc_t": 28.8
+      },
+      "difference": {
+        "EG_adj_mwh": 0,
+        "AE_elec_t": 0,
+        "BE_unc_t": 0
+      },
+      "note": "",
+      "keys": [
+        {
+          "key": "EG_adj_mwh",
+          "expected": 10.26,
+          "actual": 10.26,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_adj",
+              "raw": 10.26,
+              "value": 10.26,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "AE_elec_t",
+          "expected": 6.7716,
+          "actual": 6.7716,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.ae_elec_y",
+              "raw": 6.7716,
+              "value": 6.7716,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "BE_unc_t",
+          "expected": 28.8,
+          "actual": 28.8,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_unc_y",
+              "raw": 28.8,
+              "value": 28.8,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        }
+      ],
+      "keys_compared": 3,
+      "keys_expected": 3,
+      "detects_matched": [],
+      "schema_form_check": {
+        "description": "Rerun with EGp_d_y entered as one number, the published schema form",
+        "compared_values_unchanged": true
+      },
+      "input_document": {
+        "gsid": "TEST-L2-03c",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0.6,
+          "TDL_j_y": 0.1,
+          "meter_mpe_pct": 2.6,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": {
+            "field0": [
+              {
+                "device_id": "D-0901",
+                "eg_p_d_y": 4,
+                "gap_pct": 0
+              },
+              {
+                "device_id": "D-0902",
+                "eg_p_d_y": 6,
+                "gap_pct": 0
+              }
+            ]
+          }
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 100,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 8,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L2-03d",
+      "vector": "L2-03",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Method 1, MPE 4%, project efficiency taken at its lower bound because the 90/10 rule is not met. Two different adjusted energies meet here.",
+      "status": "pass",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_1_wbt",
+      "expected": {
+        "EG_adj_mwh": 10.4,
+        "EG_p_useful_adj_mwh": 8,
+        "BE_unc_t": 11.52,
+        "AE_elec_t": 6.864
+      },
+      "actual": {
+        "EG_adj_mwh": 10.4,
+        "EG_p_useful_adj_mwh": 8,
+        "BE_unc_t": 11.52,
+        "AE_elec_t": 6.864
+      },
+      "difference": {
+        "EG_adj_mwh": 0,
+        "EG_p_useful_adj_mwh": 0,
+        "BE_unc_t": 0,
+        "AE_elec_t": 0
+      },
+      "note": "The block reads one project-device efficiency and no 90/10 result, and does not read the eta_p_mean and eta_p_lb90 fields its schema provides. The harness entered the lower bound, as §8.3.2.2 requires and the working states, so the choice between mean and lower bound was not made by the block.",
+      "keys": [
+        {
+          "key": "EG_adj_mwh",
+          "expected": 10.4,
+          "actual": 10.4,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_adj",
+              "raw": 10.4,
+              "value": 10.4,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "EG_p_useful_adj_mwh",
+          "expected": 8,
+          "actual": 8,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case1.EGp_useful_y",
+              "raw": 0.0288,
+              "value": 8,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "BE_unc_t",
+          "expected": 11.52,
+          "actual": 11.52,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_unc_y",
+              "raw": 11.52,
+              "value": 11.52,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "AE_elec_t",
+          "expected": 6.864,
+          "actual": 6.864,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.ae_elec_y",
+              "raw": 6.864,
+              "value": 6.864,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        }
+      ],
+      "keys_compared": 4,
+      "keys_expected": 4,
+      "detects_matched": [],
+      "extra_outputs": {
+        "project_emission_electricity.egp_useful_y_adj": 0.029952,
+        "project_emission_electricity.EGp_useful_y_electricity": 0.029952
+      },
+      "diagnostics": [
+        {
+          "id": "mean efficiency entered",
+          "description": "Same inputs, with the mean efficiency 0.85 entered in the block’s single efficiency field, as the published fixtures do.",
+          "error": null,
+          "outputs": {
+            "case1.EGp_useful_y": 0.0306,
+            "emission_reduction.be_unc_y": 12.24
+          },
+          "detects_matched": [
+            "Mean efficiency used despite the failed 90/10 test"
+          ],
+          "input_document": {
+            "gsid": "TEST-L2-03d",
+            "monitoring_period": {
+              "from": "2026-01-01",
+              "to": "2026-12-31"
+            },
+            "methodology_method": "method_1_wbt",
+            "project_fuel": "Electricity",
+            "transition_mode": "new_activity",
+            "leakage_option": "default_2pct",
+            "project_emission_electricity": {
+              "EFel_y": 0.6,
+              "TDL_j_y": 0.1,
+              "meter_mpe_pct": 4,
+              "mwhToTjConversionFactor_electricity": 0.0036,
+              "EGp_d_y": 10,
+              "energy_efficiency_pd_ηp_d_y": 0.85,
+              "eta_p_mean": 0.85,
+              "eta_p_lb90": 0.8
+            },
+            "leakage_emission": {
+              "n_disseminated_y": 0,
+              "leakage_option": "default_2pct"
+            },
+            "performance_monitoring_summary": {
+              "last_performance_test_date": "2026-01-01",
+              "next_retest_due_date": "2028-01-01"
+            },
+            "baseline_consistency_check": {
+              "pdd_prop_value": 1,
+              "survey_prop_value": 1
+            },
+            "case1": {
+              "baseline_emission_case_common_values": [
+                {
+                  "fuel_type": "Synthetic baseline fuel",
+                  "fuel_group": "Fossil fuel",
+                  "apply_fNRB": false,
+                  "prop_i_j": 1,
+                  "ef_b_i_co2": 400,
+                  "ef_b_i_non_co2": 0,
+                  "uef_b_i": 0,
+                  "fnrb_i_y": 1,
+                  "dailyfuelUsageKg": 1,
+                  "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+                  "eta_b_i_j_mean": 1
+                }
+              ],
+              "baseline_precision_met": true
+            }
+          }
+        }
+      ],
+      "input_document": {
+        "gsid": "TEST-L2-03d",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_1_wbt",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0.6,
+          "TDL_j_y": 0.1,
+          "meter_mpe_pct": 4,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": 10,
+          "energy_efficiency_pd_ηp_d_y": 0.8,
+          "eta_p_mean": 0.85,
+          "eta_p_lb90": 0.8
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case1": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 400,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "baseline_precision_met": true
+        }
+      }
+    },
+    {
+      "case_id": "L2-04a",
+      "vector": "L2-04",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "De minimis option.",
+      "status": "pass",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "LE_market_t": 0,
+        "LE_t": 0.068,
+        "ER_t": 19.252
+      },
+      "actual": {
+        "LE_market_t": 0,
+        "LE_t": 0.068,
+        "ER_t": 19.252
+      },
+      "difference": {
+        "LE_market_t": 0,
+        "LE_t": 0,
+        "ER_t": 0
+      },
+      "note": "BE_y, AE_y and LE_Embodied,y are parameters of the vector but outputs of the block, so inputs were constructed to reproduce them; the block reproduced all three.",
+      "keys": [
+        {
+          "key": "LE_market_t",
+          "expected": 0,
+          "actual": 0,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "leakage_emission.le_market_y",
+              "raw": 0,
+              "value": 0,
+              "match": true,
+              "difference": 0
+            },
+            {
+              "field": "emission_reduction.le_market_y",
+              "raw": 0,
+              "value": 0,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "LE_t",
+          "expected": 0.068,
+          "actual": 0.068,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "leakage_emission.le_y",
+              "raw": 0.068,
+              "value": 0.068,
+              "match": true,
+              "difference": 0
+            },
+            {
+              "field": "emission_reduction.le_y",
+              "raw": 0.068,
+              "value": 0.068,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "ER_t",
+          "expected": 19.252,
+          "actual": 19.252,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.er_y",
+              "raw": 19.252,
+              "value": 19.252,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        }
+      ],
+      "keys_compared": 3,
+      "keys_expected": 3,
+      "detects_matched": [],
+      "preconditions": [
+        {
+          "key": "BE_t",
+          "required": 25.92,
+          "implementation": 25.92,
+          "match": true
+        },
+        {
+          "key": "AE_t",
+          "required": 6.6,
+          "implementation": 6.6,
+          "match": true
+        },
+        {
+          "key": "LE_embodied_t",
+          "required": 0.068,
+          "implementation": 0.068,
+          "match": true
+        }
+      ],
+      "input_document": {
+        "gsid": "TEST-L2-04a",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "de_minimis",
+        "project_emission_electricity": {
+          "EFel_y": 0.6,
+          "TDL_j_y": 0.1,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": 10
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 4,
+          "leakage_option": "de_minimis",
+          "de_minimis_justification": "Declared in test vector L2-04a."
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 90,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 8,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L2-04b",
+      "vector": "L2-04",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "2% default option.",
+      "status": "pass",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "LE_market_t": 0.3864,
+        "LE_t": 0.4544,
+        "ER_t": 18.8656
+      },
+      "actual": {
+        "LE_market_t": 0.3864,
+        "LE_t": 0.4544,
+        "ER_t": 18.8656
+      },
+      "difference": {
+        "LE_market_t": 0,
+        "LE_t": 0,
+        "ER_t": 0
+      },
+      "note": "BE_y, AE_y and LE_Embodied,y are parameters of the vector but outputs of the block, so inputs were constructed to reproduce them; the block reproduced all three.",
+      "keys": [
+        {
+          "key": "LE_market_t",
+          "expected": 0.3864,
+          "actual": 0.3864,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "leakage_emission.le_market_y",
+              "raw": 0.3864,
+              "value": 0.3864,
+              "match": true,
+              "difference": 0
+            },
+            {
+              "field": "emission_reduction.le_market_y",
+              "raw": 0.3864,
+              "value": 0.3864,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "LE_t",
+          "expected": 0.4544,
+          "actual": 0.4544,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "leakage_emission.le_y",
+              "raw": 0.4544,
+              "value": 0.4544,
+              "match": true,
+              "difference": 0
+            },
+            {
+              "field": "emission_reduction.le_y",
+              "raw": 0.4544,
+              "value": 0.4544,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "ER_t",
+          "expected": 18.8656,
+          "actual": 18.8656,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.er_y",
+              "raw": 18.8656,
+              "value": 18.8656,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        }
+      ],
+      "keys_compared": 3,
+      "keys_expected": 3,
+      "detects_matched": [],
+      "preconditions": [
+        {
+          "key": "BE_t",
+          "required": 25.92,
+          "implementation": 25.92,
+          "match": true
+        },
+        {
+          "key": "AE_t",
+          "required": 6.6,
+          "implementation": 6.6,
+          "match": true
+        },
+        {
+          "key": "LE_embodied_t",
+          "required": 0.068,
+          "implementation": 0.068,
+          "match": true
+        }
+      ],
+      "input_document": {
+        "gsid": "TEST-L2-04b",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0.6,
+          "TDL_j_y": 0.1,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": 10
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 4,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 90,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 8,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L2-05a",
+      "vector": "L2-05",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "100 devices, cap not binding.",
+      "status": "fail",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "cap_TJ": 2.56,
+        "EG_b_back_calc_TJ": 1.44,
+        "EG_b_adj_TJ": 1.44,
+        "cap_binding": false,
+        "BE_unc_t": 144,
+        "BE_adj_t": 129.6,
+        "BAU_t": 144,
+        "BE_t": 129.6,
+        "delta_t": 14.4
+      },
+      "actual": {
+        "cap_TJ": null,
+        "EG_b_back_calc_TJ": 1.44,
+        "EG_b_adj_TJ": 1.44,
+        "cap_binding": false,
+        "BE_unc_t": 144,
+        "BE_adj_t": 129.6,
+        "BAU_t": 129.6,
+        "BE_t": 129.6,
+        "delta_t": null
+      },
+      "difference": {
+        "cap_TJ": null,
+        "EG_b_back_calc_TJ": 0,
+        "EG_b_adj_TJ": 0,
+        "cap_binding": null,
+        "BE_unc_t": 0,
+        "BE_adj_t": 0,
+        "BAU_t": -14.4,
+        "BE_t": 0,
+        "delta_t": null
+      },
+      "note": "No BAU input was entered: MECD v2.0 Eq. 16 defines BAU_y as BE_unc,y, not as an outside figure, and the vector supplies none. Compared 7 of 9 expected keys. Not reported by the implementation: cap_TJ, delta_t.",
+      "keys": [
+        {
+          "key": "cap_TJ",
+          "expected": 2.56,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block computes P_CAP x N_users internally but writes it to no output field."
+        },
+        {
+          "key": "EG_b_back_calc_TJ",
+          "expected": 1.44,
+          "actual": 1.44,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.egb_back_calc_y",
+              "raw": 1.44,
+              "value": 1.44,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "EG_b_adj_TJ",
+          "expected": 1.44,
+          "actual": 1.44,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.egb_adj",
+              "raw": 1.44,
+              "value": 1.44,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "cap_binding",
+          "expected": false,
+          "actual": false,
+          "difference": null,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.cap_applied",
+              "raw": false,
+              "value": false,
+              "match": true,
+              "difference": null
+            },
+            {
+              "field": "emission_reduction.cap_applied",
+              "raw": false,
+              "value": false,
+              "match": true,
+              "difference": null
+            }
+          ]
+        },
+        {
+          "key": "BE_unc_t",
+          "expected": 144,
+          "actual": 144,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_unc_y",
+              "raw": 144,
+              "value": 144,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "BE_adj_t",
+          "expected": 129.6,
+          "actual": 129.6,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_adj_y",
+              "raw": 129.6,
+              "value": 129.6,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "BAU_t",
+          "expected": 144,
+          "actual": 129.6,
+          "difference": -14.4,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.bau_y",
+              "raw": 129.6,
+              "value": 129.6,
+              "match": false,
+              "difference": -14.4
+            }
+          ]
+        },
+        {
+          "key": "BE_t",
+          "expected": 129.6,
+          "actual": 129.6,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_y",
+              "raw": 129.6,
+              "value": 129.6,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "delta_t",
+          "expected": 14.4,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block reports bau_y and be_y but not their difference (Eq. 18)."
+        }
+      ],
+      "keys_compared": 7,
+      "keys_expected": 9,
+      "detects_matched": [],
+      "input_document": {
+        "gsid": "TEST-L2-05a",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0,
+          "TDL_j_y": 0,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": 50
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 100,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 8,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036,
+          "p_cap": 0.0064,
+          "household_size_project": 4,
+          "household_count": 100,
+          "daf_net_zero": 0.1
+        }
+      }
+    },
+    {
+      "case_id": "L2-05b",
+      "vector": "L2-05",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "100 devices, cap binding, cap applied to Method 2.",
+      "status": "fail",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "cap_TJ": 2.56,
+        "EG_b_back_calc_TJ": 2.88,
+        "EG_b_adj_TJ": 2.56,
+        "cap_binding": true,
+        "BE_unc_t": 256,
+        "BE_adj_t": 230.4,
+        "BAU_t": 256,
+        "BE_t": 230.4,
+        "delta_t": 25.6
+      },
+      "actual": {
+        "cap_TJ": null,
+        "EG_b_back_calc_TJ": 2.88,
+        "EG_b_adj_TJ": 2.56,
+        "cap_binding": true,
+        "BE_unc_t": 256,
+        "BE_adj_t": 230.4,
+        "BAU_t": 230.4,
+        "BE_t": 230.4,
+        "delta_t": null
+      },
+      "difference": {
+        "cap_TJ": null,
+        "EG_b_back_calc_TJ": 0,
+        "EG_b_adj_TJ": 0,
+        "cap_binding": null,
+        "BE_unc_t": 0,
+        "BE_adj_t": 0,
+        "BAU_t": -25.6,
+        "BE_t": 0,
+        "delta_t": null
+      },
+      "note": "No BAU input was entered: MECD v2.0 Eq. 16 defines BAU_y as BE_unc,y, not as an outside figure, and the vector supplies none. Compared 7 of 9 expected keys. Not reported by the implementation: cap_TJ, delta_t.",
+      "keys": [
+        {
+          "key": "cap_TJ",
+          "expected": 2.56,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block computes P_CAP x N_users internally but writes it to no output field."
+        },
+        {
+          "key": "EG_b_back_calc_TJ",
+          "expected": 2.88,
+          "actual": 2.88,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.egb_back_calc_y",
+              "raw": 2.88,
+              "value": 2.88,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "EG_b_adj_TJ",
+          "expected": 2.56,
+          "actual": 2.56,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.egb_adj",
+              "raw": 2.56,
+              "value": 2.56,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "cap_binding",
+          "expected": true,
+          "actual": true,
+          "difference": null,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.cap_applied",
+              "raw": true,
+              "value": true,
+              "match": true,
+              "difference": null
+            },
+            {
+              "field": "emission_reduction.cap_applied",
+              "raw": true,
+              "value": true,
+              "match": true,
+              "difference": null
+            }
+          ]
+        },
+        {
+          "key": "BE_unc_t",
+          "expected": 256,
+          "actual": 256,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_unc_y",
+              "raw": 256,
+              "value": 256,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "BE_adj_t",
+          "expected": 230.4,
+          "actual": 230.4,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_adj_y",
+              "raw": 230.4,
+              "value": 230.4,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "BAU_t",
+          "expected": 256,
+          "actual": 230.4,
+          "difference": -25.6,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.bau_y",
+              "raw": 230.4,
+              "value": 230.4,
+              "match": false,
+              "difference": -25.6
+            }
+          ]
+        },
+        {
+          "key": "BE_t",
+          "expected": 230.4,
+          "actual": 230.4,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_y",
+              "raw": 230.4,
+              "value": 230.4,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "delta_t",
+          "expected": 25.6,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block reports bau_y and be_y but not their difference (Eq. 18)."
+        }
+      ],
+      "keys_compared": 7,
+      "keys_expected": 9,
+      "detects_matched": [],
+      "input_document": {
+        "gsid": "TEST-L2-05b",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0,
+          "TDL_j_y": 0,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": 100
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 100,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 8,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036,
+          "p_cap": 0.0064,
+          "household_size_project": 4,
+          "household_count": 100,
+          "daf_net_zero": 0.1
+        }
+      }
+    },
+    {
+      "case_id": "L2-05c",
+      "vector": "L2-05",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "The same fleet, with Eq. 13 applied as printed.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "cap_TJ": 2.56,
+        "EG_b_back_calc_TJ": 2.88,
+        "cap_binding": true,
+        "BE_unc_t": 288,
+        "BE_adj_t": 259.2,
+        "BAU_t": 288,
+        "BE_t": 259.2,
+        "delta_t": 28.8
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The block applies the cap whenever P_CAP and the number of users are given. It has no setting that computes the cap without applying it, so the declared reading of Eq. 13 cannot be entered."
+    },
+    {
+      "case_id": "L2-05d",
+      "vector": "L2-05",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Two households, one with two devices. The cap is applied to each household's combined use, as §14.1.4(b) describes.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "household_cap_TJ": 0.0256,
+        "EG_b_adj_TJ": 0.04,
+        "BE_unc_t": 4,
+        "BE_adj_t": 3.6,
+        "BAU_t": 4,
+        "BE_t": 3.6,
+        "delta_t": 0.4
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The block compares one fleet total with P_CAP x N_users, where N_users is a given number or household size x household count. It has no grouping of devices into households, so the per-household cap of §14.1.4(b) cannot be entered."
+    },
+    {
+      "case_id": "L2-06a",
+      "vector": "L2-06",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Durable devices, monitoring year 2026, cumulative-cohort reading.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "devices_deducted": 1500,
+        "LE_embodied_t": 5.1
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The block’s only embodied input is n_disseminated_y, the devices disseminated in the monitoring period, which it multiplies by the full 0.017 tCO2e. It holds no commissioning dates or technical lifetimes, so it cannot carry a cohort forward for five years. Under any count it applies the whole factor (see L2-06b)."
+    },
+    {
+      "case_id": "L2-06b",
+      "vector": "L2-06",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "The same year, with N read as units disseminated in that year.",
+      "status": "fail",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "devices_deducted": 500,
+        "LE_embodied_t": 1.7
+      },
+      "actual": {
+        "devices_deducted": null,
+        "LE_embodied_t": 8.5
+      },
+      "difference": {
+        "devices_deducted": null,
+        "LE_embodied_t": 6.8
+      },
+      "note": "n_disseminated_y was entered as the devices commissioned in the monitoring period, the meaning the schema gives it and the reading this case declares (or, for short-lived devices, the units in their first period). The block has no input for technical lifetime. Compared 1 of 2 expected keys. Not reported by the implementation: devices_deducted.",
+      "keys": [
+        {
+          "key": "devices_deducted",
+          "expected": 500,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block’s only embodied input is n_disseminated_y, which it echoes; it reports no count of devices deducted."
+        },
+        {
+          "key": "LE_embodied_t",
+          "expected": 1.7,
+          "actual": 8.5,
+          "difference": 6.8,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "leakage_emission.le_embodied_y",
+              "raw": 8.5,
+              "value": 8.5,
+              "match": false,
+              "difference": 6.8
+            },
+            {
+              "field": "emission_reduction.le_embodied_y",
+              "raw": 8.5,
+              "value": 8.5,
+              "match": false,
+              "difference": 6.8
+            }
+          ]
+        }
+      ],
+      "keys_compared": 1,
+      "keys_expected": 2,
+      "detects_matched": [],
+      "input_document": {
+        "gsid": "TEST-L2-06b",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0,
+          "TDL_j_y": 0,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": 0
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 500,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 100,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 1,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L2-06c",
+      "vector": "L2-06",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Monitoring year 2030, when the first cohort has completed its five years.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "devices_deducted": 500,
+        "LE_embodied_t": 1.7
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The block’s only embodied input is n_disseminated_y, the devices disseminated in the monitoring period, which it multiplies by the full 0.017 tCO2e. It holds no commissioning dates or technical lifetimes, so it cannot carry a cohort forward for five years. Under any count it applies the whole factor (see L2-06b)."
+    },
+    {
+      "case_id": "L2-06d",
+      "vector": "L2-06",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Short-lived devices in their first monitoring period.",
+      "status": "not expressible",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "devices_deducted": 1000,
+        "LE_embodied_t": 17
+      },
+      "actual": {
+        "devices_deducted": null,
+        "LE_embodied_t": 17
+      },
+      "difference": {
+        "devices_deducted": null,
+        "LE_embodied_t": 0
+      },
+      "note": "n_disseminated_y was entered as the devices commissioned in the monitoring period, the meaning the schema gives it and the reading this case declares (or, for short-lived devices, the units in their first period). The block has no input for technical lifetime. Run on 1 of 2 expected keys, all of which matched. The other keys have no output in the implementation: devices_deducted.",
+      "keys": [
+        {
+          "key": "devices_deducted",
+          "expected": 1000,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block’s only embodied input is n_disseminated_y, which it echoes; it reports no count of devices deducted."
+        },
+        {
+          "key": "LE_embodied_t",
+          "expected": 17,
+          "actual": 17,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "leakage_emission.le_embodied_y",
+              "raw": 17,
+              "value": 17,
+              "match": true,
+              "difference": 0
+            },
+            {
+              "field": "emission_reduction.le_embodied_y",
+              "raw": 17,
+              "value": 17,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        }
+      ],
+      "keys_compared": 1,
+      "keys_expected": 2,
+      "detects_matched": [],
+      "input_document": {
+        "gsid": "TEST-L2-06d",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0,
+          "TDL_j_y": 0,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": 0
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 1000,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 100,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 1,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036
+        }
+      }
+    },
+    {
+      "case_id": "L2-07a",
+      "vector": "L2-07",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Annual quantities scaled to 73 days.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "period_fraction": 0.2,
+        "cap_TJ": 0.512,
+        "EG_b_back_calc_TJ": 0.864,
+        "EG_b_adj_TJ": 0.512,
+        "cap_binding": true,
+        "BE_unc_t": 51.2,
+        "LE_embodied_t": 0.068
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The block scales nothing by period length: P_CAP is compared unscaled with the period’s back-calculated energy, and the embodied factor is applied in full. It computes the number of days in the period but uses it for neither, so the declared scaling cannot be entered."
+    },
+    {
+      "case_id": "L2-07b",
+      "vector": "L2-07",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Annual quantities applied in full to the same 73 days.",
+      "status": "fail",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "cap_TJ": 2.56,
+        "EG_b_back_calc_TJ": 0.864,
+        "EG_b_adj_TJ": 0.864,
+        "cap_binding": false,
+        "BE_unc_t": 86.4,
+        "LE_embodied_t": 0.34
+      },
+      "actual": {
+        "cap_TJ": null,
+        "EG_b_back_calc_TJ": 0.864,
+        "EG_b_adj_TJ": 0.864,
+        "cap_binding": false,
+        "BE_unc_t": 86.4,
+        "LE_embodied_t": 0
+      },
+      "difference": {
+        "cap_TJ": null,
+        "EG_b_back_calc_TJ": 0,
+        "EG_b_adj_TJ": 0,
+        "cap_binding": null,
+        "BE_unc_t": 0,
+        "LE_embodied_t": -0.34
+      },
+      "note": "The cohort was commissioned on 1 June 2025, before the period, so n_disseminated_y is 0 and the block deducts nothing. Entering the cohort of 100 instead would give 100 x 0.017 = 1.7 tCO2e; neither is the 0.34 tCO2e the annualised deduction requires. Compared 5 of 6 expected keys. Not reported by the implementation: cap_TJ.",
+      "keys": [
+        {
+          "key": "cap_TJ",
+          "expected": 2.56,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block computes P_CAP x N_users internally but writes it to no output field."
+        },
+        {
+          "key": "EG_b_back_calc_TJ",
+          "expected": 0.864,
+          "actual": 0.864,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.egb_back_calc_y",
+              "raw": 0.864,
+              "value": 0.864,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "EG_b_adj_TJ",
+          "expected": 0.864,
+          "actual": 0.864,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.egb_adj",
+              "raw": 0.864,
+              "value": 0.864,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "cap_binding",
+          "expected": false,
+          "actual": false,
+          "difference": null,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.cap_applied",
+              "raw": false,
+              "value": false,
+              "match": true,
+              "difference": null
+            },
+            {
+              "field": "emission_reduction.cap_applied",
+              "raw": false,
+              "value": false,
+              "match": true,
+              "difference": null
+            }
+          ]
+        },
+        {
+          "key": "BE_unc_t",
+          "expected": 86.4,
+          "actual": 86.4,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_unc_y",
+              "raw": 86.4,
+              "value": 86.4,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "LE_embodied_t",
+          "expected": 0.34,
+          "actual": 0,
+          "difference": -0.34,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "leakage_emission.le_embodied_y",
+              "raw": 0,
+              "value": 0,
+              "match": false,
+              "difference": -0.34
+            },
+            {
+              "field": "emission_reduction.le_embodied_y",
+              "raw": 0,
+              "value": 0,
+              "match": false,
+              "difference": -0.34
+            }
+          ]
+        }
+      ],
+      "keys_compared": 5,
+      "keys_expected": 6,
+      "detects_matched": [],
+      "input_document": {
+        "gsid": "TEST-L2-07b",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-03-14"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0,
+          "TDL_j_y": 0,
+          "meter_mpe_pct": 0,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": 30
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Synthetic baseline fuel",
+              "fuel_group": "Fossil fuel",
+              "apply_fNRB": false,
+              "prop_i_j": 1,
+              "ef_b_i_co2": 100,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 0,
+              "fnrb_i_y": 1,
+              "dailyfuelUsageKg": 1,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1,
+              "eta_b_i_j_mean": 1
+            }
+          ],
+          "sc_b_mean": 8,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036,
+          "p_cap": 0.0064,
+          "household_size_project": 4,
+          "household_count": 100
+        }
+      }
+    },
+    {
+      "case_id": "L2-08a",
+      "vector": "L2-08",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "One calendar year, per device and for the fleet.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "BE_per_mwh_t": 2.592,
+        "AE_per_mwh_t": 0.66,
+        "ER_per_device_t": {
+          "D-1101": 1.700624,
+          "D-1102": 1.227284,
+          "D-1103": 0.753944,
+          "D-1104": -0.0034
+        },
+        "ER_fleet_t": 3.678452,
+        "credits": 3
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The block calculates the fleet only. It has no per-device or per-vintage emission-reduction output and does not round to whole credits. Its embodied input is a device count multiplied by 0.017 tCO2e, so the annual per-device deduction of 0.0034 tCO2e has no input either."
+    },
+    {
+      "case_id": "L2-08b",
+      "vector": "L2-08",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "A period that spans two calendar years, reported by vintage.",
+      "status": "not expressible",
+      "run": false,
+      "expected": {
+        "ER_by_vintage_t": {
+          "2025": 0.659956,
+          "2026": 3.018496
+        },
+        "ER_total_t": 3.678452,
+        "credits": 3
+      },
+      "actual": null,
+      "difference": null,
+      "note": "The block calculates the fleet only. It has no per-device or per-vintage emission-reduction output and does not round to whole credits. Its embodied input is a device count multiplied by 0.017 tCO2e, so the annual per-device deduction of 0.0034 tCO2e has no input either."
+    },
+    {
+      "case_id": "L2-09a",
+      "vector": "L2-09",
+      "vector_version": "1.0.0",
+      "layer": 2,
+      "description": "Four devices, cap not binding, 2% default leakage.",
+      "status": "fail",
+      "run": true,
+      "block": "pp_er_calcs",
+      "method": "method_2_cct",
+      "expected": {
+        "EG_p_input_mwh": 1.95,
+        "EG_p_input_TJ": 0.00702,
+        "EG_b_back_calc_TJ": 0.05616,
+        "cap_TJ": 0.234,
+        "EG_b_adj_TJ": 0.05616,
+        "BE_unc_t": 3.7717056,
+        "BE_adj_t": 3.39453504,
+        "BAU_t": 3.7717056,
+        "BE_t": 3.39453504,
+        "delta_t": 0.37717056,
+        "AE_t": 1.287,
+        "LE_market_t": 0.0421507008,
+        "LE_embodied_t": 0.0136,
+        "LE_t": 0.0557507008,
+        "ER_t": 2.0517843392,
+        "credits": 2
+      },
+      "actual": {
+        "EG_p_input_mwh": 1.95,
+        "EG_p_input_TJ": null,
+        "EG_b_back_calc_TJ": 0.05616,
+        "cap_TJ": null,
+        "EG_b_adj_TJ": 0.05616,
+        "BE_unc_t": 3.7717056,
+        "BE_adj_t": 3.394535,
+        "BAU_t": 3.394535,
+        "BE_t": 3.394535,
+        "delta_t": null,
+        "AE_t": 1.287,
+        "LE_market_t": 0.0421507,
+        "LE_embodied_t": 0,
+        "LE_t": 0.0421507,
+        "ER_t": 2.0653843,
+        "credits": null
+      },
+      "difference": {
+        "EG_p_input_mwh": 0,
+        "EG_p_input_TJ": null,
+        "EG_b_back_calc_TJ": 0,
+        "cap_TJ": null,
+        "EG_b_adj_TJ": 0,
+        "BE_unc_t": 0,
+        "BE_adj_t": -4.0000000201e-8,
+        "BAU_t": -0.3771706,
+        "BE_t": -4.0000000201e-8,
+        "delta_t": null,
+        "AE_t": 0,
+        "LE_market_t": -8.00000003742e-10,
+        "LE_embodied_t": -0.0136,
+        "LE_t": -0.0136000008,
+        "ER_t": 0.0135999608,
+        "credits": null
+      },
+      "note": "Devices entered with the credited energies the vector states (D-1203 filled to 400 kWh, D-1204 excluded at 0). The cohort was commissioned on 1 March 2025, so n_disseminated_y for 2026 is 0; entering the cohort of 4 would give 0.068 tCO2e, also not 0.0136. Compared 12 of 16 expected keys. Not reported by the implementation: EG_p_input_TJ, cap_TJ, delta_t, credits.",
+      "keys": [
+        {
+          "key": "EG_p_input_mwh",
+          "expected": 1.95,
+          "actual": 1.95,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "project_emission_electricity.egp_input_y_raw",
+              "raw": 1.95,
+              "value": 1.95,
+              "match": true,
+              "difference": 0
+            },
+            {
+              "field": "case2.EGp_d_y",
+              "raw": 1.95,
+              "value": 1.95,
+              "match": true,
+              "difference": 2.22044604925e-16
+            }
+          ]
+        },
+        {
+          "key": "EG_p_input_TJ",
+          "expected": 0.00702,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block converts energy to TJ inside the baseline product and reports no TJ value of EG_p,input,y."
+        },
+        {
+          "key": "EG_b_back_calc_TJ",
+          "expected": 0.05616,
+          "actual": 0.05616,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.egb_back_calc_y",
+              "raw": 0.05616,
+              "value": 0.05616,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "cap_TJ",
+          "expected": 0.234,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block computes P_CAP x N_users internally but writes it to no output field."
+        },
+        {
+          "key": "EG_b_adj_TJ",
+          "expected": 0.05616,
+          "actual": 0.05616,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "case2.egb_adj",
+              "raw": 0.05616,
+              "value": 0.05616,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "BE_unc_t",
+          "expected": 3.7717056,
+          "actual": 3.7717056,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_unc_y",
+              "raw": 3.7717056,
+              "value": 3.7717056,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "BE_adj_t",
+          "expected": 3.39453504,
+          "actual": 3.394535,
+          "difference": -4.0000000201e-8,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_adj_y",
+              "raw": 3.394535,
+              "value": 3.394535,
+              "match": true,
+              "difference": -4.0000000201e-8
+            }
+          ]
+        },
+        {
+          "key": "BAU_t",
+          "expected": 3.7717056,
+          "actual": 3.394535,
+          "difference": -0.3771706,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.bau_y",
+              "raw": 3.394535,
+              "value": 3.394535,
+              "match": false,
+              "difference": -0.3771706
+            }
+          ]
+        },
+        {
+          "key": "BE_t",
+          "expected": 3.39453504,
+          "actual": 3.394535,
+          "difference": -4.0000000201e-8,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.be_y",
+              "raw": 3.394535,
+              "value": 3.394535,
+              "match": true,
+              "difference": -4.0000000201e-8
+            }
+          ]
+        },
+        {
+          "key": "delta_t",
+          "expected": 0.37717056,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block reports bau_y and be_y but not their difference (Eq. 18)."
+        },
+        {
+          "key": "AE_t",
+          "expected": 1.287,
+          "actual": 1.287,
+          "difference": 0,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.ae_y",
+              "raw": 1.287,
+              "value": 1.287,
+              "match": true,
+              "difference": 0
+            }
+          ]
+        },
+        {
+          "key": "LE_market_t",
+          "expected": 0.0421507008,
+          "actual": 0.0421507,
+          "difference": -8.00000003742e-10,
+          "outcome": "match",
+          "implementation_fields": [
+            {
+              "field": "leakage_emission.le_market_y",
+              "raw": 0.0421507,
+              "value": 0.0421507,
+              "match": true,
+              "difference": -8.00000003742e-10
+            },
+            {
+              "field": "emission_reduction.le_market_y",
+              "raw": 0.0421507,
+              "value": 0.0421507,
+              "match": true,
+              "difference": -8.00000003742e-10
+            }
+          ]
+        },
+        {
+          "key": "LE_embodied_t",
+          "expected": 0.0136,
+          "actual": 0,
+          "difference": -0.0136,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "leakage_emission.le_embodied_y",
+              "raw": 0,
+              "value": 0,
+              "match": false,
+              "difference": -0.0136
+            },
+            {
+              "field": "emission_reduction.le_embodied_y",
+              "raw": 0,
+              "value": 0,
+              "match": false,
+              "difference": -0.0136
+            }
+          ]
+        },
+        {
+          "key": "LE_t",
+          "expected": 0.0557507008,
+          "actual": 0.0421507,
+          "difference": -0.0136000008,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "leakage_emission.le_y",
+              "raw": 0.0421507,
+              "value": 0.0421507,
+              "match": false,
+              "difference": -0.0136000008
+            },
+            {
+              "field": "emission_reduction.le_y",
+              "raw": 0.0421507,
+              "value": 0.0421507,
+              "match": false,
+              "difference": -0.0136000008
+            }
+          ]
+        },
+        {
+          "key": "ER_t",
+          "expected": 2.0517843392,
+          "actual": 2.0653843,
+          "difference": 0.0135999608,
+          "outcome": "mismatch",
+          "implementation_fields": [
+            {
+              "field": "emission_reduction.er_y",
+              "raw": 2.0653843,
+              "value": 2.0653843,
+              "match": false,
+              "difference": 0.0135999608
+            }
+          ]
+        },
+        {
+          "key": "credits",
+          "expected": 2,
+          "actual": null,
+          "difference": null,
+          "outcome": "not reported",
+          "reason": "The block reports er_y unrounded. The minted quantity is the verification report field verified_emission_reductions, entered by the VVB; no block rounds er_y."
+        }
+      ],
+      "keys_compared": 12,
+      "keys_expected": 16,
+      "detects_matched": [],
+      "preconditions": [
+        {
+          "key": "EF_b_input",
+          "required": 67.16,
+          "implementation": 67.16,
+          "match": true
+        }
+      ],
+      "diagnostics": [
+        {
+          "id": "recorded energy and gap shares",
+          "description": "Same inputs, with each device entered as its recorded energy and gap share (D-1203: 300 kWh, 20%; D-1204: 150 kWh, 60%), so that the block applies its own gap rule.",
+          "error": null,
+          "outputs": {
+            "case2.EGp_d_y": 2,
+            "project_emission_electricity.egp_input_y_raw": 1.7,
+            "project_emission_electricity.excluded_device_count": 1,
+            "emission_reduction.be_unc_y": 3.868416,
+            "emission_reduction.ae_y": 1.122
+          },
+          "detects_matched": [],
+          "input_document": {
+            "gsid": "TEST-L2-09a",
+            "monitoring_period": {
+              "from": "2026-01-01",
+              "to": "2026-12-31"
+            },
+            "methodology_method": "method_2_cct",
+            "project_fuel": "Electricity",
+            "transition_mode": "new_activity",
+            "leakage_option": "default_2pct",
+            "project_emission_electricity": {
+              "EFel_y": 0.6,
+              "TDL_j_y": 0.1,
+              "meter_mpe_pct": 2,
+              "mwhToTjConversionFactor_electricity": 0.0036,
+              "EGp_d_y": {
+                "field0": [
+                  {
+                    "device_id": "D-1201",
+                    "eg_p_d_y": 0.9,
+                    "gap_pct": 0
+                  },
+                  {
+                    "device_id": "D-1202",
+                    "eg_p_d_y": 0.65,
+                    "gap_pct": 0
+                  },
+                  {
+                    "device_id": "D-1203",
+                    "eg_p_d_y": 0.3,
+                    "gap_pct": 20
+                  },
+                  {
+                    "device_id": "D-1204",
+                    "eg_p_d_y": 0.15,
+                    "gap_pct": 60
+                  }
+                ]
+              }
+            },
+            "leakage_emission": {
+              "n_disseminated_y": 0,
+              "leakage_option": "default_2pct"
+            },
+            "performance_monitoring_summary": {
+              "last_performance_test_date": "2026-01-01",
+              "next_retest_due_date": "2028-01-01"
+            },
+            "baseline_consistency_check": {
+              "pdd_prop_value": 1,
+              "survey_prop_value": 1
+            },
+            "case2": {
+              "baseline_emission_case_common_values": [
+                {
+                  "fuel_type": "Wood",
+                  "apply_fNRB": true,
+                  "prop_i_j": 0.8,
+                  "ef_b_i_co2": 110,
+                  "fnrb_i_y": 0.5,
+                  "ef_b_i_non_co2": 10,
+                  "uef_b_i": 2,
+                  "dailyfuelUsageKg": 0.8,
+                  "netCalorificValueTJPerTonne_NCVb_fuel": 1
+                },
+                {
+                  "fuel_type": "Natural gas",
+                  "apply_fNRB": true,
+                  "prop_i_j": 0.11,
+                  "ef_b_i_co2": 56,
+                  "fnrb_i_y": 1,
+                  "ef_b_i_non_co2": 0,
+                  "uef_b_i": 10,
+                  "dailyfuelUsageKg": 0.11,
+                  "netCalorificValueTJPerTonne_NCVb_fuel": 1
+                },
+                {
+                  "fuel_type": "LPG",
+                  "apply_fNRB": true,
+                  "prop_i_j": 0.09,
+                  "ef_b_i_co2": 63,
+                  "fnrb_i_y": 1,
+                  "ef_b_i_non_co2": 0,
+                  "uef_b_i": 7,
+                  "dailyfuelUsageKg": 0.09,
+                  "netCalorificValueTJPerTonne_NCVb_fuel": 1
+                }
+              ],
+              "sc_b_mean": 8,
+              "sc_p_mean": 1,
+              "sc_ratio_precision_met": true,
+              "mwhToTjConversionFactor_case2": 0.0036,
+              "p_cap": 0.0195,
+              "household_size_project": 4,
+              "household_count": 3,
+              "daf_net_zero": 0.1
+            }
+          }
+        }
+      ],
+      "schema_form_check": {
+        "description": "Rerun with EGp_d_y entered as one number, the published schema form",
+        "compared_values_unchanged": true
+      },
+      "input_document": {
+        "gsid": "TEST-L2-09a",
+        "monitoring_period": {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        },
+        "methodology_method": "method_2_cct",
+        "project_fuel": "Electricity",
+        "transition_mode": "new_activity",
+        "leakage_option": "default_2pct",
+        "project_emission_electricity": {
+          "EFel_y": 0.6,
+          "TDL_j_y": 0.1,
+          "meter_mpe_pct": 2,
+          "mwhToTjConversionFactor_electricity": 0.0036,
+          "EGp_d_y": {
+            "field0": [
+              {
+                "device_id": "D-1201",
+                "eg_p_d_y": 0.9,
+                "gap_pct": 0
+              },
+              {
+                "device_id": "D-1202",
+                "eg_p_d_y": 0.65,
+                "gap_pct": 0
+              },
+              {
+                "device_id": "D-1203",
+                "eg_p_d_y": 0.4,
+                "gap_pct": 0
+              },
+              {
+                "device_id": "D-1204",
+                "eg_p_d_y": 0,
+                "gap_pct": 0
+              }
+            ]
+          }
+        },
+        "leakage_emission": {
+          "n_disseminated_y": 0,
+          "leakage_option": "default_2pct"
+        },
+        "performance_monitoring_summary": {
+          "last_performance_test_date": "2026-01-01",
+          "next_retest_due_date": "2028-01-01"
+        },
+        "baseline_consistency_check": {
+          "pdd_prop_value": 1,
+          "survey_prop_value": 1
+        },
+        "case2": {
+          "baseline_emission_case_common_values": [
+            {
+              "fuel_type": "Wood",
+              "apply_fNRB": true,
+              "prop_i_j": 0.8,
+              "ef_b_i_co2": 110,
+              "fnrb_i_y": 0.5,
+              "ef_b_i_non_co2": 10,
+              "uef_b_i": 2,
+              "dailyfuelUsageKg": 0.8,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1
+            },
+            {
+              "fuel_type": "Natural gas",
+              "apply_fNRB": true,
+              "prop_i_j": 0.11,
+              "ef_b_i_co2": 56,
+              "fnrb_i_y": 1,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 10,
+              "dailyfuelUsageKg": 0.11,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1
+            },
+            {
+              "fuel_type": "LPG",
+              "apply_fNRB": true,
+              "prop_i_j": 0.09,
+              "ef_b_i_co2": 63,
+              "fnrb_i_y": 1,
+              "ef_b_i_non_co2": 0,
+              "uef_b_i": 7,
+              "dailyfuelUsageKg": 0.09,
+              "netCalorificValueTJPerTonne_NCVb_fuel": 1
+            }
+          ],
+          "sc_b_mean": 8,
+          "sc_p_mean": 1,
+          "sc_ratio_precision_met": true,
+          "mwhToTjConversionFactor_case2": 0.0036,
+          "p_cap": 0.0195,
+          "household_size_project": 4,
+          "household_count": 3,
+          "daf_net_zero": 0.1
+        }
+      }
+    }
+  ]
+}

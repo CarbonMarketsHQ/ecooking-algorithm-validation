@@ -1,0 +1,42 @@
+{
+  "implementation": "MECD v2.0 digital methodology (Guardian policy), source key MECD-2.0-IMPL",
+  "repository": "https://github.com/hashgraph/guardian",
+  "branch": "develop",
+  "commit": "f30be5b023d64e45dc591c6b7a4079e3b371359c",
+  "commit_date": "2026-05-07T17:04:10+01:00",
+  "policy_file": "Methodology Library/Gold Standard/Metered Energy Cooking/MECD v2.0/MECD-v2.0.policy",
+  "policy_file_sha256": "583cf0ae5ee1eff4d4ed6105e24166395e7fbcf414bbbf427f3953baf7675fc5",
+  "policy_json_sha256": "2f302cbaae67ad7f8d929acf762a56d09938fbd2c4ebafc9a8e0ebbaa53c3ef2",
+  "policy_name": "MECD-v2.0-28-apr-2026",
+  "extraction": "git show <commit>:<policy_file>, opened as a zip in memory; policy.json parsed; the expression field of each customLogicBlock written byte for byte as UTF-8.",
+  "extracted": {
+    "pp_er_calcs.js": {
+      "tag": "pp_er_calcs",
+      "block_id": "747feff8-6b32-48aa-84f7-21308ba35029",
+      "output_schema": "#becaf79b-1b59-4705-b49f-ad35e69c1d23",
+      "purpose": "The emission-reduction calculation for Methods 1 to 3. It holds every methodology equation, the meter-error adjustment and the per-device gap rule.",
+      "bytes": 102015,
+      "sha256": "eb95a6fdea5ab657de8049be02599267a6618a9b4808fc1f20cee90027008e25"
+    },
+    "prepare_monitoring_report.js": {
+      "tag": "prepare_monitoring_report",
+      "block_id": "7f5555f0-ca79-4978-aae1-d2240d031b19",
+      "output_schema": "#fa10fedd-9e17-4265-881e-35eb3ddda122",
+      "purpose": "Assembles the monitoring report. It is the only block that reads device-level MRV rows (device_id, date_from, date_to, eg_p_d_y), which it sums into total_usage.",
+      "bytes": 20876,
+      "sha256": "54201dd872398e5cbbbae47194a5f9e7deb9f4a4d2c6da3b9affbb057750e29f"
+    }
+  },
+  "reviewed_not_run": {
+    "calculate_report_fields": {
+      "block_id": "5d0790b3-1c4c-4284-9e68-afb2531e5533",
+      "reason": "Copies computed values into report fields and rounds them for display. It contains no methodology equation and reads no device-level data.",
+      "sha256_of_expression": "70f1aa65342dc31ad7cf872a927ee9e21ba09b48794415d0e7be1a31a0aee459"
+    },
+    "admin_change_recipient_to_pp": {
+      "block_id": "2872652c-abf8-400e-90d7-bb874887ac27",
+      "reason": "Changes the recipient of the verification report document. No calculation.",
+      "sha256_of_expression": "175b6b60b1b7b376046792af66a217cea2feabd8edce697e8867cc3fb0b14c5e"
+    }
+  }
+}

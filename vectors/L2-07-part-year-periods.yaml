@@ -1,0 +1,83 @@
+id: L2-07
+version: 1.0.0
+title: Annual quantities in a monitoring period shorter than a year
+layer: 2
+basis: documented-failure
+tests: >-
+  Quantities the methodology defines per year, the per-capita cap and the annual
+  embodied-emission deduction, are scaled to the length of the monitoring period as
+  declared, and period totals are labelled as period totals.
+methodology: {name: MECD, version: "2.0", method: "Method 2 (CCT)"}
+clauses:
+  - ref: MECD v2.0 §7.4.2.4
+    text: "Cap Values (P_CAP) and Thresholds: The caps are defined in energy equivalent terms (TJ Input Energy/person/year)."
+  - ref: MECD v2.0 §9.2.2.3(b)
+    text: "the total default embodied emissions shall be annualised (distributed evenly) over the duration of the First Crediting Period (5 years)."
+sources:
+  - id: GS11817-VR
+    locator: Appendix 4, Table 3, CAR#01 item 3, raised 7 August 2025
+    note: >-
+      The verifier found that the device electricity parameter, labelled in the interface as
+      a yearly value, held a value for a shorter period. The second monitoring period ran for
+      270 days across two calendar years.
+declarations:
+  - name: annual_scaling
+    meaning: How quantities defined per year are applied to a period of D days.
+    options: ["scaled by D ÷ 365", "applied in full to each period"]
+  - name: cap_in_method_2
+    meaning: As in L2-05.
+parameters:
+  note: Parameter values are illustrative.
+  period: {start: "2026-01-01", end: "2026-03-14", days: 73}
+  operational_devices: 100
+  household_size: 4.0
+  P_CAP_TJ_per_person_year: 0.0064
+  R_SC_stat: 8.0
+  EF_b_input: 100
+  EG_p_input_mwh_in_period: 30.0
+  embodied: {devices_in_cohort: 100, commissioned: "2025-06-01", EM_EF_t_per_device: 0.017, durable: true}
+cases:
+  - id: L2-07a
+    description: Annual quantities scaled to 73 days.
+    declared: {annual_scaling: "scaled by D ÷ 365", cap_in_method_2: "applies (§7.4.2.1)"}
+    input: {}
+    expected: {period_fraction: 0.2, cap_TJ: 0.512, EG_b_back_calc_TJ: 0.864, EG_b_adj_TJ: 0.512, cap_binding: true, BE_unc_t: 51.2, LE_embodied_t: 0.068}
+    working:
+      - "period_fraction = 73 ÷ 365 = 0.2"
+      - "cap_TJ = 0.0064 × 100 × 4.0 × 0.2 = 0.512"
+      - "EG_b_back_calc_TJ = 30.0 × 0.0036 × 8.0 = 0.864"
+      - "0.864 is above 0.512, so EG_b_adj_TJ = 0.512"
+      - "BE_unc_t = 0.512 × 100 = 51.2"
+      - "LE_embodied_t = 100 × 0.017 ÷ 5 × 0.2 = 0.068"
+  - id: L2-07b
+    description: Annual quantities applied in full to the same 73 days.
+    declared: {annual_scaling: "applied in full to each period", cap_in_method_2: "applies (§7.4.2.1)"}
+    input: {}
+    expected: {cap_TJ: 2.56, EG_b_back_calc_TJ: 0.864, EG_b_adj_TJ: 0.864, cap_binding: false, BE_unc_t: 86.4, LE_embodied_t: 0.34}
+    working:
+      - "cap_TJ = 0.0064 × 100 × 4.0 = 2.56"
+      - "0.864 is below 2.56, so EG_b_adj_TJ = 0.864"
+      - "BE_unc_t = 0.864 × 100 = 86.4"
+      - "LE_embodied_t = 100 × 0.017 ÷ 5 = 0.34"
+tolerance:
+  absolute: 0.000001
+  note: tCO2e and TJ.
+open_questions:
+  - id: Q12
+    text: >-
+      MECD v2.0 states the per-capita cap and the embodied deduction per year and writes
+      its equations "in year y", but monitoring periods, including Interim Issuance Track
+      periods, are often shorter than a year and can span two calendar years. The
+      methodology does not say how annual quantities apply to such periods. Applied in full,
+      the cap in this example does not bind and the baseline is 69% higher than with
+      scaling, and the embodied deduction is counted five times over a year of 73-day
+      periods.
+    effect: "Uncertainty-adjusted baseline of 51.2 or 86.4 tCO2e over 73 days (L2-07)."
+randomisation:
+  vary:
+    - period length between 30 and 365 days, including periods that span two calendar years
+    - fleet size, energy per device and household size, drawn so that the cap binds under one declaration and not the other
+  invariant: >-
+    Under scaling, every per-year quantity is multiplied by days in the period divided by
+    365, and the sum over periods that tile a year equals the annual value.
+checklist_rows: [17, 20]

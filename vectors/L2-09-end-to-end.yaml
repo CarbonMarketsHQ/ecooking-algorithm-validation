@@ -1,0 +1,100 @@
+id: L2-09
+version: 1.0.0
+title: Whole calculation for a small fleet
+layer: 2
+basis: clause-derived
+tests: >-
+  The Layer 1 results for four devices, one gap-filled and one excluded, run through every
+  Method 2 step to net emission reductions, with each intermediate value reported as
+  §7.7.1 requires.
+methodology: {name: MECD, version: "2.0", method: "Method 2 (CCT), electric devices"}
+clauses:
+  - ref: MECD v2.0 Eqs. 2, 9, 11, 13, 15 to 19, 24, 28 to 30
+    text: "As quoted in vectors L2-01 to L2-06."
+  - ref: MECD v2.0 §7.7.1
+    text: "the emission reduction calculation sheets shall explicitly display the step-by-step mathematical flow: Unadjusted Emissions, Uncertainty-Adjusted Emissions, and the final Crediting Baseline."
+sources:
+  - id: MECD-2.0
+    locator: §§7 to 10 and 14.4.3
+declarations:
+  - name: cap_in_method_2
+    meaning: As in L2-05.
+  - name: users_count
+    meaning: Devices counted when N_users is derived from operational devices.
+    options: ["devices included in the calculation", "all operational devices"]
+  - name: leakage_option
+    meaning: As in L2-04.
+parameters:
+  note: Parameter values are illustrative. The baseline fuel mix is the one in L2-01.
+  period: {start: "2026-01-01", end: "2026-12-31", days: 365}
+  devices:
+    D-1201: {energy_credited_kwh: 900, gap_treatment: none}
+    D-1202: {energy_credited_kwh: 650, gap_treatment: none}
+    D-1203: {energy_recorded_kwh: 300, energy_filled_kwh: 100, energy_credited_kwh: 400, gap_treatment: fill, gap_share: 0.20}
+    D-1204: {energy_recorded_kwh: 150, energy_credited_kwh: 0, gap_treatment: exclude, gap_share: 0.60}
+  EF_b_input: 67.16
+  R_SC_stat: 8.0
+  P_CAP_TJ_per_person_year: 0.0195
+  household_size: 4.0
+  DAF: 0.10
+  meter_mpe: 0.02
+  EF_el: 0.60
+  TDL: 0.10
+  EM_EF_t_per_device: 0.017
+  cohort: {devices: 4, commissioned: "2025-03-01", durable: true}
+cases:
+  - id: L2-09a
+    description: Four devices, cap not binding, 2% default leakage.
+    declared: {cap_in_method_2: "applies (§7.4.2.1)", users_count: "devices included in the calculation", leakage_option: "2% default (MECD v2.0 Option 2)"}
+    input: {}
+    expected:
+      EG_p_input_mwh: 1.95
+      EG_p_input_TJ: 0.00702
+      EG_b_back_calc_TJ: 0.05616
+      cap_TJ: 0.234
+      EG_b_adj_TJ: 0.05616
+      BE_unc_t: 3.7717056
+      BE_adj_t: 3.39453504
+      BAU_t: 3.7717056
+      BE_t: 3.39453504
+      delta_t: 0.37717056
+      AE_t: 1.287
+      LE_market_t: 0.0421507008
+      LE_embodied_t: 0.0136
+      LE_t: 0.0557507008
+      ER_t: 2.0517843392
+      credits: 2
+    working:
+      - "EG_p_input_mwh = 0.900 + 0.650 + 0.400 = 1.95, with D-1204 excluded by the gap rule."
+      - "EG_p_input_TJ = 1.95 × 0.0036 = 0.00702"
+      - "EG_b_back_calc_TJ = 0.00702 × 8.0 = 0.05616"
+      - "cap_TJ = 0.0195 × 3 × 4.0 = 0.234, so the cap does not bind."
+      - "BE_unc_t = 0.05616 × 67.16 = 3.7717056"
+      - "BE_adj_t = 3.7717056 × (1 − 0.10) = 3.39453504"
+      - "BE_t = MIN(3.39453504, 3.7717056) = 3.39453504"
+      - "delta_t = 3.7717056 − 3.39453504 = 0.37717056"
+      - "MPE of 2% does not exceed 2.5%, so there is no adjustment."
+      - "AE_t = 1.95 × 0.60 × (1 + 0.10) = 1.287"
+      - "LE_market_t = (3.39453504 − 1.287) × 0.02 = 0.0421507008"
+      - "LE_embodied_t = 4 × 0.017 ÷ 5 = 0.0136, including D-1204."
+      - "LE_t = 0.0421507008 + 0.0136 = 0.0557507008"
+      - "ER_t = 3.39453504 − 1.287 − 0.0557507008 = 2.0517843392"
+      - "credits = floor(2.0517843392) = 2"
+    detects:
+      - error: Excluded device's recorded energy kept in the total
+        output: {EG_p_input_mwh: 2.1}
+      - error: Excluded device dropped from the embodied-emission cohort
+        output: {LE_embodied_t: 0.0102}
+tolerance:
+  absolute: 0.000001
+  note: tCO2e, TJ and MWh.
+open_questions: []
+randomisation:
+  vary:
+    - number of devices between 3 and 500, with a share gap-filled and a share excluded
+    - every parameter within realistic ranges
+    - leakage option and cap category
+  invariant: >-
+    Each reported intermediate value equals the methodology equation applied to the
+    previous values, and net emission reductions equal BE − AE − LE.
+checklist_rows: [16, 17, 19]

@@ -1,0 +1,107 @@
+id: L1-02
+version: 1.0.0
+title: No use versus no data
+layer: 1
+basis: documented-failure
+tests: >-
+  A day on which the device reported and recorded zero use counts as available data. A day
+  with no record counts as missing data. The gap rule is then applied to the missing days
+  only, using the device's available days, zeros included.
+methodology: {name: MECD, version: "2.0"}
+clauses:
+  - ref: MECD v2.0 §14.4.3.1(a)
+    text: "If the missing data constitutes less than 50% of the possible data for that device during the monitoring period, the activity developer may use the 25th percentile of the available tracked energy consumption for that specific device as a conservative replacement for the missing data."
+  - ref: MECD v2.0 §14.1.4(a)
+    text: "Devices confirmed as dormant or no longer in use via tracking telemetry shall naturally be excluded from the crediting calculation (recording zero consumption)."
+sources:
+  - id: GS11817-VR
+    locator: Appendix 4, Table 2, CL#03 item 1(b), raised 26 September 2025, VVB assessment 28 October 2025
+    note: >-
+      The system recorded 0 when a stove connected but was not used, and no record when it
+      could not connect. The verifier accepted that missing days are not filled with zero,
+      provided the backend and the digital methodology clearly distinguish "no usage" from
+      "no data received".
+declarations:
+  - name: gap_fill
+    meaning: Whether the developer uses the optional 25th-percentile replacement of §14.4.3.1(a).
+    options: ["25th percentile", "no replacement (missing days add nothing)"]
+  - name: percentile_method
+    meaning: How the 25th percentile is computed. See L1-06.
+  - name: percentile_basis
+    meaning: The values the percentile is taken over.
+parameters:
+  device: D-0201
+  period: {start: "2024-03-01", end: "2024-03-10", days: 10}
+  daily_kwh:
+    - {date: "2024-03-01", kwh: 1.2}
+    - {date: "2024-03-02", kwh: 0.0}
+    - {date: "2024-03-03", kwh: 1.5}
+    - {date: "2024-03-04", kwh: 0.9}
+    - {date: "2024-03-05", kwh: 0.0}
+    - {date: "2024-03-06", kwh: 1.1}
+    - {date: "2024-03-09", kwh: 1.3}
+    - {date: "2024-03-10", kwh: 1.0}
+cases:
+  - id: L1-02a
+    description: Two zero-use days and two days without a record, with the 25th-percentile replacement.
+    declared: {gap_fill: "25th percentile", percentile_method: "linear interpolation between closest ranks (inclusive)", percentile_basis: "daily totals on days with a record, zeros included"}
+    input: {}
+    expected:
+      days_with_data: 8
+      days_missing: 2
+      gap_share: 0.2
+      energy_recorded_kwh: 7.0
+      p25_kwh: 0.675
+      energy_filled_kwh: 1.35
+      energy_credited_kwh: 8.35
+      included: true
+    working:
+      - "7 and 8 March have no record. 2 and 5 March have a record of zero."
+      - "gap_share = 2 ÷ 10 = 0.2, below 0.5, so the device stays in and the gap may be filled."
+      - "energy_recorded_kwh = 1.2 + 0.0 + 1.5 + 0.9 + 0.0 + 1.1 + 1.3 + 1.0 = 7.0"
+      - "Sorted values: 0.0, 0.0, 0.9, 1.0, 1.1, 1.2, 1.3, 1.5 (n = 8)."
+      - "rank = (8 − 1) × 0.25 = 1.75, counting from 0"
+      - "p25_kwh = 0.0 + 0.75 × (0.9 − 0.0) = 0.675"
+      - "energy_filled_kwh = 2 × 0.675 = 1.35"
+      - "energy_credited_kwh = 7.0 + 1.35 = 8.35"
+    detects:
+      - error: Missing days written as zero use, so no gap is seen
+        output: {days_with_data: 10, days_missing: 0, gap_share: 0.0, energy_credited_kwh: 7.0}
+      - error: Zero-use days treated as missing, so the gap is overstated and filled
+        output: {days_with_data: 6, days_missing: 4, gap_share: 0.4, p25_kwh: 1.025, energy_credited_kwh: 11.1}
+  - id: L1-02b
+    description: The same device without the optional replacement.
+    declared: {gap_fill: "no replacement (missing days add nothing)"}
+    input: {}
+    expected:
+      days_with_data: 8
+      days_missing: 2
+      gap_share: 0.2
+      energy_recorded_kwh: 7.0
+      energy_filled_kwh: 0.0
+      energy_credited_kwh: 7.0
+      included: true
+    working:
+      - "gap_share = 2 ÷ 10 = 0.2"
+      - "No replacement is declared, so energy_credited_kwh = 7.0 + 0.0 = 7.0"
+tolerance:
+  absolute: 0.0005
+  note: Energy in kWh. Day counts must match exactly.
+open_questions:
+  - id: Q02
+    text: >-
+      §14.4.3.1 defines gaps for missing data "due to technical failures" and §14.1.4(a)
+      treats dormant devices as recording zero consumption. Neither says how a system shows
+      which is which. Without a record that separates a day of no use from a day of no data,
+      a verifier cannot tell whether the gap rule was applied to the right days.
+    effect: "8.35, 7.0 or 11.1 kWh for the same device, depending on how days are classified (L1-02a)."
+randomisation:
+  vary:
+    - period length between 10 and 90 days
+    - share of zero-use days between 0% and 40%
+    - share of days without a record between 0% and 49%
+    - daily values for days with use drawn between 0.1 and 5 kWh
+  invariant: >-
+    Zero-use days count as data, days without a record count as missing, and the 25th
+    percentile is taken over all days with a record.
+checklist_rows: [5, 6]

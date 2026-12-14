@@ -1,0 +1,92 @@
+id: L2-06
+version: 1.0.0
+title: Embodied emissions by device cohort
+layer: 2
+basis: clause-derived
+tests: >-
+  Durable devices carry one fifth of the embodied-emission factor in each of the five
+  years after their commissioning, whether or not they are still in use. Short-lived
+  devices carry the whole factor in their first monitoring period.
+methodology: {name: MECD, version: "2.0"}
+clauses:
+  - ref: MECD v2.0 §9.2.2.1
+    text: "A mandatory, deduction of 17.0 kg CO2e per device (0.017 tCO2e/device) shall be applied to account for the cradle-to-gate embodied emissions"
+  - ref: MECD v2.0 §9.2.2.3(a), Eq. 27
+    text: "Short-Lived Technologies (Technical Lifetime < 5 years): … the total default (or LCA-verified) embodied emissions shall be deducted entirely upfront from the credits issued during the first monitoring period for that specific unit."
+  - ref: MECD v2.0 §9.2.2.3(b), Eq. 28
+    text: "This annual deduction shall be applied to the cumulative cohort of disseminated devices for exactly five full years from their respective dates of commissioning, regardless of whether individual units break or drop out of the active operational fleet. … LE_Embodied,y = N_disseminated,y × (EM_EF / 5), where N_disseminated,y = Number of new activity technology units disseminated in year y"
+sources:
+  - id: MECD-2.0
+    locator: §9.2.2, pages 42 and 43
+declarations:
+  - name: cohort_reading
+    meaning: >-
+      The text of §9.2.2.3(b) applies the deduction to the cumulative cohort for five years.
+      The definition of N in Eq. 28 counts only units disseminated in year y.
+    options: ["cumulative cohort, five years from commissioning (text)", "units disseminated in year y (Eq. 28 definition)"]
+parameters:
+  EM_EF_t_per_device: 0.017
+  cohorts:
+    - {commissioned: "2025-01-01", devices: 1000, technical_life_years: 10}
+    - {commissioned: "2026-01-01", devices: 500, technical_life_years: 10}
+cases:
+  - id: L2-06a
+    description: Durable devices, monitoring year 2026, cumulative-cohort reading.
+    declared: {cohort_reading: "cumulative cohort, five years from commissioning (text)"}
+    input: {period: {start: "2026-01-01", end: "2026-12-31"}}
+    expected: {devices_deducted: 1500, LE_embodied_t: 5.1}
+    working:
+      - "Both cohorts are within five years of commissioning during 2026."
+      - "devices_deducted = 1000 + 500 = 1500"
+      - "LE_embodied_t = 1500 × 0.017 ÷ 5 = 5.1"
+  - id: L2-06b
+    description: The same year, with N read as units disseminated in that year.
+    declared: {cohort_reading: "units disseminated in year y (Eq. 28 definition)"}
+    input: {period: {start: "2026-01-01", end: "2026-12-31"}}
+    expected: {devices_deducted: 500, LE_embodied_t: 1.7}
+    working:
+      - "LE_embodied_t = 500 × 0.017 ÷ 5 = 1.7"
+  - id: L2-06c
+    description: Monitoring year 2030, when the first cohort has completed its five years.
+    declared: {cohort_reading: "cumulative cohort, five years from commissioning (text)"}
+    input: {period: {start: "2030-01-01", end: "2030-12-31"}}
+    expected: {devices_deducted: 500, LE_embodied_t: 1.7}
+    working:
+      - "The 2025 cohort completed five full years on 31 December 2029 and carries no deduction in 2030."
+      - "LE_embodied_t = 500 × 0.017 ÷ 5 = 1.7"
+    detects:
+      - error: Deduction continued beyond five years
+        output: {devices_deducted: 1500, LE_embodied_t: 5.1}
+  - id: L2-06d
+    description: Short-lived devices in their first monitoring period.
+    input:
+      period: {start: "2026-01-01", end: "2026-12-31"}
+      cohorts:
+        - {commissioned: "2026-01-01", devices: 1000, technical_life_years: 3}
+    expected: {devices_deducted: 1000, LE_embodied_t: 17.0}
+    working:
+      - "LE_embodied_t = 1000 × 0.017 = 17.0"
+    detects:
+      - error: Short-lived devices annualised as if durable
+        output: {LE_embodied_t: 3.4}
+tolerance:
+  absolute: 0.000001
+  note: tCO2e.
+open_questions:
+  - id: Q11
+    text: >-
+      §9.2.2.3(b) applies the annual deduction to the cumulative cohort for five years from
+      each device's commissioning, while Eq. 28 defines N as units disseminated in year y.
+      In the second year of a growing programme the two readings give 5.1 and 1.7 tCO2e here.
+      The text does not say how a cohort commissioned part way through a year is treated.
+    effect: "Embodied deduction of 5.1 or 1.7 tCO2e in a programme's second year (L2-06a and L2-06b)."
+randomisation:
+  vary:
+    - one to six cohorts with commissioning dates over seven years, 10 to 100,000 devices each
+    - technical life either side of five years
+    - monitoring year anywhere from the first cohort's commissioning to seven years later
+  invariant: >-
+    Each durable device contributes EM_EF ÷ 5 in each of the five years from its
+    commissioning and nothing afterwards, and each short-lived device contributes EM_EF once,
+    in its first monitoring period.
+checklist_rows: [17]

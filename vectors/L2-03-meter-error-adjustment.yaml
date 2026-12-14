@@ -1,0 +1,116 @@
+id: L2-03
+version: 1.0.0
+title: Meter error adjustment reaches activity emissions only
+layer: 2
+basis: clause-derived
+tests: >-
+  When the meter's maximum permissible error exceeds 2.5%, metered energy is raised by that
+  percentage in the activity-emissions calculation. At 2.5% or below there is no
+  adjustment. The raised value does not reach the baseline, in Method 2 or in Method 1.
+methodology: {name: MECD, version: "2.0", method: "Methods 1 and 2, electric devices"}
+clauses:
+  - ref: MECD v2.0 §8.4.1.2
+    text: "If the Maximum Permissible Error (MPE) of the metering equipment (as defined by relevant recognized international standards, e.g., OIML, IEC, or ISO smart-metering guidelines) exceeds 2.5%, the total metered consumption (EG_p,input,y) shall be adjusted upwards by the MPE percentage to ensure activity emissions are not underestimated. If MPE ≤ 2.5%, no adjustment is required."
+  - ref: MECD v2.0 §8.4.4, Eq. 24
+    text: "AE_elec,y = Σ_d EG_p,d,y,adj × EF_el,y × (1 + TDL_y), where EG_p,d,y,adj = Adjusted metered electricity consumption (MWh)"
+  - ref: MECD v2.0 §7.4.3.1(b), Eq. 13
+    text: "BE_unc,y = EG_p,input,y × R_SC,stat × EF_b,input"
+  - ref: MECD v2.0 §7.4.3.1(a), Eq. 12
+    text: "BE_unc,y = EG_p,useful,y,adj × EF_b,useful,adj, where EG_p,useful,y,adj = Uncertainty-Adjusted Useful energy delivered by the project devices in year y (TJ/yr)"
+  - ref: MECD v2.0 §8.3.2, Eq. 20 and §8.3.2.2
+    text: "EG_p,useful,y = Σ_d (EG_p,d,y × η_p,d). … The Lower Bound of the 90% confidence interval (η_p,LB90) shall be used."
+sources:
+  - id: MECD-2.0
+    locator: §§7.4.3, 8.3.2, 8.4.1.2 and 8.4.4, pages 35 to 41
+declarations:
+  - name: mpe_reading
+    meaning: >-
+      §8.4.1.2 names the symbol EG_p,input,y, which Method 2 also uses for the baseline, and
+      gives the purpose as activity emissions. These cases read the adjustment as applying to
+      activity emissions only.
+parameters:
+  note: Parameter values are illustrative.
+  devices_mwh: {D-0901: 4.000, D-0902: 6.000}
+  EF_el: 0.60
+  TDL: 0.10
+  R_SC_stat: 8.0
+  EF_b_input: 100
+cases:
+  - id: L2-03a
+    description: Method 2, MPE exactly 2.5%.
+    declared: {mpe_reading: "activity emissions only"}
+    input: {meter_mpe: 0.025}
+    expected: {EG_p_input_mwh: 10.000, EG_adj_mwh: 10.000, AE_elec_t: 6.6, BE_unc_t: 28.8}
+    working:
+      - "EG_p_input_mwh = 4.000 + 6.000 = 10.000"
+      - "2.5% does not exceed 2.5%, so EG_adj_mwh = 10.000"
+      - "AE_elec_t = 10.000 × 0.60 × (1 + 0.10) = 6.6"
+      - "BE_unc_t = 10.000 × 0.0036 × 8.0 × 100 = 28.8"
+  - id: L2-03b
+    description: Method 2, MPE 4%.
+    declared: {mpe_reading: "activity emissions only"}
+    input: {meter_mpe: 0.04}
+    expected: {EG_p_input_mwh: 10.000, EG_adj_mwh: 10.400, AE_elec_t: 6.864, BE_unc_t: 28.8}
+    working:
+      - "EG_adj_mwh = 10.000 × (1 + 0.04) = 10.4"
+      - "AE_elec_t = 10.4 × 0.60 × (1 + 0.10) = 6.864"
+      - "BE_unc_t = 10.000 × 0.0036 × 8.0 × 100 = 28.8, from the unadjusted energy."
+    detects:
+      - error: Raised energy also used for the baseline
+        output: {BE_unc_t: 29.952}
+  - id: L2-03c
+    description: Method 2, MPE just above the threshold.
+    declared: {mpe_reading: "activity emissions only"}
+    input: {meter_mpe: 0.026}
+    expected: {EG_adj_mwh: 10.260, AE_elec_t: 6.7716, BE_unc_t: 28.8}
+    working:
+      - "EG_adj_mwh = 10.000 × (1 + 0.026) = 10.26"
+      - "AE_elec_t = 10.26 × 0.60 × (1 + 0.10) = 6.7716"
+    detects:
+      - error: Threshold applied as 2.5% or more, or the adjustment skipped between 2.5% and 3%
+        output: {AE_elec_t: 6.6}
+  - id: L2-03d
+    description: >-
+      Method 1, MPE 4%, project efficiency taken at its lower bound because the 90/10 rule
+      is not met. Two different adjusted energies meet here.
+    declared: {mpe_reading: "activity emissions only"}
+    input:
+      meter_mpe: 0.04
+      eta_p_mean: 0.85
+      eta_p_LB90: 0.80
+      eta_p_9010_met: false
+      EF_b_useful_adj: 400
+    expected: {EG_adj_mwh: 10.400, EG_p_useful_adj_mwh: 8.000, BE_unc_t: 11.52, AE_elec_t: 6.864}
+    working:
+      - "Activity efficiency fails the 90/10 rule, so η_p,LB90 = 0.80 is used (§8.3.2.2)."
+      - "EG_p_useful_adj_mwh = 10.000 × 0.80 = 8.0, from the unadjusted metered energy."
+      - "BE_unc_t = 8.0 × 0.0036 × 400 = 11.52"
+      - "AE_elec_t = 10.4 × 0.60 × (1 + 0.10) = 6.864"
+    detects:
+      - error: Meter-error uplift carried into useful energy
+        output: {EG_p_useful_adj_mwh: 8.320, BE_unc_t: 11.9808}
+      - error: Mean efficiency used despite the failed 90/10 test
+        output: {EG_p_useful_adj_mwh: 8.500, BE_unc_t: 12.24}
+tolerance:
+  absolute: 0.000001
+  note: tCO2e and MWh.
+open_questions:
+  - id: Q07
+    text: >-
+      MECD v2.0 uses the suffix "_adj" for two adjustments that run in opposite
+      directions: the upward meter-error adjustment of metered electricity in Eq. 24, and the
+      downward uncertainty adjustment of useful energy in Eq. 12. §8.4.1.2 also names
+      EG_p,input,y as the quantity adjusted, and Method 2 uses that same symbol for the
+      baseline in Eqs. 4 and 13. Read literally, a meter with a large error would raise the
+      baseline as well as activity emissions. Separate symbols, or a sentence confining the
+      adjustment to activity emissions, would remove the ambiguity.
+    effect: "Baseline of 28.8 or 29.952 tCO2e with a 4% maximum permissible error (L2-03b)."
+randomisation:
+  vary:
+    - MPE drawn at 2.5%, just below, just above and up to 10%
+    - device energies, grid factor, grid losses, specific-consumption ratio and baseline factor within realistic ranges
+    - for Method 1, mean and lower-bound efficiencies with the 90/10 result drawn either way
+  invariant: >-
+    Activity emissions use energy raised by the MPE only when the MPE exceeds 2.5%, and the
+    baseline uses unadjusted metered energy in every case.
+checklist_rows: [2]

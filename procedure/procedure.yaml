@@ -1,0 +1,139 @@
+# Determination procedure. The five steps are Workstream B's (Section 3.2). The parameters
+# are this package's proposals to crediting programmes, for consultation. None is an adopted
+# requirement.
+
+steps:
+  - step: 1
+    name: Freeze
+    workstream_b: Freeze the methodology, software, device firmware, parameter set and approved scope.
+    what_the_vvb_records:
+      - methodology and version, and any programme clarification applied
+      - digital methodology version and a hash of its code
+      - firmware versions in the fleet, by device model
+      - parameter set with its version and the source of each value
+      - the developer's declarations for every vector that asks for one (gap fill, percentile method, possible-data start, cap scope, leakage option, annual scaling and the others listed in each vector)
+      - a hash of the raw dataset for the period
+    note: >-
+      The declarations come from the monitoring plan. A declaration missing from the plan is
+      a finding, because the expected output of the matching vector cannot be fixed without it.
+
+  - step: 2
+    name: Run the vectors
+    workstream_b: Run normative test vectors covering normal cases, boundaries, missing data, duplicates, resets, clock errors and outliers.
+    what_the_vvb_records:
+      - the package release used
+      - each case's result against its expected output and tolerance
+      - the seed and parameters of every fresh instance drawn (see the principle below)
+    note: >-
+      The developer runs the vectors on the frozen system in the VVB's presence, or gives the
+      VVB a way to run them. Layer 1 vectors apply to the telemetry-to-energy step and Layer 2
+      vectors to the energy-to-emission-reductions step.
+
+  - step: 3
+    name: Replay production records
+    workstream_b: Independently select production records and reprocess them from raw readings to the reported result.
+    what_the_vvb_records:
+      - how the sample was drawn, and the seed
+      - for each sampled device, the reported and reproduced energy and emission reductions
+    note: >-
+      The VVB reprocesses the sampled devices itself, from items E2 to E4 of the evidence
+      package, using the reproduction instructions (E10). The developer does not choose the
+      devices.
+
+  - step: 4
+    name: Compare and decide
+    workstream_b: Compare expected and actual outputs using a programme-defined acceptance threshold and conservative treatment of failure.
+    what_the_vvb_records:
+      - the algorithm validation result for handover item V3
+      - any discount applied and its basis
+
+  - step: 5
+    name: Re-test on change
+    workstream_b: Re-test after any material change and preserve a versioned report that another assessor can reproduce.
+    what_the_vvb_records:
+      - the triggers that occurred during the period, and the re-test that followed each
+
+parameters:
+  - name: Acceptance threshold
+    proposal:
+      - >-
+        Vectors: every case matches its expected output within the vector's stated
+        tolerance. No failed case is accepted.
+      - >-
+        Production replay: each sampled device's reproduced emission reductions match the
+        reported value within 0.001 tCO2e, and the sampled total within 0.01%.
+    reasoning: >-
+      The calculation is deterministic, so a difference larger than rounding points to a
+      defect rather than to measurement noise. D-SMART's 5% error rate concerns the
+      classification of cooking events by annotators, a different kind of error, and is a
+      precedent rather than a default for metered electricity. The replay tolerance allows
+      for intermediate rounding and should be confirmed on metered data.
+
+  - name: Production-sample size
+    proposal:
+      - 60 devices drawn at random by the VVB from all devices in the period.
+      - >-
+        Plus up to 10 devices from each exception category in the completeness statement and
+        exception log: gap-filled, excluded, with flagged readings, with readings before
+        registration, and the top 1% by energy.
+    reasoning: >-
+      If a defect affects 5% of devices, a random sample of 60 contains at least one affected
+      device with 95% probability (1 − 0.95^60 = 0.954). The added devices cover the rules
+      most likely to fail, which a random sample may miss when they are rare. D-SMART's
+      50-file requirement is a precedent rather than a default.
+
+  - name: Treatment of failed cases
+    proposal:
+      - >-
+        A failed vector case means the algorithm is not validated. The developer corrects the
+        system, freezes it again and re-runs every vector, not only the one that failed.
+      - >-
+        A sampled device whose reported value exceeds the reproduced value is credited at the
+        reproduced value, and the developer identifies the cause.
+      - >-
+        If the cause is a rule rather than a single record, the replay extends to every
+        device the rule touches.
+      - >-
+        Until the cause is established, the largest relative over-statement found in the
+        sample is deducted from the whole period's quantity.
+    reasoning: >-
+      The ICVCM report recommends conservative deductions where uncertainty cannot be
+      quantified (ICVCM, 2026, §§6.10 to 6.12). Remedies for units already issued in error
+      remain for programmes to set.
+
+  - name: Re-test triggers
+    proposal:
+      - any change to code named in the transformation record
+      - any firmware change that alters what a reading means
+      - any update to the parameter set, including annual grid factors and grid losses
+      - any change to the data structure that carries readings or results
+      - a new device model in the fleet
+      - a new methodology version or programme clarification
+      - a move to a different platform or hosting environment
+      - and in any case at every verification
+    reasoning: >-
+      The GS11817 record shows a data-structure update leaving an outdated grid-loss value
+      in the digital monitoring report (Earthood, 2026, CL#01). The ICVCM report lists
+      material changes, parameter changes and use outside the approved scope among
+      re-approval triggers (ICVCM, 2026, §6.2). Re-running the vectors costs little, so a
+      verification-time run is proposed even where nothing changed.
+
+principle:
+  name: Fresh instances drawn by the verifier
+  text: >-
+    A verification body interviewed for this study described its approach as checking that
+    the digital system reproduces the emission-reduction calculation of the manual process.
+    The study team's objection, discussed in that interview, is that agreement proves only
+    the cases tested, and that the audited party chooses them. Publishing the vectors removes
+    the choice but not the objection, because a system can be made to recognise published
+    inputs. Each vector therefore states which inputs may
+    vary and what must stay true. At step 2 the VVB draws fresh instances with its own seed,
+    works their expected outputs by hand or in a spreadsheet from the methodology equations,
+    and records the seed so that another assessor can repeat the draw. Production replay at
+    step 3 answers the same objection from the other side, with records the developer did
+    not choose.
+  source: VERIFIER-INTERVIEW-2026-08
+  later_work: >-
+    A generator that draws instances and works their expected outputs automatically is
+    planned for 2027. Its expected outputs would still have to come from an independent
+    calculation, never from a system under test.

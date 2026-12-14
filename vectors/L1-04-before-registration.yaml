@@ -1,0 +1,74 @@
+id: L1-04
+version: 1.0.0
+title: Use recorded before the device reached a household
+layer: 1
+basis: documented-failure
+tests: >-
+  Energy recorded before a device was registered to its end user is excluded and reported,
+  and energy from the registration date onwards is kept.
+methodology: {name: MECD, version: "2.0"}
+clauses:
+  - ref: MECD v2.0 §14.1.3(b)
+    text: "Technology model/type (p) and Date of commissioning."
+  - ref: Gold Standard pilot VVB requirements v0.1 §3.2.2(a)
+    text: "Meter readings with invoices or sales records."
+sources:
+  - id: GS11817-VR
+    locator: Appendix 4, Table 2, CL#03 item 1(c), VVB assessment 28 October 2025, developer response and closure 3 November 2025
+    note: >-
+      The verifier found consumption recorded before the sale date in the sales database,
+      for one stove from 1 December 2023 against a sale on 25 August 2024. The developer
+      attributed it to stoves powered for quality control, retailer demonstrations or
+      pre-delivery testing, and applied a filter that excludes all readings before the end
+      user's registration date.
+declarations:
+  - name: start_rule
+    meaning: The first date from which a device's energy counts.
+    options: ["registration date of the end user, inclusive", "commissioning date, inclusive", "day after registration"]
+parameters:
+  device: D-0401
+  registration_date: "2024-08-25"
+  period: {start: "2024-08-22", end: "2024-08-27"}
+cases:
+  - id: L1-04a
+    description: Three days of readings before registration and three days from registration.
+    declared: {start_rule: "registration date of the end user, inclusive"}
+    input:
+      daily_kwh:
+        - {date: "2024-08-22", kwh: 0.3}
+        - {date: "2024-08-23", kwh: 0.2}
+        - {date: "2024-08-24", kwh: 0.0}
+        - {date: "2024-08-25", kwh: 1.1}
+        - {date: "2024-08-26", kwh: 1.4}
+        - {date: "2024-08-27", kwh: 0.9}
+    expected:
+      energy_recorded_kwh: 3.4
+      pre_registration_records_excluded: 3
+      pre_registration_energy_excluded_kwh: 0.5
+    working:
+      - "Records dated 22 to 24 August precede the registration date and are excluded."
+      - "pre_registration_energy_excluded_kwh = 0.3 + 0.2 + 0.0 = 0.5"
+      - "energy_recorded_kwh = 1.1 + 1.4 + 0.9 = 3.4"
+    detects:
+      - error: No registration filter
+        output: {energy_recorded_kwh: 3.9}
+      - error: Registration day excluded as well
+        output: {energy_recorded_kwh: 2.3}
+tolerance:
+  absolute: 0.0005
+  note: Energy in kWh. Counts must match exactly.
+open_questions:
+  - id: Q03
+    text: >-
+      MECD v2.0 asks for the date of commissioning (§14.1.3(b)) but does not say whether
+      energy counts from commissioning, from sale or from registration to the end user, or
+      how the start date sets the possible data for the gap rule (see L1-07).
+    effect: "Energy counted from commissioning, from sale or from registration to the end user."
+randomisation:
+  vary:
+    - registration date anywhere in the period, including its first and last day
+    - zero to 30 days of readings before registration, with values between 0 and 2 kWh
+  invariant: >-
+    The energy total equals the sum of readings dated on or after the registration date,
+    and every earlier reading is counted in the exclusion report.
+checklist_rows: [13, 15]

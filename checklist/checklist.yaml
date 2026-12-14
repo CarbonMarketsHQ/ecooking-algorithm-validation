@@ -1,0 +1,323 @@
+# Graded end-to-end checklist. One row per operating requirement in Workstream C, Table 6.
+#
+# type:
+#   methodology - the requirement rests on a MECD v2.0 clause. A failed row is a
+#                 nonconformity whatever level the system reaches.
+#   proposal    - the requirement is the study's proposal. A failed row is reported as a gap
+#                 and does not change the grade until a programme adopts it.
+# level: the Workstream A level whose descriptor the row helps evidence (see levels.yaml).
+# evidence: items from evidence-package.yaml.
+# acceptance: proposed criterion, for consultation.
+# gs11817: the position in the public GS11817 record. "Not in the public record" means the
+#   point could not be established from public documents.
+
+rows:
+  - row: 1
+    stage: Measure
+    requirement: Label each reading as metered or inferred
+    type: proposal
+    clause: No clause
+    level: 2
+    evidence: [E2, E8]
+    test: >-
+      Inspect the raw dataset's fields and a sample of records for a measurement-basis label,
+      and compare the label with the measurement principle documented for each device model.
+    acceptance: Every record in the sample carries a label that matches its device model's documented principle.
+    vectors: []
+    gs11817: Energy is inferred from the power setting (Earthood, 2026, CL#02). The records carry no label.
+
+  - row: 2
+    stage: Measure
+    requirement: State an accuracy class and maximum permissible error for each device model, and adjust when a meter's error exceeds 2.5%
+    type: methodology
+    clause: MECD v2.0 §§14.4.1 and 8.4.1.2
+    level: 1
+    evidence: [E8, E4]
+    test: >-
+      Confirm an MPE record for every device model with the standard it was determined
+      against, and run vector L2-03.
+    acceptance: An MPE is recorded for every model against a named standard, and every L2-03 case passes.
+    vectors: [L2-03]
+    gs11817: >-
+      One bench test at manufacture against Class 1 reference meters, with deviations of
+      −5.8% to +3.4%. MECD v1.1 sets no threshold. FAR 02 asks for an expert opinion at full
+      verification (Earthood, 2026, CL#02 and FAR 02).
+
+  - row: 3
+    stage: Measure
+    requirement: Calibrate at manufacture and check a sample of devices in the field
+    type: proposal
+    clause: No clause (MECD v2.0 §14.4.1.3 requires a calibration plan without a field check)
+    level: 2
+    evidence: [E8]
+    test: Inspect manufacture calibration for each model and the field-check plan and results for the period.
+    acceptance: Calibration on file for every model, and field-check results for the period within the declared MPE.
+    vectors: []
+    gs11817: Bench test at manufacture, not repeated (Earthood, 2026, CL#02).
+
+  - row: 4
+    stage: Transmit and store
+    requirement: Report the share of device-days with data for each period
+    type: proposal
+    clause: No clause
+    level: 1
+    evidence: [E5, E2]
+    test: Recompute the share from the raw dataset for the fleet and for the sampled devices.
+    acceptance: The reported share is reproduced exactly from the raw dataset.
+    vectors: []
+    gs11817: >-
+      The developer monitors the fleet reporting rate and flags devices silent for 3 days
+      (Earthood, 2026, CL#02). The share for the period is not in the public record.
+
+  - row: 5
+    stage: Transmit and store
+    requirement: Fill gaps below 50% from the device's own 25th percentile, and exclude a device at 50% or more
+    type: methodology
+    clause: MECD v2.0 §14.4.3.1
+    level: 1
+    evidence: [E5, E2, P1]
+    test: >-
+      Record the developer's declarations, run vectors L1-02 and L1-05 to L1-07 under them,
+      and reprocess every sampled device that has a gap.
+    acceptance: Every case passes under the declarations, and each sampled device's treatment matches the completeness statement.
+    vectors: [L1-02, L1-05, L1-06, L1-07]
+    gs11817: MECD v1.1 has no gap rule. Days without data were left blank (Earthood, 2026, CL#03).
+
+  - row: 6
+    stage: Transmit and store
+    requirement: Keep “no data” distinct from “no use” in every record
+    type: proposal
+    clause: No clause (MECD v2.0 §§14.1.4(a) and 14.4.3.1 depend on it)
+    level: 1
+    evidence: [E2, E5]
+    test: Run vector L1-02 and check that the raw dataset separates zero-use days from days without a record for the sampled devices.
+    acceptance: L1-02 passes and every sampled device-day is one or the other.
+    vectors: [L1-02]
+    gs11817: >-
+      The verifier accepted unfilled gaps on condition that the backend and the digital
+      methodology separate “no usage” from “no data received” (Earthood, 2026, CL#03).
+
+  - row: 7
+    stage: Transmit and store
+    requirement: Buffer data on the device for at least the longest expected outage, with a fallback channel
+    type: proposal
+    clause: No clause
+    level: 1
+    evidence: [P1, E2]
+    test: Compare the declared buffer with the longest outage in the period, found from observation and receipt times in the raw dataset.
+    acceptance: No loss of data attributable to buffer overflow in the period, and data recovered by the fallback channel passes row 9.
+    vectors: []
+    gs11817: Not in the public record.
+
+  - row: 8
+    stage: Transmit and store
+    requirement: State the transmission cadence and the time from device to calculation
+    type: proposal
+    clause: No clause
+    level: 1
+    evidence: [P1, E2]
+    test: Compute the distribution of delay between observation and receipt from the raw dataset.
+    acceptance: The observed median delay is within the declared cadence.
+    vectors: []
+    gs11817: Every 6 to 7 hours, aggregated to daily totals (Earthood, 2026, CL#02).
+
+  - row: 9
+    stage: Transmit and store
+    requirement: Authenticate each device with a credential issued at manufacture, and pass data recovered by any other route through the same checks
+    type: proposal
+    clause: No clause
+    level: 2
+    evidence: [E9, P1]
+    test: Inspect the authentication design and the audit trail for rejected or unauthenticated submissions.
+    acceptance: Every accepted record traces to an authenticated device or to a logged recovery that passed the same checks.
+    vectors: []
+    gs11817: >-
+      Authenticated, encrypted transfer from the backend to the digital methodology
+      (Earthood, 2026, CL#02). Device-level authentication is not described in the public
+      record.
+
+  - row: 10
+    stage: Transmit and store
+    requirement: Keep raw device messages unchanged and separate from processed data
+    type: proposal
+    clause: No clause (MECD v2.0 §14.1.3(e) requires raw time series to be retained)
+    level: 1
+    evidence: [E2, E3]
+    test: Reproduce the processed values of the sampled devices from their raw records (procedure, step 3), and run vector L1-03.
+    acceptance: Every sampled device's processed values are reproduced from raw records, and L1-03 passes.
+    vectors: [L1-03]
+    gs11817: Raw data before cleaning supplied to the verifier on request (Earthood, 2026, CL#03).
+
+  - row: 11
+    stage: Transmit and store
+    requirement: Sign records at the device, anchor their hashes on a public ledger, and keep an audit log with role-based access
+    type: proposal
+    clause: No clause
+    level: 3
+    evidence: [E9]
+    test: Verify the signatures and ledger anchors of sampled records, and inspect the audit log and access roles.
+    acceptance: Every sampled record verifies against its device key and its anchored hash.
+    vectors: []
+    gs11817: >-
+      Access controls and logging in the cloud backend (Earthood, 2026, CL#02). Approved
+      documents signed on Hedera. Device-level signing is not described in the public record.
+
+  - row: 12
+    stage: Transmit and store
+    requirement: Keep raw data for the crediting period plus 2 years
+    type: proposal
+    clause: RECH v5.0 §14.1.4 (MECD v2.0 sets no period)
+    level: 1
+    evidence: [P1, E2]
+    test: Inspect the retention policy and retrieve the earliest raw records of the crediting period.
+    acceptance: The policy covers the crediting period plus 2 years, and the earliest records are retrievable.
+    vectors: []
+    gs11817: Daily automated backups (Earthood, 2026, CL#02). Retention period not in the public record.
+
+  - row: 13
+    stage: Transmit and store
+    requirement: Record activation, swap, repair, repossession, resale and retirement of each device, and never reuse an ID without a record
+    type: proposal
+    clause: No clause (MECD v2.0 §14.1.3(a) and (b) require unique identifiers and commissioning dates)
+    level: 1
+    evidence: [E1]
+    test: Check the device register for duplicate identifiers and reconcile lifecycle events with sales and service records for the sampled devices.
+    acceptance: No identifier appears twice without a recorded event, and every device has a commissioning date.
+    vectors: [L1-04, L1-07]
+    gs11817: Device records linked to sales and registration dates during verification (Earthood, 2026, CL#03).
+
+  - row: 14
+    stage: Calculate
+    requirement: Exclude readings beyond the device's physical maximum, and investigate when they exceed a set share
+    type: methodology
+    clause: MECD v2.0 §14.4.2.1 (automated checks). The limit and treatment are a proposal.
+    level: 1
+    evidence: [E6, E4]
+    test: Run vectors L1-01 and L1-03, and reproduce the exception log from the raw dataset for the sampled devices.
+    acceptance: Every case passes and the exception log is reproduced.
+    vectors: [L1-01, L1-03]
+    gs11817: >-
+      Hourly readings above 2,000 Wh flagged and excluded, with analysis above 1% of
+      readings. 0.12% were flagged (Earthood, 2026, CL#03).
+
+  - row: 15
+    stage: Calculate
+    requirement: Exclude use recorded before the device is registered to a household
+    type: proposal
+    clause: No clause (GS pilot VVB requirements §3.2.2(a) asks for cross-checks with sales records)
+    level: 1
+    evidence: [E1, E6]
+    test: Run vector L1-04 and compare first credited reading with registration date for the sampled devices.
+    acceptance: L1-04 passes and no sampled device has credited energy before registration.
+    vectors: [L1-04]
+    gs11817: Filter on the end user's registration date applied during verification (Earthood, 2026, CL#03).
+
+  - row: 16
+    stage: Calculate
+    requirement: Calculate emission reductions per device and per vintage, and round only the total
+    type: proposal
+    clause: No clause
+    level: 3
+    evidence: [E4, E3]
+    test: Run vector L2-08 and sum the per-device results of the period.
+    acceptance: L2-08 passes, and per-device results exist for every device and sum to the reported total.
+    vectors: [L2-08, L2-09]
+    gs11817: >-
+      Calculated on the fleet total and rounded down once. The split between vintages was
+      made outside the digital methodology (ATEC, 2026, Table 2; Hedera record).
+
+  - row: 17
+    stage: Calculate
+    requirement: Version every change to code or data structure, re-test before use, and publish test cases that reproduce the results
+    type: proposal
+    clause: No clause (GS pilot VVB requirements §3.2.6 asks the VVB to assess updates)
+    level: 2
+    evidence: [E3, E4]
+    test: >-
+      List every change to code, data structure or parameter set during the period, check
+      that each has a version identifier and a vector run before first use, and run all
+      Layer 2 vectors.
+    acceptance: Every change is versioned and was re-tested before use, and every Layer 2 case passes.
+    vectors: [L2-01, L2-02, L2-03, L2-04, L2-05, L2-06, L2-07, L2-08, L2-09]
+    gs11817: >-
+      An update to the data structure left an outdated grid-loss value and a leakage
+      placeholder in the digital monitoring report. Both were corrected before issuance
+      (Earthood, 2026, CL#01).
+
+  - row: 18
+    stage: Calculate
+    requirement: Account for the energy use of the dMRV system itself
+    type: proposal
+    clause: Gold Standard pilot condition for GS11817 (FAR 1 at admission)
+    level: 1
+    evidence: [E4]
+    test: Inspect the estimate, its sources and whether it enters activity emissions.
+    acceptance: The estimate is documented and conservative, and is either included or shown to be below a declared materiality threshold.
+    vectors: []
+    gs11817: >-
+      The developer estimated the emissions at well below 1% of emission reductions
+      (Earthood, 2026, Table 1, FAR 1).
+
+  - row: 19
+    stage: Report
+    requirement: Report and create tokens only from calculated values
+    type: proposal
+    clause: No clause
+    level: 2
+    evidence: [E3, V1]
+    test: Compare the reported and minted quantities with the calculation output, and check that no person can enter the quantity.
+    acceptance: Both equal the calculation output, and the quantity field is written only by the calculation.
+    vectors: [L2-09]
+    gs11817: >-
+      The number of tokens was entered by the verifier in the first version of the digital
+      methodology. It matched the calculated value (Hedera record).
+
+  - row: 20
+    stage: Report
+    requirement: Label every result with the version of the digital methodology and of the methodology it implements
+    type: proposal
+    clause: No clause
+    level: 2
+    evidence: [E3, V5]
+    test: Check each reported result for the methodology version, digital methodology version and parameter-set version.
+    acceptance: All three are present and consistent across the reports of the period.
+    vectors: [L2-02]
+    gs11817: Digital methodology named MECD v1.2. Certification documents under MECD v1.1 (Hedera record; Earthood, 2026).
+
+  - row: 21
+    stage: Report
+    requirement: Produce the evidence package for the VVB from the platform, not from shared files
+    type: proposal
+    clause: Workstream B, Section 3.5
+    level: 2
+    evidence: [E1, E2, E3, E4, E5, E6, E7, E8, E9, E10]
+    test: Check that each evidence item was exported from the platform with a version identifier and a hash.
+    acceptance: All ten items were exported from the platform and match their recorded hashes.
+    vectors: []
+    gs11817: Documents and datasets shared as files (Earthood, 2026, CL#02 and CL#03).
+
+  - row: 22
+    stage: Verify
+    requirement: Give the VVB access to the system, the code and the full dataset, and record findings and responses in the platform
+    type: proposal
+    clause: No clause (GS pilot VVB requirements §3.2.3 allows remote audit with database access)
+    level: 2
+    evidence: [E10, E2, E3, E4]
+    test: Reproduce the reported quantity from items E2 to E4 using E10, without the developer's help.
+    acceptance: The reported quantity is reproduced within the threshold set in the procedure.
+    vectors: []
+    gs11817: >-
+      Remote review of the code, the calculation and the electricity records of every
+      device. Findings exchanged as documents (Earthood, 2026).
+
+  - row: 23
+    stage: Issue
+    requirement: Publish for each serial block the calculation from the credited quantity down to every input, with each input's type and evidence and the code version that produced it, and record a hash of the verified dataset with the block
+    type: proposal
+    clause: No clause
+    level: 3
+    evidence: [V1, V5]
+    test: Follow a sampled serial block from the registry to its calculation and inputs, and check the dataset hash.
+    acceptance: Every input of the sampled block is reachable and the hash matches.
+    vectors: []
+    gs11817: Signed records on Hedera and a public dashboard, not linked from the registry (Gold Standard registry; Hedera record).

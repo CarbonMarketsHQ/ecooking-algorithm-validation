@@ -1,0 +1,84 @@
+id: L1-06
+version: 1.0.0
+title: How the 25th percentile is computed
+layer: 1
+basis: clause-derived
+tests: >-
+  The replacement value for missing days follows the percentile method the developer has
+  declared. Three common methods give three different answers on the same small dataset.
+methodology: {name: MECD, version: "2.0"}
+clauses:
+  - ref: MECD v2.0 §14.4.3.1(a)
+    text: "the activity developer may use the 25th percentile of the available tracked energy consumption for that specific device as a conservative replacement for the missing data."
+sources:
+  - id: MECD-2.0
+    locator: §14.4.3.1(a), page 69
+declarations:
+  - name: percentile_method
+    meaning: The definition of the 25th percentile.
+    options:
+      - "linear interpolation between closest ranks (inclusive), as Excel PERCENTILE.INC"
+      - "exclusive interpolation, as Excel PERCENTILE.EXC"
+      - "nearest rank (the smallest value with at least 25% of values at or below it)"
+  - name: percentile_basis
+    meaning: The values the percentile is taken over.
+parameters:
+  device: D-0601
+  period: {start: "2026-02-01", end: "2026-02-10", days: 10}
+  daily_kwh: [1.6, 0.5, 2.4, null, 1.0, null, 0.8, null, 2.0, null]
+  input_format: daily_kwh lists one value per day from the first day of the period. null means no record.
+cases:
+  - id: L1-06a
+    description: Inclusive linear interpolation.
+    declared: {percentile_method: "linear interpolation between closest ranks (inclusive), as Excel PERCENTILE.INC", percentile_basis: "daily totals on days with a record"}
+    input: {}
+    expected: {days_missing: 4, gap_share: 0.4, energy_recorded_kwh: 8.3, p25_kwh: 0.85, energy_filled_kwh: 3.4, energy_credited_kwh: 11.7}
+    working:
+      - "gap_share = 4 ÷ 10 = 0.4"
+      - "energy_recorded_kwh = 1.6 + 0.5 + 2.4 + 1.0 + 0.8 + 2.0 = 8.3"
+      - "Sorted values: 0.5, 0.8, 1.0, 1.6, 2.0, 2.4 (n = 6)."
+      - "rank = (6 − 1) × 0.25 = 1.25, counting from 0"
+      - "p25_kwh = 0.8 + 0.25 × (1.0 − 0.8) = 0.85"
+      - "energy_filled_kwh = 4 × 0.85 = 3.4"
+      - "energy_credited_kwh = 8.3 + 3.4 = 11.7"
+  - id: L1-06b
+    description: Exclusive interpolation.
+    declared: {percentile_method: "exclusive interpolation, as Excel PERCENTILE.EXC", percentile_basis: "daily totals on days with a record"}
+    input: {}
+    expected: {days_missing: 4, gap_share: 0.4, energy_recorded_kwh: 8.3, p25_kwh: 0.725, energy_filled_kwh: 2.9, energy_credited_kwh: 11.2}
+    working:
+      - "rank = (6 + 1) × 0.25 = 1.75, counting from 1"
+      - "p25_kwh = 0.5 + 0.75 × (0.8 − 0.5) = 0.725"
+      - "energy_filled_kwh = 4 × 0.725 = 2.9"
+      - "energy_credited_kwh = 8.3 + 2.9 = 11.2"
+  - id: L1-06c
+    description: Nearest rank.
+    declared: {percentile_method: "nearest rank (the smallest value with at least 25% of values at or below it)", percentile_basis: "daily totals on days with a record"}
+    input: {}
+    expected: {days_missing: 4, gap_share: 0.4, energy_recorded_kwh: 8.3, p25_kwh: 0.8, energy_filled_kwh: 3.2, energy_credited_kwh: 11.5}
+    working:
+      - "rank = 6 × 0.25 = 1.5, rounded up to 2, counting from 1"
+      - "p25_kwh = 0.8, the second smallest value."
+      - "energy_filled_kwh = 4 × 0.8 = 3.2"
+      - "energy_credited_kwh = 8.3 + 3.2 = 11.5"
+tolerance:
+  absolute: 0.0005
+  note: Energy in kWh.
+open_questions:
+  - id: Q05
+    text: >-
+      §14.4.3.1(a) names the 25th percentile without defining it or the values it is taken
+      over. On this dataset the three common definitions give credited energy of 11.2, 11.5
+      and 11.7 kWh, a spread of 4.5%. A programme could fix one definition, or require the
+      developer to declare one at validation and keep it for the crediting period.
+    effect: "11.2, 11.5 or 11.7 kWh credited for the same device (L1-06)."
+randomisation:
+  vary:
+    - number of days with a record between 4 and 60
+    - daily values drawn between 0 and 5 kWh, with ties
+    - number of missing days below half the period
+  invariant: >-
+    The replacement value equals the declared percentile of the device's own recorded
+    daily values, and credited energy equals recorded energy plus missing days times that
+    value.
+checklist_rows: [5]

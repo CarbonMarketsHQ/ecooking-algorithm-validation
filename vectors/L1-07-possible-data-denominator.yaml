@@ -1,0 +1,84 @@
+id: L1-07
+version: 1.0.0
+title: Possible data for a device that starts mid-period
+layer: 1
+basis: clause-derived
+tests: >-
+  For a device registered part way through the monitoring period, the gap share is
+  computed against the possible data the developer has declared, and the result follows
+  from that declaration.
+methodology: {name: MECD, version: "2.0"}
+clauses:
+  - ref: MECD v2.0 §14.4.3.1(a)
+    text: "If the missing data constitutes less than 50% of the possible data for that device during the monitoring period"
+  - ref: MECD v2.0 §14.4.3.1(b)
+    text: "If 50% or more of the possible CTEC data for a monitoring period is missing for a specific device, that device shall be excluded from the emission reduction calculations for that monitoring period."
+sources:
+  - id: MECD-2.0
+    locator: §14.4.3.1, page 69
+declarations:
+  - name: possible_data_start
+    meaning: The first day that counts towards a device's possible data.
+    options: ["registration date of the end user", "start of the monitoring period"]
+parameters:
+  device: D-0701
+  period: {start: "2026-01-01", end: "2026-04-10", days: 100}
+  registration_date: "2026-03-02"
+  daily_kwh_runs_from_registration: [[1.0, 12], [2.0, 12], [null, 16]]
+  input_format: >-
+    The device has no records before 2 March 2026, day 61 of the period. Runs list [kWh,
+    number of days] from the registration date. null means no record.
+cases:
+  - id: L1-07a
+    description: Possible data counted from the registration date.
+    declared: {possible_data_start: "registration date of the end user"}
+    input: {}
+    expected:
+      days_possible: 40
+      days_missing: 16
+      gap_share: 0.4
+      p25_kwh: 1.0
+      energy_recorded_kwh: 36.0
+      energy_filled_kwh: 16.0
+      energy_credited_kwh: 52.0
+      included: true
+    working:
+      - "days_possible = 100 − 60 = 40"
+      - "gap_share = 16 ÷ 40 = 0.4, below 0.5."
+      - "energy_recorded_kwh = 12 × 1.0 + 12 × 2.0 = 36.0"
+      - "Of the 24 sorted values the first 12 are 1.0, so the 25th percentile is 1.0 under any common method."
+      - "energy_filled_kwh = 16 × 1.0 = 16.0"
+      - "energy_credited_kwh = 36.0 + 16.0 = 52.0"
+  - id: L1-07b
+    description: Possible data counted from the start of the monitoring period.
+    declared: {possible_data_start: "start of the monitoring period"}
+    input: {}
+    expected:
+      days_possible: 100
+      days_missing: 76
+      gap_share: 0.76
+      energy_recorded_kwh: 36.0
+      energy_credited_kwh: 0.0
+      included: false
+    working:
+      - "days_missing = 60 + 16 = 76"
+      - "gap_share = 76 ÷ 100 = 0.76, so the device is excluded for the period."
+tolerance:
+  absolute: 0.0005
+  note: Energy in kWh. Day counts must match exactly.
+open_questions:
+  - id: Q06
+    text: >-
+      "Possible data for that device during the monitoring period" does not say when a
+      device's possible data begins. Counted from registration, this device keeps 52 kWh.
+      Counted from the start of the period, it is excluded. Every project that adds devices
+      during a period meets this choice.
+    effect: "52 kWh credited, or the device excluded (L1-07)."
+randomisation:
+  vary:
+    - registration day anywhere in the period
+    - number of missing days after registration chosen so that the two declarations fall either side of 50%
+  invariant: >-
+    The gap share equals missing days divided by possible days under the declared start,
+    and the 50% rule is applied to that share.
+checklist_rows: [5, 13]

@@ -1,0 +1,108 @@
+# The digital evidence package, as proposed in Workstream B, Section 3.5, with a column of
+# MECD v2.0 and Gold Standard pilot clause anchors added. Item wording is Workstream B's.
+# "No clause" means no clause in MECD v2.0 or the Gold Standard pilot documents asks for the
+# item; it is then a proposal.
+
+handover_1:
+  title: Platform to VVB
+  items:
+    - id: E1
+      name: Device register
+      content: >-
+        Unique device identifier, model and firmware version, commissioning date, and
+        location at the lowest legally permissible administrative unit, reconciled against
+        the sales or distribution record.
+      anchors: ["MECD v2.0 §14.1.3(a) to (d)", "MECD v2.0 §14.1.4", "GS pilot VVB requirements §3.2.2(a)", "GS pilot VVB requirements §3.2.3(b)"]
+    - id: E2
+      name: Raw monitoring dataset
+      content: >-
+        The per-device time series as received, unaltered, with the time of observation
+        recorded distinctly from the time of receipt.
+      anchors: ["MECD v2.0 §14.1.3(e)", "MECD v2.0 §14.4.2.2"]
+    - id: E3
+      name: Transformation record
+      content: >-
+        Every step from raw reading to reported value, each carrying the version identifier
+        of the code that performed it.
+      anchors: ["MECD v2.0 §14.4.2.3", "GS pilot VVB requirements §3.2.6"]
+    - id: E4
+      name: Calculation package
+      content: >-
+        The emission-reduction algorithm in executable form, the full parameter set with
+        each parameter's source, any prescribed calculator and its version and inputs, and
+        test vectors with expected outputs.
+      anchors: ["MECD v2.0 §14.1.3(e)", "MECD v2.0 §14.4.2.3", "MECD v2.0 §7.7.1", "GS pilot VVB requirements §3.2.1", "GS pilot VVB requirements §3.2.5"]
+    - id: E5
+      name: Completeness statement
+      content: >-
+        Per-device data availability, gaps classified by length, which gap rule was applied
+        to each, and the net effect of substitution on the reported quantity.
+      anchors: ["MECD v2.0 §14.4.3.1", "MECD v2.0 §14.1.3(f)"]
+    - id: E6
+      name: Exception log
+      content: >-
+        Values flagged as implausible, devices excluded and the reason, and an explicit
+        separation of pre-delivery or factory-test records from field data.
+      anchors: ["MECD v2.0 §14.4.2.1", "MECD v2.0 §14.1.4(a)", "GS pilot VVB requirements §3.2.2(b)"]
+    - id: E7
+      name: Manual intervention log
+      content: >-
+        Every value determined or overridden by a person, identifying the responsible
+        person, time, reason and effect on the reported quantity.
+      anchors: ["No clause"]
+    - id: E8
+      name: Calibration and accuracy evidence
+      content: >-
+        Meter accuracy class or declared specification, the calibration plan, and maximum
+        permissible error records.
+      anchors: ["MECD v2.0 §14.4.1", "MECD v2.0 §8.4.1.2", "MECD v2.0 §14.1.3(f)", "GS pilot VVB requirements §3.2.4"]
+    - id: E9
+      name: Audit trail
+      content: Append-only and time-stamped, covering both data changes and system access.
+      anchors: ["No clause"]
+    - id: E10
+      name: Reproduction instructions
+      content: >-
+        Sufficient for a competent third party to regenerate the reported quantity from
+        items E2 to E4 without assistance from the provider.
+      anchors: ["MECD v2.0 §14.4.2.3 (fully documented, transparent)", "GS pilot VVB requirements §3.2.3(a)"]
+
+handover_2:
+  title: VVB to crediting programme
+  items:
+    - id: V1
+      name: Opinion and quantity
+      content: The verification opinion and the verified quantity.
+      anchors: ["Programme validation and verification rules"]
+    - id: V2
+      name: Scope of examination
+      content: Which items from handover 1 were examined, at what sample size, and which were tested.
+      anchors: ["MECD v2.0 §14.1.3(e) (spot-checking)"]
+    - id: V3
+      name: Algorithm validation result
+      content: The method applied, artefacts examined, error rate obtained, and any discount applied.
+      anchors: ["MECD v2.0 §14.4.2.3", "GS pilot VVB requirements §3.2.5"]
+    - id: V4
+      name: Findings
+      content: >-
+        Findings raised, their resolution, and any unresolved finding with its quantified
+        effect on the certified quantity.
+      anchors: ["Programme validation and verification rules"]
+    - id: V5
+      name: Versions
+      content: >-
+        Version identifiers for the methodology, the digital implementation and the platform
+        version assessed.
+      anchors: ["GS pilot VVB requirements §3.2.6"]
+    - id: V6
+      name: Evidence not examined
+      content: >-
+        A statement of any evidence not examined, with the reasons and the implications for
+        the assurance opinion.
+      anchors: ["No clause"]
+
+project_documents:
+  - id: P1
+    name: Monitoring plan
+    content: Procedures for data collection, management and quality control, including the declarations each vector asks for.
+    anchors: ["MECD v2.0 §14.1.1"]

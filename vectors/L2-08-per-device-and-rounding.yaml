@@ -1,0 +1,115 @@
+id: L2-08
+version: 1.0.0
+title: Per-device results sum to the fleet result and are rounded once
+layer: 2
+basis: proposal
+tests: >-
+  Emission reductions calculated device by device, and vintage by vintage, sum to the
+  fleet result. Rounding to whole tonnes happens once, at the total, and is rounded down.
+methodology: {name: MECD, version: "2.0", method: "Method 2 (CCT)"}
+clauses:
+  - ref: MECD v2.0 §8.3.1.1, Eq. 19
+    text: "The total input energy consumed by the activity (EG_p,input,y) is the sum of the metered consumption of 100% of the devices (d) operating during the monitoring period (y)."
+  - ref: MECD v2.0 §7.7.1
+    text: "the emission reduction calculation sheets shall explicitly display the step-by-step mathematical flow: Unadjusted Emissions, Uncertainty-Adjusted Emissions, and the final Crediting Baseline."
+sources:
+  - id: STUDY-WSC
+    locator: Section 2.2.v and Table 6, row 16
+    note: >-
+      The study proposes calculating emission reductions per device and per vintage so that
+      each credit can be traced to the devices that earned it.
+  - id: GS11817-HEDERA
+    locator: Monitoring report record 1774179365.862960000
+    note: >-
+      The GS11817 calculation produced 1,667.83 tCO2e for the fleet and rounded it down to
+      1,667. The split between vintages was made outside the digital methodology.
+declarations:
+  - name: cap_scope
+    meaning: As in L2-05. These cases use a fleet cap, which does not bind, so the calculation is linear in energy.
+  - name: leakage_option
+    meaning: As in L2-04.
+  - name: vintage_allocation_of_annual_terms
+    meaning: How the annual embodied deduction is divided between two calendar years in one period.
+    options: ["by days in each year"]
+parameters:
+  note: Parameter values are illustrative.
+  R_SC_stat: 8.0
+  EF_b_input: 100
+  DAF: 0.10
+  EF_el: 0.60
+  TDL: 0.10
+  meter_mpe: 0.02
+  leakage_option: "2% default (MECD v2.0 Option 2)"
+  embodied_per_device_year_t: 0.0034
+  cap: {scope: "fleet, users = operational devices × household size", P_CAP_TJ_per_person_year: 0.0064, household_size: 4.0}
+  devices:
+    D-1101: {mwh: 0.900, included: true}
+    D-1102: {mwh: 0.650, included: true}
+    D-1103: {mwh: 0.400, included: true}
+    D-1104: {mwh: 0.0, included: false, note: excluded by the gap rule, still within its embodied-emission cohort}
+cases:
+  - id: L2-08a
+    description: One calendar year, per device and for the fleet.
+    input: {period: {start: "2026-01-01", end: "2026-12-31"}}
+    expected:
+      BE_per_mwh_t: 2.592
+      AE_per_mwh_t: 0.66
+      ER_per_device_t: {D-1101: 1.700624, D-1102: 1.227284, D-1103: 0.753944, D-1104: -0.0034}
+      ER_fleet_t: 3.678452
+      credits: 3
+    working:
+      - "cap_TJ = 0.0064 × 4 × 4.0 = 0.1024, against back-calculated energy of 1.95 × 0.0036 × 8.0 = 0.05616 TJ, so the cap does not bind."
+      - "BE_per_mwh_t = 0.0036 × 8.0 × 100 × (1 − 0.10) = 2.592"
+      - "AE_per_mwh_t = 0.60 × (1 + 0.10) = 0.66"
+      - "net_per_mwh_t = (2.592 − 0.66) × (1 − 0.02) = 1.89336"
+      - "ER_D1101 = 0.900 × 1.89336 − 0.0034 = 1.700624"
+      - "ER_D1102 = 0.650 × 1.89336 − 0.0034 = 1.227284"
+      - "ER_D1103 = 0.400 × 1.89336 − 0.0034 = 0.753944"
+      - "ER_D1104 = 0 × 1.89336 − 0.0034 = -0.0034"
+      - "ER_device_sum = 1.700624 + 1.227284 + 0.753944 − 0.0034 = 3.678452"
+      - "Fleet check: BE_t = 1.95 × 2.592 = 5.0544"
+      - "Fleet check: AE_t = 1.95 × 0.66 = 1.287"
+      - "Fleet check: LE_market_t = (5.0544 − 1.287) × 0.02 = 0.075348"
+      - "Fleet check: LE_embodied_t = 4 × 0.0034 = 0.0136"
+      - "Fleet check: ER_fleet_t = 5.0544 − 1.287 − 0.075348 − 0.0136 = 3.678452"
+      - "credits = floor(3.678452) = 3"
+    detects:
+      - error: Each device rounded down before summing
+        output: {credits: 1}
+      - error: Each device rounded to the nearest tonne before summing
+        output: {credits: 4}
+  - id: L2-08b
+    description: A period that spans two calendar years, reported by vintage.
+    declared: {vintage_allocation_of_annual_terms: "by days in each year"}
+    input:
+      period: {start: "2025-10-20", end: "2026-10-19", days_by_year: {"2025": 73, "2026": 292}}
+      devices_mwh_by_year:
+        D-1101: {"2025": 0.200, "2026": 0.700}
+        D-1102: {"2025": 0.100, "2026": 0.550}
+        D-1103: {"2025": 0.050, "2026": 0.350}
+        D-1104: {"2025": 0.0, "2026": 0.0}
+    expected:
+      ER_by_vintage_t: {"2025": 0.659956, "2026": 3.018496}
+      ER_total_t: 3.678452
+      credits: 3
+    working:
+      - "energy_2025_mwh = 0.200 + 0.100 + 0.050 = 0.35"
+      - "energy_2026_mwh = 0.700 + 0.550 + 0.350 = 1.6"
+      - "ER_2025 = 0.35 × 1.89336 − 4 × 0.0034 × 73 ÷ 365 = 0.659956"
+      - "ER_2026 = 1.6 × 1.89336 − 4 × 0.0034 × 292 ÷ 365 = 3.018496"
+      - "ER_total_t = 0.659956 + 3.018496 = 3.678452"
+      - "credits = floor(3.678452) = 3. Allocation of whole credits between vintages follows programme issuance rules."
+tolerance:
+  absolute: 0.000001
+  note: tCO2e.
+open_questions: []
+randomisation:
+  vary:
+    - number of devices between 2 and 200, with energies whose per-device results have fractional parts that do not sum to a whole number
+    - split of each device's energy between two calendar years
+    - parameters within realistic ranges, with the cap set so that it does not bind
+  invariant: >-
+    The sum of per-device results equals the fleet result within the tolerance, the sum of
+    vintage results equals the period result, and credits equal the period result rounded
+    down once.
+checklist_rows: [16]
