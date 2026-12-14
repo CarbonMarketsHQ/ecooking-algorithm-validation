@@ -1,4 +1,4 @@
-"""Build the D8 document and the companion website from the package's source files.
+"""Build the package document and the companion website from the package's source files.
 
 Everything a reader sees comes from the files under checklist/, vectors/, procedure/,
 sources/, demonstration/, site/ and doc/d8.md. A clause reference is therefore right in the
@@ -8,7 +8,7 @@ Run from the package root:
   python3 build/build.py                       # document with a plain A4 layout, and the site
   python3 build/build.py --template base.docx  # document on a house template (styles kept, body replaced)
 
-Outputs go to dist/: D8-algorithm-validation.docx, site/ and data/.
+Outputs go to dist/: ecooking-algorithm-validation.docx, site/ and data/.
 """
 
 import argparse
@@ -92,38 +92,43 @@ def t_levels():
         rows.append(cells)
     rows.append(["Output format"] + [LEVELS["output_format"][lv] for lv in "0123"])
     names = ", ".join(f"Level {l['level']} {l['name'].lower()}" for l in LEVELS["levels"])
-    return dict(cap="Grading scale: Workstream A's descriptors and the checklist rows that evidence them", header=header,
+    return dict(cap="Grading scale: the final report's level descriptors and the checklist rows that evidence them", header=header,
                 rows=rows, widths=[1.1, 1.25, 1.25, 1.35, 1.35], size=8,
-                note=f"Sources: Workstream A, Figure 1 ({names}). The rows listed under each descriptor are this package's proposal.")
+                note=f"Sources: Prajapati et al. (2026), Section 2.2 and Figure 1 ({names}). The rows listed under each descriptor are this package's proposal.")
 
 
 def t_checklist():
-    header = ["#", "Stage", "Requirement", "Basis", "Items", "Test and proposed acceptance", "Vectors"]
+    header = ["#", "Stage", "Requirement", "Status and basis", "Items", "Test and proposed acceptance", "Vectors"]
     rows = []
     shade = []
     for i, r in enumerate(CHECKLIST):
-        if r["type"] == "methodology":
-            basis = "MECD v2.0 requirement\n" + r["clause"].replace("MECD v2.0 ", "")
+        basis = r["status"]
+        if r["clause"] != "No clause":
+            basis += "\n" + r["clause"].replace("MECD v2.0 ", "MECD ")
+        if r.get("gs_consultation"):
+            basis += "\nGS consultation " + ", ".join(r["gs_consultation"])
+        if r["status"] == "Required":
             shade.append(i)
-        else:
-            clause = r["clause"]
-            basis = "Study proposal" + ("" if clause == "No clause" else "\n" + clause.replace("No clause (", "(").replace("No clause", ""))
         rows.append([str(r["row"]), r["stage"], r["requirement"], basis, ", ".join(r["evidence"]),
                      f"{r['test']}\nAccept: {r['acceptance']}", ", ".join(r["vectors"]) or "None"])
     return dict(cap="Graded checklist for metered electric-cooking dMRV", header=header, rows=rows, shade=shade,
                 widths=[0.3, 0.75, 1.45, 1.15, 0.6, 2.55, 0.7], size=7.5,
-                note="Shaded rows rest on MECD v2.0 clauses: a failure is a nonconformity. Other rows are study proposals: a failure is a gap and does not change the grade. Rows and requirements as in Workstream C, Table 6. Evidence items as in Annex A. Level for each row in Table 1. Acceptance criteria are proposals for consultation.")
+                note="Rows and requirement wording as in Prajapati et al. (2026), Table 17. Shaded rows are Required by MECD: a failure is a nonconformity. A Conditional row is a nonconformity where its condition applies. A Proposed row is reported as a gap and does not change the grade until a programme adopts it. GS consultation: clauses of Gold Standard's draft requirements for digital MRV solutions (22 October 2026), not adopted. Evidence items as in Annex A. Acceptance criteria are proposals for consultation.")
 
 
 def t_vectors():
     header = ["Vector", "What it tests", "Basis", "Clauses", "Cases", "Rows"]
     rows = []
     for v in VECTORS:
+        counts = {}
+        for c in v["cases"]:
+            counts[c["status"]] = counts.get(c["status"], 0) + 1
+        mix = ", ".join(f"{n} {s}" for s, n in sorted(counts.items()))
         rows.append([f"{v['id']}\n{v['title']}", v["tests"], BASIS[v["basis"]],
                      "\n".join(c["ref"].replace("MECD v2.0 ", "") for c in v["clauses"]),
-                     str(len(v["cases"])), ", ".join(map(str, v["checklist_rows"]))])
+                     f"{len(v['cases'])}\n({mix})", ", ".join(map(str, v["checklist_rows"]))])
     return dict(cap="Test vectors", header=header, rows=rows, widths=[1.35, 2.55, 0.85, 1.15, 0.45, 0.45], size=7.5,
-                note="L1: raw telemetry to device energy (MECD v2.0, §14.4.2.3). L2: device energy to emission reductions (§14.1.3(e)). Clause references are to MECD v2.0 unless stated.")
+                note="L1: raw telemetry to device energy (MECD §14.4.2.3). L2: device energy to emission reductions (§14.1.3(e)). Every vector applies to MECD v2.0 and v2.1, and clause references are to v2.0 unless stated: v2.1 keeps the numbers. Case status: fixed means the methodology fixes the expected output, declared means it follows the developer's declared reading or value, and proposal means the case tests a study proposal.")
 
 
 def open_questions():
@@ -136,14 +141,21 @@ def open_questions():
 
 def t_open_questions():
     header = ["#", "Vector", "Clause and the two readings", "Difference in the vector"]
-    rows = [[q["id"], v["id"], q["text"], q.get("effect", "")] for q, v in open_questions()]
-    return dict(cap="Drafting questions for Gold Standard: clauses where two readings of MECD v2.0 give different results", header=header, rows=rows,
+    rows = []
+    for q, v in open_questions():
+        effect = q.get("effect", "")
+        if q.get("resolved_in"):
+            r = q["resolved_in"]
+            effect += f"\nResolved in v{r['version']} ({r['clause']})."
+        rows.append([q["id"], v["id"], q["text"], effect])
+    return dict(cap="Drafting questions for Gold Standard: clauses where two readings of MECD give different results", header=header, rows=rows,
                 widths=[0.4, 0.55, 3.85, 1.85], size=8)
 
 
 def t_procedure_steps():
-    header = ["Step", "Workstream B, Section 3.2", "What the VVB records"]
-    rows = [[f"{s['step']}. {s['name']}", s["workstream_b"], "\n".join("• " + x for x in s["what_the_vvb_records"])]
+    header = ["Step", "The final report, Section 4.2.2", "What the VVB records"]
+    rows = [[f"{s['step']}. {s['name']}", s["report"] + ("\nGS consultation " + ", ".join(s["gs_consultation"]) if s.get("gs_consultation") else ""),
+             "\n".join("• " + x for x in s["what_the_vvb_records"])]
             for s in PROCEDURE["steps"]]
     return dict(cap="The determination procedure", header=header, rows=rows, widths=[0.95, 2.2, 3.5], size=8)
 
@@ -151,7 +163,7 @@ def t_procedure_steps():
 def t_procedure_parameters():
     header = ["Value", "Proposal", "Reasoning"]
     rows = [[p["name"], "\n".join("• " + x for x in p["proposal"]), p["reasoning"]] for p in PROCEDURE["parameters"]]
-    return dict(cap="Proposed values for what Workstream B left to programmes", header=header, rows=rows,
+    return dict(cap="Proposed values for what the final report leaves to programmes", header=header, rows=rows,
                 widths=[1.0, 3.0, 2.65], size=8, note="Proposals for consultation, to be confirmed on metered data.")
 
 
@@ -178,14 +190,13 @@ def t_evidence():
         rows.append([f"{it['id']} {it['name']}", it["content"], "\n".join(it["anchors"])])
     return dict(cap="Digital evidence package with clause anchors", header=header, rows=rows,
                 widths=[1.3, 3.2, 1.9], size=8,
-                note="E1 to E10: handover 1, platform to VVB. V1 to V6: handover 2, VVB to crediting programme. Items and wording from Workstream B, Section 3.5. P1 is an existing project document.")
+                note="1.1 to 1.10: handover 1, dMRV platform to VVB. 2.1 to 2.6: handover 2, VVB to crediting programme. Items and wording from Prajapati et al. (2026), Section 4.2.5, Table 11. P1 is an existing project document. P2 to P5 are added by this package. GS consultation: Gold Standard's draft requirements for digital MRV solutions (22 October 2026), not adopted.")
 
 
 def t_gs11817_checklist():
-    header = ["#", "Requirement", "Basis", "GS11817 in the public record"]
-    rows = [[str(r["row"]), r["requirement"], "MECD v2.0 requirement" if r["type"] == "methodology" else "Study proposal", r["gs11817"]]
-            for r in CHECKLIST]
-    shade = [i for i, r in enumerate(CHECKLIST) if r["type"] == "methodology"]
+    header = ["#", "Requirement", "Status", "GS11817 in the public record"]
+    rows = [[str(r["row"]), r["requirement"], r["status"], r["gs11817"]] for r in CHECKLIST]
+    shade = [i for i, r in enumerate(CHECKLIST) if r["status"] == "Required"]
     return dict(cap="GS11817 against the checklist, from the public record", header=header, rows=rows, shade=shade,
                 widths=[0.3, 2.3, 0.85, 3.2], size=8,
                 note="Sources: Earthood (2026), ATEC (2026), the Hedera record and the Gold Standard registry. GS11817 applied MECD v1.1.")
@@ -287,7 +298,7 @@ def build_docx(meta, blocks, template, out):
     else:
         d = docx.Document()
     d.core_properties.title = meta["title"]
-    d.core_properties.author = "CMHQ"
+    d.core_properties.author = "CarbonMarketsHQ for Loughborough University"
     d.core_properties.last_modified_by = ""
     sec = d.sections[0]
     sec.page_width, sec.page_height = Inches(8.27), Inches(11.69)
@@ -516,7 +527,7 @@ def page(title, body, depth=0):
             f"<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{h(title)}</title>"
             f"<link rel=\"stylesheet\" href=\"{up}style.css\"></head><body>"
             f"<header class=\"site\"><nav>{nav}</nav></header><main>{body}</main>"
-            f"<footer class=\"site\"><main>Package release {h(VERSION)}. Text and data CC BY 4.0, scripts MIT, CMHQ. "
+            f"<footer class=\"site\"><main>Package release {h(VERSION)}. Copyright Loughborough University. Text and data CC BY 4.0, scripts MIT, maintained by CarbonMarketsHQ. "
             f"Built from the package's source files.</main></footer></body></html>")
 
 
@@ -578,7 +589,7 @@ def build_site(meta, blocks, out):
 
     # Vector index and one page per vector.
     spec = t_vectors()
-    idx = ("<h1>Test vectors</h1><p class=\"sub\">MECD v2.0, release " + h(VERSION) + "</p>"
+    idx = ("<h1>Test vectors</h1><p class=\"sub\">MECD v2.0 and v2.1, release " + h(VERSION) + "</p>"
            "<p>Each vector tests one rule of the calculation, with expected outputs worked by hand from the methodology. "
            "Download a vector as YAML or JSON from its page, or all of them from the <a href=\"../data/index.html\">data page</a>.</p>"
            "<input type=\"search\" id=\"q\" placeholder=\"Filter by clause, word or ID\" aria-label=\"Filter vectors\">"
@@ -589,7 +600,8 @@ def build_site(meta, blocks, out):
     for v in VECTORS:
         b = [f"<p><a href=\"index.html\">All vectors</a></p><h1>{h(v['id'])} {h(v['title'])}</h1>",
              f"<p class=\"sub\"><span class=\"tag\">Layer {v['layer']}</span> <span class=\"tag\">{h(BASIS[v['basis']])}</span> "
-             f"<span class=\"tag\">version {h(v['version'])}</span></p>",
+             f"<span class=\"tag\">version {h(v['version'])}</span> "
+             f"<span class=\"tag\">{h(v['methodology']['name'])} {h(', '.join('v' + x for x in v['methodology']['versions']))}</span></p>",
              f"<p>{h(v['tests'])}</p>",
              f"<p><a href=\"../data/vectors/{h(VFILES[v['id']])}\">YAML</a> · <a href=\"../data/vectors/{h(v['id'])}.json\">JSON</a></p>",
              "<h2>Clauses</h2>"]
@@ -599,13 +611,16 @@ def build_site(meta, blocks, out):
             for s in v["sources"]) + "</ul>")
         if v.get("declarations"):
             b.append("<h2>Declarations</h2><ul>" + "".join(
-                f"<li><strong>{h(x['name'])}</strong>: {h(x['meaning'])}" + (" Options: " + h("; ".join(x["options"])) if x.get("options") else "") + "</li>"
+                f"<li><strong>{h(x['name'])}</strong>: {h(x['meaning'])}" + (" Options: " + h("; ".join(x["options"])) if x.get("options") else "")
+                + "".join(f" Settled in v{h(k)}: {h(val)}." for k, val in (x.get("settled") or {}).items()) + "</li>"
                 for x in v["declarations"]) + "</ul>")
         if v.get("parameters"):
             b.append("<h2>Shared inputs</h2><pre>" + h(yaml.safe_dump(v["parameters"], sort_keys=False, allow_unicode=True)) + "</pre>")
         b.append("<h2>Cases</h2>")
         for c in v["cases"]:
             b.append(f"<h3 id=\"{h(c['id'])}\">{h(c['id'])}: {h(c['description'])}</h3>")
+            b.append(f"<p class=\"sub\"><span class=\"tag\">{h(c['status'])}</span>"
+                     + (f" <span class=\"tag\">applies to {h(', '.join('v' + x for x in c['applies_to']))}</span>" if c.get("applies_to") else "") + "</p>")
             if c.get("declared"):
                 b.append("<p><strong>Declared</strong></p><pre>" + h(yaml.safe_dump(c["declared"], sort_keys=False, allow_unicode=True)) + "</pre>")
             if c.get("input"):
@@ -618,7 +633,8 @@ def build_site(meta, blocks, out):
         b.append(f"<h2>Tolerance</h2><p>{h(v['tolerance']['absolute'])}. {h(v['tolerance'].get('note', ''))}</p>")
         if v.get("open_questions"):
             b.append("<h2>Open questions</h2>" + "".join(
-                f"<p><strong>{h(q['id'])}</strong>. {h(q['text'])}</p>" + (f"<p class=\"note\">{h(q['effect'])}</p>" if q.get("effect") else "")
+                f"<p><strong>{h(q['id'])}:</strong> {h(q['text'])}</p>" + (f"<p class=\"note\">{h(q['effect'])}</p>" if q.get("effect") else "")
+                + (f"<p class=\"note\">Resolved in v{h(q['resolved_in']['version'])} ({h(q['resolved_in']['clause'])}): {h(q['resolved_in']['text'])}</p>" if q.get("resolved_in") else "")
                 for q in v["open_questions"]))
         b.append("<h2>Fresh instances</h2><ul>" + "".join(f"<li>{h(x)}</li>" for x in v["randomisation"]["vary"]) +
                  f"</ul><p>Must remain true: {h(v['randomisation']['invariant'])}</p>")
@@ -669,9 +685,9 @@ def main():
     args = ap.parse_args()
     meta, blocks = parse((ROOT / "doc" / "d8.md").read_text())
     DIST.mkdir(exist_ok=True)
-    build_docx(meta, blocks, args.template, DIST / "D8-algorithm-validation.docx")
+    build_docx(meta, blocks, args.template, DIST / "ecooking-algorithm-validation.docx")
     build_site(meta, blocks, DIST / "site")
-    print(f"Built release {VERSION}: {DIST / 'D8-algorithm-validation.docx'} and {DIST / 'site'}")
+    print(f"Built release {VERSION}: {DIST / 'ecooking-algorithm-validation.docx'} and {DIST / 'site'}")
 
 
 if __name__ == "__main__":

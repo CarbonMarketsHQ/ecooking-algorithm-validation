@@ -1,64 +1,89 @@
-# Determination procedure. The five steps are Workstream B's (Section 3.2). The parameters
-# are this package's proposals to crediting programmes, for consultation. None is an adopted
-# requirement.
+# Determination procedure. The five steps are the final report's (Prajapati et al., 2026,
+# Section 4.2.2). The parameters are this package's proposals to crediting programmes, for
+# consultation. None is an adopted requirement. "GS consultation" means Gold Standard's
+# Requirements for digital MRV solutions, draft for public consultation of 22 October 2026.
 
 steps:
   - step: 1
     name: Freeze
-    workstream_b: Freeze the methodology, software, device firmware, parameter set and approved scope.
+    report: >-
+      The methodology version, software, device firmware, parameter set and approved scope are
+      fixed and recorded before testing begins.
+    gs_consultation: ["§3.2.1", "§3.7.1", "§3.8.1"]
     what_the_vvb_records:
       - methodology and version, and any programme clarification applied
-      - digital methodology version and a hash of its code
+      - version identifier and hash of the creditable data chain, meaning the calculation code and the parameter tables it reads
+      - the conformity level claimed for the deployment (identical, configured or specified), and for a configured deployment the activity settings and the ranges they must fall within
       - firmware versions in the fleet, by device model
       - parameter set with its version and the source of each value
-      - the developer's declarations for every vector that asks for one (gap fill, percentile method, possible-data start, cap scope, leakage option, annual scaling and the others listed in each vector)
+      - the declarations file (P2) and its hash
+      - the deployment control statement (P3)
       - a hash of the raw dataset for the period
     note: >-
       The declarations come from the monitoring plan. A declaration missing from the plan is
-      a finding, because the expected output of the matching vector cannot be fixed without it.
+      a finding, because the expected output of the matching vector cannot be fixed without
+      it.
 
   - step: 2
     name: Run the vectors
-    workstream_b: Run normative test vectors covering normal cases, boundaries, missing data, duplicates, resets, clock errors and outliers.
+    report: >-
+      The calculation is run on a published set of test cases, each an input with its
+      expected result, covering normal cases, boundaries, missing data, duplicates, resets,
+      clock errors and outliers.
+    gs_consultation: ["§5.2.1(ii)"]
     what_the_vvb_records:
-      - the package release used
-      - each case's result against its expected output and tolerance
+      - the conformance report from the package's runner, which names the package release, the implementation and its build hash, the declarations, the mode and the result of every case
+      - the cases not applicable under the declarations, which the report lists as options not tested
       - the seed and parameters of every fresh instance drawn (see the principle below)
     note: >-
-      The developer runs the vectors on the frozen system in the VVB's presence, or gives the
-      VVB a way to run them. Layer 1 vectors apply to the telemetry-to-energy step and Layer 2
-      vectors to the energy-to-emission-reductions step.
+      The developer runs the vectors on the frozen system as a self-test and supplies the
+      report. The VVB then runs or witnesses a second session in which expected values are
+      shown only for failing cases. Layer 1 vectors apply to the step from raw readings to
+      device energy and Layer 2 vectors to the step from energy to emission reductions.
 
   - step: 3
     name: Replay production records
-    workstream_b: Independently select production records and reprocess them from raw readings to the reported result.
+    report: >-
+      The assessor independently selects production records and reprocesses them from raw
+      readings to the reported result.
+    gs_consultation: ["§3.4.2"]
     what_the_vvb_records:
       - how the sample was drawn, and the seed
       - for each sampled device, the reported and reproduced energy and emission reductions
     note: >-
-      The VVB reprocesses the sampled devices itself, from items E2 to E4 of the evidence
-      package, using the reproduction instructions (E10). The developer does not choose the
-      devices.
+      The VVB reprocesses the sampled devices itself, from items 1.2 to 1.4 of the evidence
+      package, using the reproduction instructions (item 1.10). The developer does not choose
+      the devices. This is the test of reproducibility by a party other than the developer or
+      the provider in the consultation version (§3.4.2), and it works whether or not the
+      source code is disclosed.
 
   - step: 4
     name: Compare and decide
-    workstream_b: Compare expected and actual outputs using a programme-defined acceptance threshold and conservative treatment of failure.
+    report: >-
+      Expected and actual outputs are compared against an acceptance threshold set by the
+      programme, and a failed case is treated conservatively.
+    gs_consultation: ["§3.1.3", "§7.2"]
     what_the_vvb_records:
-      - the algorithm validation result for handover item V3
+      - the algorithm validation result for handover item 2.3
       - any discount applied and its basis
 
   - step: 5
     name: Re-test on change
-    workstream_b: Re-test after any material change and preserve a versioned report that another assessor can reproduce.
+    report: >-
+      The test is repeated after any material change, and each version of the report is kept
+      so that another assessor can reproduce it.
+    gs_consultation: ["§5.1.2", "§5.2", "§5.5.1"]
     what_the_vvb_records:
+      - the change log and any change plan for the period (P4)
       - the triggers that occurred during the period, and the re-test that followed each
 
 parameters:
   - name: Acceptance threshold
     proposal:
       - >-
-        Vectors: every case matches its expected output within the vector's stated
-        tolerance. No failed case is accepted.
+        Vectors: every applicable case matches its expected output within the vector's
+        stated tolerance. No failed case is accepted. A case is applicable when the developer
+        has declared the reading it tests, or the methodology version settles it.
       - >-
         Production replay: each sampled device's reproduced emission reductions match the
         reported value within 0.001 tCO2e, and the sampled total within 0.01%.
@@ -78,7 +103,13 @@ parameters:
         registration, and the top 1% by energy.
     reasoning: >-
       If a defect affects 5% of devices, a random sample of 60 contains at least one affected
-      device with 95% probability (1 − 0.95^60 = 0.954). The added devices cover the rules
+      device with 95% probability (1 − 0.95^60 = 0.954). The Article 6.4 Supervisory Body's
+      acceptance sampling for sampled records fixes an acceptable and an unacceptable
+      discrepancy rate in advance and allows a 10% risk of a wrong decision either way
+      (Article 6.4 Supervisory Body, 2026, paras 9 to 12). With no discrepancy accepted and 5%
+      as the unacceptable rate, that rule would need 45 devices (0.95^45 = 0.099). The
+      proposal keeps 60, a 4.6% risk of missing such a defect, because a defect in a
+      calculation should be found rather than tolerated. The added devices cover the rules
       most likely to fail, which a random sample may miss when they are rare. D-SMART's
       50-file requirement is a precedent rather than a default.
 
@@ -98,7 +129,9 @@ parameters:
         sample is deducted from the whole period's quantity.
     reasoning: >-
       The ICVCM report recommends conservative deductions where uncertainty cannot be
-      quantified (ICVCM, 2026, §§6.10 to 6.12). Remedies for units already issued in error
+      quantified (ICVCM, 2026, §§6.10 to 6.12). The consultation version treats data
+      produced by a component that does not conform as not quality-assured until the
+      deficiency is remedied (§§3.1.3 and 5.5.3). Remedies for units already issued in error
       remain for programmes to set.
 
   - name: Re-test triggers
@@ -108,32 +141,37 @@ parameters:
       - any update to the parameter set, including annual grid factors and grid losses
       - any change to the data structure that carries readings or results
       - a new device model in the fleet
-      - a new methodology version or programme clarification
+      - a new methodology version or programme clarification, such as MECD v2.1, in force from 2 January 2027
       - a move to a different platform or hosting environment
       - and in any case at every verification
     reasoning: >-
       The GS11817 record shows a data-structure update leaving an outdated grid-loss value
       in the digital monitoring report (Earthood, 2026, CL#01). The ICVCM report lists
       material changes, parameter changes and use outside the approved scope among
-      re-approval triggers (ICVCM, 2026, §6.2). Re-running the vectors costs little, so a
-      verification-time run is proposed even where nothing changed.
+      re-approval triggers (ICVCM, 2026, §6.2). The consultation version lets a change plan
+      name a test protocol, so that a change of an approved class can be made without prior
+      assessment and assessed at the next verification (§§5.2.1 and 5.2.2). A full run of a
+      named release of these vectors is such a protocol. Re-running the vectors costs little,
+      so a verification-time run is proposed even where nothing changed.
 
 principle:
   name: Fresh instances drawn by the verifier
   text: >-
-    A verification body interviewed for this study described its approach as checking that
+    A verification body interviewed for the study described its approach as checking that
     the digital system reproduces the emission-reduction calculation of the manual process.
     The study team's objection, discussed in that interview, is that agreement proves only
     the cases tested, and that the audited party chooses them. Publishing the vectors removes
     the choice but not the objection, because a system can be made to recognise published
-    inputs. Each vector therefore states which inputs may
-    vary and what must stay true. At step 2 the VVB draws fresh instances with its own seed,
-    works their expected outputs by hand or in a spreadsheet from the methodology equations,
-    and records the seed so that another assessor can repeat the draw. Production replay at
-    step 3 answers the same objection from the other side, with records the developer did
-    not choose.
+    inputs. Each vector therefore states which inputs may vary and what must stay true. At
+    step 2 the VVB draws fresh instances with its own seed, works their expected outputs by
+    hand or in a spreadsheet from the methodology equations, and records the seed so that
+    another assessor can repeat the draw. Production replay at step 3 answers the same
+    objection from the other side, with records the developer did not choose.
   source: VERIFIER-INTERVIEW-2026-08
   later_work: >-
     A generator that draws instances and works their expected outputs automatically is
-    planned for 2027. Its expected outputs would still have to come from an independent
-    calculation, never from a system under test.
+    planned for release 1.1. It follows the pattern of NIST's automated cryptographic
+    validation: the generator's code is public, the verifier's seed is fresh for every
+    session and never reused, and expected values are shown only for failing cases. Its
+    expected outputs come from a reference calculation kept in this package and checked
+    against every hand-worked case, never from a system under test.

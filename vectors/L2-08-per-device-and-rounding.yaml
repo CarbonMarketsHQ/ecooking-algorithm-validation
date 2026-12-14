@@ -36,6 +36,7 @@ parameters:
   R_SC_stat: 8.0
   EF_b_input: 100
   DAF: 0.10
+  DAF_note: Under MECD v2.1 the factor applies by vintage (L2-10). These cases use 0.10 for both 2025 and 2026, so the expected outputs are the same under v2.0 and v2.1.
   EF_el: 0.60
   TDL: 0.10
   meter_mpe: 0.02
