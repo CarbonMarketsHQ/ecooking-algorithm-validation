@@ -128,9 +128,9 @@ def test_first_known_error_is_named_in_a_full_run(suite: Suite, declarations_for
     l1_01a = by_id["L1-01a"]
     assert l1_01a["verdict"] == "failed"
     assert l1_01a["known_errors"] == ["All readings summed without a ceiling check"]
-    # L2-01b expects an error message. Its known error returns a number instead, so the
-    # expected key is absent and the case is missing rather than failed.
-    assert by_id["L2-01b"]["verdict"] == "missing"
+    # L2-01b expects the input to be rejected. Its known error accepts it and returns a
+    # number, so the case fails and the known error is named.
+    assert by_id["L2-01b"]["verdict"] == "failed"
     assert by_id["L2-01b"]["known_errors"] == ["Shares used without a check"]
     assert by_id["L1-01d"]["verdict"] == "passed"  # no detects, so nothing spoiled
 

@@ -54,13 +54,13 @@ cases:
         wood: {prop: 0.78, EF_CO2: 110, fNRB: 0.50, EF_nonCO2: 10, UEF: 2}
         natural_gas: {prop: 0.11, EF_CO2: 56, fNRB: 1, EF_nonCO2: 0, UEF: 10}
         LPG: {prop: 0.09, EF_CO2: 63, fNRB: 1, EF_nonCO2: 0, UEF: 7}
-    expected: {error: "baseline fuel shares do not sum to 1"}
+    expected: {input_rejected: true, reason: "baseline fuel shares do not sum to 1"}
     working:
       - "share_total = 0.78 + 0.11 + 0.09 = 0.98"
       - "Eq. 2 weights by proportions of total baseline input energy, which must sum to 1. The input is rejected."
     detects:
       - error: Shares used without a check
-        output: {EF_b_input: 65.82}
+        output: {input_rejected: false, EF_b_input: 65.82}
 tolerance:
   absolute: 0.000001
   note: tCO2e per TJ of input energy.

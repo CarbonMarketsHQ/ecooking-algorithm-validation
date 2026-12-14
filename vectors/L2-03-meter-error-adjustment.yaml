@@ -28,6 +28,7 @@ declarations:
       §8.4.1.2 names the symbol EG_p,input,y, which Method 2 also uses for the baseline, and
       gives the purpose as activity emissions. These cases read the adjustment as applying to
       activity emissions only.
+    options: ["activity emissions only", "activity emissions and the baseline"]
 parameters:
   note: Parameter values are illustrative.
   devices_mwh: {D-0901: 4.000, D-0902: 6.000}

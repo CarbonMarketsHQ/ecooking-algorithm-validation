@@ -118,17 +118,15 @@ cases:
       No metered use in the period, so uncapped baseline input energy is zero. MECD v2.1
       sets baseline emissions to zero rather than leaving the capped-to-uncapped ratio
       undefined.
-    declared: {cap_scope: "fleet, users = operational devices × household size"}
     input: {operational_devices: 100, EG_p_input_mwh: 0.0}
-    expected: {cap_TJ: 2.56, EG_b_back_calc_TJ: 0.0, BE_unc_t: 0.0, BE_adj_t: 0.0, BAU_t: 0.0, BE_t: 0.0, delta_t: 0.0}
+    expected: {EG_b_back_calc_TJ: 0.0, BE_unc_t: 0.0, BE_adj_t: 0.0, BAU_t: 0.0, BE_t: 0.0, delta_t: 0.0}
     working:
-      - "cap_TJ = 0.0064 × 100 × 4.0 = 2.56"
       - "EG_b_back_calc_TJ = 0.0 × 0.0036 × 8.0 = 0.0"
       - "Uncapped baseline input energy is zero, so baseline emissions are zero (MECD v2.1 §7.4.3.1)."
       - "BE_adj_t = 0.0 × (1 − 0.10) = 0.0"
     detects:
       - error: The capped-to-uncapped ratio computed as 0 ÷ 0
-        output: {BE_unc_t: "not a number, or a division error"}
+        output: {BE_unc_t: null}
 tolerance:
   absolute: 0.000001
   note: tCO2e and TJ.

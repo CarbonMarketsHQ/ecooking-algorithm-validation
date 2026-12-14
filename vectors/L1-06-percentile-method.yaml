@@ -21,7 +21,8 @@ declarations:
       - "exclusive interpolation, as Excel PERCENTILE.EXC"
       - "nearest rank (the smallest value with at least 25% of values at or below it)"
   - name: percentile_basis
-    meaning: The values the percentile is taken over.
+    meaning: The values the percentile is taken over. This vector has no zero-use days, so both options give the same result.
+    options: ["daily totals on days with a record, zero-use days included", "daily totals on days with use only"]
 parameters:
   device: D-0601
   period: {start: "2026-02-01", end: "2026-02-10", days: 10}
@@ -31,7 +32,7 @@ cases:
   - id: L1-06a
     status: declared
     description: Inclusive linear interpolation.
-    declared: {percentile_method: "linear interpolation between closest ranks (inclusive), as Excel PERCENTILE.INC", percentile_basis: "daily totals on days with a record"}
+    declared: {percentile_method: "linear interpolation between closest ranks (inclusive), as Excel PERCENTILE.INC", percentile_basis: "daily totals on days with a record, zero-use days included"}
     input: {}
     expected: {days_missing: 4, gap_share: 0.4, energy_recorded_kwh: 8.3, p25_kwh: 0.85, energy_filled_kwh: 3.4, energy_credited_kwh: 11.7}
     working:
@@ -45,7 +46,7 @@ cases:
   - id: L1-06b
     status: declared
     description: Exclusive interpolation.
-    declared: {percentile_method: "exclusive interpolation, as Excel PERCENTILE.EXC", percentile_basis: "daily totals on days with a record"}
+    declared: {percentile_method: "exclusive interpolation, as Excel PERCENTILE.EXC", percentile_basis: "daily totals on days with a record, zero-use days included"}
     input: {}
     expected: {days_missing: 4, gap_share: 0.4, energy_recorded_kwh: 8.3, p25_kwh: 0.725, energy_filled_kwh: 2.9, energy_credited_kwh: 11.2}
     working:
@@ -56,7 +57,7 @@ cases:
   - id: L1-06c
     status: declared
     description: Nearest rank.
-    declared: {percentile_method: "nearest rank (the smallest value with at least 25% of values at or below it)", percentile_basis: "daily totals on days with a record"}
+    declared: {percentile_method: "nearest rank (the smallest value with at least 25% of values at or below it)", percentile_basis: "daily totals on days with a record, zero-use days included"}
     input: {}
     expected: {days_missing: 4, gap_share: 0.4, energy_recorded_kwh: 8.3, p25_kwh: 0.8, energy_filled_kwh: 3.2, energy_credited_kwh: 11.5}
     working:

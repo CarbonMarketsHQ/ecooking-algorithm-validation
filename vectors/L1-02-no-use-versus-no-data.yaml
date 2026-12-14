@@ -29,6 +29,7 @@ declarations:
     meaning: How the 25th percentile is computed. See L1-06.
   - name: percentile_basis
     meaning: The values the percentile is taken over.
+    options: ["daily totals on days with a record, zero-use days included", "daily totals on days with use only"]
 parameters:
   device: D-0201
   period: {start: "2024-03-01", end: "2024-03-10", days: 10}
@@ -45,7 +46,7 @@ cases:
   - id: L1-02a
     status: declared
     description: Two zero-use days and two days without a record, with the 25th-percentile replacement.
-    declared: {gap_fill: "25th percentile", percentile_method: "linear interpolation between closest ranks (inclusive)", percentile_basis: "daily totals on days with a record, zeros included"}
+    declared: {gap_fill: "25th percentile", percentile_method: "linear interpolation between closest ranks (inclusive), as Excel PERCENTILE.INC", percentile_basis: "daily totals on days with a record, zero-use days included"}
     input: {}
     expected:
       days_with_data: 8

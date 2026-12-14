@@ -52,6 +52,7 @@ cases:
   - id: L2-08a
     status: proposal
     description: One calendar year, per device and for the fleet.
+    declared: {cap_scope: "fleet, users = operational devices × household size", leakage_option: "2% default (MECD v2.0 Option 2)"}
     input: {period: {start: "2026-01-01", end: "2026-12-31"}}
     expected:
       BE_per_mwh_t: 2.592
@@ -83,7 +84,7 @@ cases:
   - id: L2-08b
     status: proposal
     description: A period that spans two calendar years, reported by vintage.
-    declared: {vintage_allocation_of_annual_terms: "by days in each year"}
+    declared: {cap_scope: "fleet, users = operational devices × household size", leakage_option: "2% default (MECD v2.0 Option 2)", vintage_allocation_of_annual_terms: "by days in each year"}
     input:
       period: {start: "2025-10-20", end: "2026-10-19", days_by_year: {"2025": 73, "2026": 292}}
       devices_mwh_by_year:
