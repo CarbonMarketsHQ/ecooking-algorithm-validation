@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ecooking-validation"
+dynamic = ["version"]
+description = "Conformance runner for the metered electric-cooking test vectors"
+readme = "runner/README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE-CODE"]
+authors = [{ name = "CarbonMarketsHQ" }]
+dependencies = [
+    "pyyaml>=6.0",
+    "jsonschema>=4.18",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "mypy>=1.10",
+    "ruff>=0.5",
+    "types-PyYAML",
+    "types-jsonschema",
+]
+
+[project.scripts]
+ecooking-validation = "ecooking_validation.cli:main"
+
+[tool.hatch.version]
+path = "runner/ecooking_validation/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["runner/ecooking_validation"]
+
+[tool.hatch.build.targets.sdist]
+include = ["runner/", "schema/", "LICENSE-CODE", "pyproject.toml"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["runner"]
+mypy_path = "runner:runner/tests"
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+testpaths = ["runner/tests"]
+pythonpath = ["runner", "runner/tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+include = ["runner/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PT", "C4"]
+# The vectors' own wording uses the multiplication and division signs.
+ignore = ["RUF001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ecooking_validation"]
+known-local-folder = ["conftest", "echo_adapter", "wrong_adapters"]
