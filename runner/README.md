@@ -54,6 +54,9 @@ A self-test run takes four steps.
        --adapter "cmd:./my-engine --case-from-stdin" --out report.json
    ```
 
+   Add `--layer 1` or `--layer 2` where the engine handles only one step (see "Which cases
+   run").
+
 4. Render the report:
 
    ```
@@ -96,8 +99,8 @@ engine returned and the verdict.
 
 The report identifies everything the run depended on: the suite release and git commit, a
 SHA-256 over the vector files, whether the vectors differed from that commit, the runner
-version, the engine's name, version and build hash, the methodology version, the SHA-256 of
-the declarations file, the adapter, the mode and the UTC time of the run. A verifier citing a
+version, the engine's name, version and build hash, the methodology version, the layers under
+test, the SHA-256 of the declarations file, the adapter, the mode and the UTC time of the run. A verifier citing a
 result should give the case ID, the vector version and the suite release, for example
 "L1-05c, L1-05 v1.0.0, release 0.1.0".
 
@@ -148,19 +151,27 @@ that cannot be written as JSON.
 
 ## Which cases run
 
-A case is in scope when the methodology name and version in the declarations file are among
-those the case applies to. The case's `applies_to` list gives its versions where it has one,
-and the vector's `methodology.versions` otherwise. Cases out of scope are listed in the report
-and are not counted.
+A case is in scope when all three of these conditions hold:
+
+- the declarations file names the vector's methodology,
+- the declared methodology version is among those the case applies to (the case's
+  `applies_to` list where it has one, the vector's `methodology.versions` otherwise),
+- the vector's layer is among the layers under test.
+
+Many systems split the calculation between components. One turns raw meter readings into
+device energy (layer 1) and another turns device energy into emission reductions (layer 2).
+Each component can be run against its own layer with `--layer 1` or `--layer 2`. Without the
+option, both layers are under test. The report records the layers under test.
 
 An in-scope case runs only if every declaration it assumes matches the value in force. That
 value is the developer's declared value, or the value the vector settles for the methodology
 version where it settles one. A settled value overrides the developer's, and the report warns
-when the two differ. Strings must match exactly and numbers match by value.
+when the two differ. Strings must match exactly and numbers match by value. Any other JSON
+value, such as a list, must be equal in full.
 
 ## Verdicts
 
-Each in-scope case receives one verdict.
+Every case in the suite receives one verdict.
 
 | Verdict | Meaning |
 | --- | --- |
@@ -170,6 +181,7 @@ Each in-scope case receives one verdict.
 | `error` | The adapter call failed |
 | `not-applicable` | The case assumes a declaration value other than the one in force. The report names the declaration |
 | `undeclared` | The case assumes a declaration the developer did not give and the vector does not settle. The developer has to declare the value for the case to run, so the report lists it as a finding |
+| `out-of-scope` | The case belongs to another methodology, another methodology version or a layer not under test. The report gives the reason. It shows no expected values for these cases in either mode |
 
 When a case fails or has missing outputs, the runner checks the case's `detects` list, which
 records the outputs that known wrong implementations produce. If every output in an entry
@@ -191,8 +203,9 @@ string `"NaN"`.
 ## The conformance report
 
 `run` validates the report against `schema/conformance-report.schema.json` before writing it.
-Besides the identifying fields listed under "Witnessed sessions", it holds counts by verdict
-and by case status, the result of every in-scope case and the cases out of scope. It also
+Besides the identifying fields listed under "Witnessed sessions" and the layers under test,
+it holds the result of every case in the suite and counts by verdict and by case status.
+`counts.total` covers every case and `counts.in_scope` excludes the out-of-scope ones. It also
 lists the declarations that cases needed and the developer did not give (`undeclared`), and
 the declaration options not tested (`not_tested`). That last list groups the not-applicable
 cases by the declaration value they assume, so a reader can see which readings of the
@@ -202,6 +215,7 @@ value overrode.
 
 `run` exits with status 0 when every case in scope passed or was not applicable. It exits with
 status 1 when any case failed, had missing outputs, ended in an error or was undeclared.
+Out-of-scope cases never affect the status.
 Status 2 means the run could not start or the report could not be written, because the suite,
 the declarations file or the adapter specification could not be used.
 
