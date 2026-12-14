@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Declarations for a conformance run",
+  "description": "Written by the developer of the implementation under test. It names the methodology version and the build, and gives the value of every choice the test vectors ask the developer to declare. The runner selects the cases these values make applicable.",
+  "type": "object",
+  "required": ["methodology", "implementation", "declarations"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "methodology": {
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Methodology name as the vectors write it, for example MECD."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$",
+          "description": "Methodology version the implementation computes, for example 2.1."
+        }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "required": ["name", "version", "build_hash"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "build_hash": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Identifies the exact build tested, for example a git commit or a container image digest."
+        }
+      }
+    },
+    "declarations": {
+      "type": "object",
+      "description": "Declaration name to declared value. A value is compared with the value a case assumes: strings exactly, numbers by value. null means not declared.",
+      "additionalProperties": {
+        "description": "Usually a string or a number, as the cases write it. Any JSON value is accepted."
+      }
+    },
+    "guide": {
+      "type": "object",
+      "description": "Written by declarations-template for reference. The runner ignores it."
+    }
+  }
+}
