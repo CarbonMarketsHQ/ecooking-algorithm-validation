@@ -208,7 +208,7 @@ it holds the result of every case in the suite and counts by verdict and by case
 `counts.total` covers every case and `counts.in_scope` excludes the out-of-scope ones. It also
 lists the declarations that cases needed and the developer did not give (`undeclared`), and
 the declaration options not tested (`not_tested`). That last list groups the not-applicable
-cases by the declaration value they assume, so a reader can see which readings of the
+cases by the declaration value they assume, so a reader can see which interpretations of the
 methodology the run did not exercise. `warnings` records declared names that no vector uses,
 declared values outside the options the vectors list, and declared values that a settled
 value overrode.

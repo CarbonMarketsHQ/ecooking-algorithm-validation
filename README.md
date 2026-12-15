@@ -7,11 +7,10 @@ readings into energy used, and the energy into emission reductions. Gold Standar
 for metered cooking devices (MECD, versions 2.0 and 2.1) asks the verifier to validate that
 software, but does not say what to look at, how to test it or what counts as a pass.
 
-This package is one way to do it. It has test cases whose answers were worked out by hand from
-the methodology, a small program that runs those cases against your software and checks the
+This package is one way to do it. It has test cases whose answers were worked out by hand, a small program that runs those cases against your software and checks the
 answers, a checklist that covers the whole chain from the meter to the registry, and a
-step-by-step procedure for the verifier. It is independent of Gold Standard: its pass marks and
-procedure values are proposals, and no crediting programme has adopted them yet.
+step-by-step procedure for the verifier. It is independent of Gold Standard: its pass marks,
+sample sizes and re-test rules are proposals, and no crediting programme has adopted them yet.
 
 You do not need to install anything to read the checklist and the procedure. Start with the
 video above, then the [package document](doc/package.md).
@@ -28,7 +27,7 @@ video above, then the [package document](doc/package.md).
 
 | Folder | What it holds |
 |---|---|
-| [`vectors/`](vectors/) | The test cases: 17 test vectors, each covering one rule of the methodology, with 44 cases between them. Each case gives the inputs, the expected outputs and the hand calculation behind them. |
+| [`vectors/`](vectors/) | The test cases: 17 test vectors, each covering one rule, with 44 cases between them. Each case gives the inputs, the expected outputs and the hand calculation behind them. |
 | [`runner/`](runner/) | The runner, a command-line program that sends each case to your software and writes a test report (the conformance report). |
 | [`checklist/`](checklist/) | 36 requirements from the meter to the registry, each with the evidence to ask for, a test and a proposed pass mark. |
 | [`procedure/`](procedure/) | Five steps for the verifier, with proposed values for the pass mark, the sample size and when to re-test. |
@@ -55,14 +54,14 @@ Four terms come up throughout:
    document that can change the credited quantity.
 2. **Run the test cases:** the developer runs them first and hands over the report. The verifier
    then runs them again, or watches them run, in witnessed mode, where the expected answers stay
-   hidden unless a case fails. It also adds fresh cases with new inputs the developer has not
-   seen.
+   hidden unless a case fails. The verifier also adds fresh cases with new inputs the developer
+   has not seen.
 3. **Replay:** recalculate a random sample of devices from their raw data, independently of the
    developer's software. The package proposes 60 devices.
 4. **Decide:** compare the results with the pass mark, and grade each stage of the chain
    against the checklist.
-5. **Re-test on change:** check what changed during the period and that each change was
-   re-tested.
+5. **Re-test on change:** check what changed during the monitoring period and that each change
+   was re-tested.
 
 The [package document](doc/package.md) explains each step and the reasoning behind the
 proposed values.
@@ -91,14 +90,15 @@ python -m ecooking_validation report demo-report.json --format md > demo-report.
 
 The sample script computes nothing. It answers each case from the expected outputs, and on one
 case it makes a common mistake on purpose: it adds up every hourly meter reading without
-checking the stove's maximum power. The sample choices leave one declaration blank and take one
-interpretation where MECD allows two, so the run shows five of the seven verdicts.
+checking the stove's maximum power. The sample choices are for MECD v2.1. They leave one
+declaration blank and take one interpretation where MECD allows two, so the run shows five of
+the seven possible verdicts, which are listed below.
 
 ![A demo run: the terminal summary and the conformance report](doc/images/demo-run.png)
 
 The report names the mistake, because the test case records what that wrong calculation
 produces. It also lists the declaration still to be made. Of the 44 cases, 42 apply to MECD
-v2.1 and two apply only to v2.0, so the summary counts them as out of scope. The `run` command
+v2.1. The two that apply only to v2.0 are counted as out of scope. The `run` command
 ends with exit status 1, which tells automated checks that something failed. `demo-report.md`
 holds the full report, with a line for every case. To run the demo again, delete `demo-cases/`
 first.
@@ -144,8 +144,8 @@ run, every verdict and the report format.
 
 Every expected output was worked out by hand, from the methodology or, for the two cases marked
 `proposal`, from a requirement the package proposes. None was taken from software. A case is
-marked `fixed` when the methodology fixes the answer and `declared` when the answer depends on
-a declaration. A case that applies to only one version of MECD says so.
+marked `fixed` when the methodology sets a single answer and `declared` when the answer depends
+on a declaration. A case that applies to only one version of MECD says so.
 
 To catch arithmetic slips, a check script (`build/check_vectors.py`) re-checks every line of
 the hand calculations and confirms that each expected output matches its working. It checks
@@ -154,10 +154,10 @@ welcome.
 
 ## Status
 
-Release 1.0.0, for MECD v2.0 and v2.1. The pass marks and procedure values are proposals for
-consultation, and no crediting programme has adopted them yet. Gold Standard's requirements
-for digital MRV solutions are cited from the draft put to public consultation on 22 October
-2026, which is not adopted.
+Release 1.0.0, for MECD v2.0 and v2.1. The pass marks, sample sizes and re-test rules are
+proposals for consultation, and no crediting programme has adopted them yet. Where the package
+cites Gold Standard's requirements for digital MRV solutions, it refers to the draft put to
+public consultation on 22 October 2026, which has not been adopted.
 
 ## Building the document and website
 
