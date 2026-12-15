@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Walkthrough video with subtitles and narration transcript (`doc/video/`).
+- README rewritten for developers, verifiers and programmes, with a demo run (`examples/demo/`).
+- Package document edited for readability: plainer executive summary, the two calculation steps named layer 1 and layer 2 throughout, and clause interpretations no longer called readings.
 
 ## 1.0.0, December 2026
 

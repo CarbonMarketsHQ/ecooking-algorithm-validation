@@ -102,7 +102,7 @@ SHA-256 over the vector files, whether the vectors differed from that commit, th
 version, the engine's name, version and build hash, the methodology version, the layers under
 test, the SHA-256 of the declarations file, the adapter, the mode and the UTC time of the run. A verifier citing a
 result should give the case ID, the vector version and the suite release, for example
-"L1-05c, L1-05 v1.0.0, release 0.1.0".
+"L1-05c, L1-05 v1.0.0, release 1.0.0".
 
 An engine could be tuned to recognise the published inputs. The README at the root of the
 repository explains how a verifier draws fresh instances of a vector with its own seed. The
