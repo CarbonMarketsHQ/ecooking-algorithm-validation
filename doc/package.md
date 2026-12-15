@@ -3,6 +3,8 @@ title: "Validating metered electric-cooking calculations"
 subtitle: "A method for VVBs, with test vectors for MECD v2.0 and v2.1"
 audience: "For project developers, dMRV providers, verifiers (VVBs) and crediting programmes"
 status: "Version 1.0, December 2026"
+repository: "https://github.com/CarbonMarketsHQ/ecooking-algorithm-validation"
+video: "https://youtu.be/XdtgzHzi5LY"
 ---
 
 # Executive summary
@@ -231,7 +233,7 @@ The 11 drafting questions still open after v2.1 are for Gold Standard. A VVB tha
 
 # 8. Versions, licence and custody
 
-The source files are kept in a repository with numbered releases. The document, the website and the runner are built from a release, so a VVB citing vector L1-05 can state the release it ran. A vector is never changed in place: a correction produces a new version of the vector and a new release, with the change recorded in the changelog.
+The source files are kept in a public repository with numbered releases, at https://github.com/CarbonMarketsHQ/ecooking-algorithm-validation, and a two-minute walkthrough video is at https://youtu.be/XdtgzHzi5LY. The document, the website and the runner are built from a release, so a VVB citing vector L1-05 can state the release it ran. A vector is never changed in place: a correction produces a new version of the vector and a new release, with the change recorded in the changelog.
 
 The text, checklist, procedure and vectors are offered under Creative Commons Attribution 4.0, and the code under MIT. CarbonMarketsHQ maintains the package. Because CarbonMarketsHQ also develops software that can be tested against it, changes to expected outputs and to the proposed pass marks are decided by a review group that includes a crediting programme or VVB, and developers. A new or corrected expected output needs two independent hand calculations, at least one of them by someone outside CarbonMarketsHQ. The repository can move to a neutral custodian when one is agreed.
 

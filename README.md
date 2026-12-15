@@ -2,7 +2,7 @@
 
 # Validating metered electric-cooking calculations
 
-[![Watch the two-minute walkthrough](doc/images/walkthrough-poster.png)](doc/video/walkthrough.mp4)
+[![Watch the two-minute walkthrough](doc/images/walkthrough-poster.png)](https://youtu.be/XdtgzHzi5LY)
 
 Electric cookstoves that meter their own use can earn carbon credits. Software turns the meter
 readings into energy used, and the energy into emission reductions. Gold Standard's methodology

@@ -420,7 +420,11 @@ def build_docx(meta, blocks, template, out):
     font(tp.add_run(meta["title"]), 26, False, color="000000")
     para(meta["subtitle"], italic=True, size=12, color="404040", after=60)
     para(meta["audience"], size=9, color="555555", after=40)
-    para(f"{meta['status']}. Package release {VERSION}.", size=9, color="555555")
+    para(f"{meta['status']}. Package release {VERSION}.", size=9, color="555555", after=40)
+    if meta.get("repository"):
+        para(f"Repository: {meta['repository']}", size=9, color="555555", after=40)
+    if meta.get("video"):
+        para(f"Walkthrough video: {meta['video']}", size=9, color="555555")
 
     for i, b in enumerate(blocks):
         kind = b[0]
@@ -564,7 +568,8 @@ def build_site(meta, blocks, out):
 
     # Method page: the whole document.
     parts, sec = [f"<h1>{h(meta['title'])}</h1><p class=\"sub\">{h(meta['subtitle'])}</p>"
-                  f"<p class=\"note\">{h(meta['audience'])}. {h(meta['status'])}.</p>"], 0
+                  f"<p class=\"note\">{h(meta['audience'])}. {h(meta['status'])}.</p>"
+                  + (f"<p class=\"note\"><a href=\"{h(meta['repository'])}\">Repository</a> · <a href=\"{h(meta['video'])}\">Walkthrough video</a></p>" if meta.get("repository") and meta.get("video") else "")], 0
     for b in blocks:
         if b[0] == "h1":
             m = re.match(r"^(\d+)\.", b[1]); anchor = f"sec-{m.group(1)}" if m else re.sub(r"\W+", "-", b[1].lower()).strip("-")
