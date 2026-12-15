@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Walkthrough video with subtitles and narration transcript (`doc/video/`).
+
 ## 1.0.0, December 2026
 
 First release. Built on the study's final report (version 1.3, published by MECS on

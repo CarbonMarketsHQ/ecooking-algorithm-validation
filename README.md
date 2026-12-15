@@ -23,7 +23,8 @@ specify:
   threshold, production sample, treatment of failed cases and re-test triggers;
 - `demonstration/`: a recomputation of the GS11817 result from its public record, and a run of
   the vectors against the open-source MECD v2.0 implementation;
-- `doc/`: the source of the package document, built with the website from the files above.
+- `doc/`: the source of the package document, built with the website from the files above, and
+  a walkthrough video.
 
 ## Status
 
@@ -31,6 +32,13 @@ Release 1.0.0. The checklist's acceptance criteria and the procedure's parameter
 for consultation. No crediting programme has adopted them. Gold Standard's requirements for
 digital MRV solutions are cited from the draft put to public consultation on 22 October 2026,
 which is not adopted.
+
+## Walkthrough video
+
+`doc/video/walkthrough.mp4` (2 minutes 25 seconds, subtitles burned in) explains what the package
+is, why it exists, how to use it and how to read the results, for readers who will not run it
+themselves. The subtitles are also in `doc/video/walkthrough.srt` and the narration in
+`doc/video/transcript.md`.
 
 ## Using the vectors
 

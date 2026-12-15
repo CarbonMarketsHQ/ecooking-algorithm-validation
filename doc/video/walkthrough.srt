@@ -1,0 +1,227 @@
+1
+00:00:03,067 --> 00:00:05,667
+When an electric stove's meter readings become
+
+2
+00:00:05,667 --> 00:00:08,800
+carbon credits, software does the maths.
+
+3
+00:00:08,800 --> 00:00:11,667
+Methodologies ask verifiers to check that
+
+4
+00:00:11,667 --> 00:00:14,600
+software, but none of them yet sets out how it
+
+5
+00:00:14,600 --> 00:00:16,167
+should be tested.
+
+6
+00:00:16,433 --> 00:00:18,700
+This package proposes a way:
+
+7
+00:00:18,700 --> 00:00:20,933
+an open set of test cases,
+
+8
+00:00:20,933 --> 00:00:23,800
+a checklist and a procedure that any verifier
+
+9
+00:00:23,800 --> 00:00:25,733
+or developer can use.
+
+10
+00:00:26,000 --> 00:00:29,167
+Real projects show where the hard part sits:
+
+11
+00:00:29,167 --> 00:00:30,800
+before the equations.
+
+12
+00:00:30,800 --> 00:00:33,267
+A reading above what a stove can draw.
+
+13
+00:00:33,267 --> 00:00:34,800
+A day with no data.
+
+14
+00:00:34,800 --> 00:00:37,567
+The same row counted twice.
+
+15
+00:00:37,567 --> 00:00:40,100
+Checking the formulas alone would miss every
+
+16
+00:00:40,100 --> 00:00:41,533
+one of them.
+
+17
+00:00:42,100 --> 00:00:43,900
+There are four parts.
+
+18
+00:00:43,900 --> 00:00:46,300
+A checklist of 36 requirements,
+
+19
+00:00:46,300 --> 00:00:48,600
+from the device to the registry.
+
+20
+00:00:48,600 --> 00:00:52,200
+44 test cases, each worked out by hand from
+
+21
+00:00:52,200 --> 00:00:53,533
+the methodology.
+
+22
+00:00:53,533 --> 00:00:56,267
+A runner that plugs into any system.
+
+23
+00:00:56,267 --> 00:00:59,167
+And a five-step procedure for the verifier.
+
+24
+00:00:59,800 --> 00:01:02,100
+Using it takes three steps.
+
+25
+00:01:02,100 --> 00:01:04,533
+First, write down your choices.
+
+26
+00:01:04,533 --> 00:01:06,700
+Where the rules can be read two ways,
+
+27
+00:01:06,700 --> 00:01:09,667
+you declare which reading your system follows.
+
+28
+00:01:09,667 --> 00:01:12,300
+Second, connect your system with a small
+
+29
+00:01:12,300 --> 00:01:13,167
+adapter.
+
+30
+00:01:13,167 --> 00:01:15,900
+It passes each test case in and the answer
+
+31
+00:01:15,900 --> 00:01:19,467
+back out, so your source code stays private.
+
+32
+00:01:19,467 --> 00:01:21,700
+Third, run the suite.
+
+33
+00:01:23,200 --> 00:01:25,267
+You get a conformance report.
+
+34
+00:01:25,267 --> 00:01:26,767
+It names the suite release,
+
+35
+00:01:26,767 --> 00:01:29,200
+your software build and your declarations,
+
+36
+00:01:29,200 --> 00:01:31,567
+and gives every case a verdict:
+
+37
+00:01:31,567 --> 00:01:35,533
+passed, failed, not applicable or undeclared.
+
+38
+00:01:36,233 --> 00:01:38,133
+Then read it.
+
+39
+00:01:38,133 --> 00:01:40,233
+When a case fails and your answer matches a
+
+40
+00:01:40,233 --> 00:01:42,933
+known mistake, such as adding up readings
+
+41
+00:01:42,933 --> 00:01:44,933
+without checking the stove's limit,
+
+42
+00:01:44,933 --> 00:01:47,367
+the report names that mistake.
+
+43
+00:01:47,433 --> 00:01:50,767
+Undeclared means a choice you still have to
+
+44
+00:01:50,767 --> 00:01:50,800
+make.
+
+45
+00:01:50,800 --> 00:01:53,500
+Not applicable means the case tests a reading
+
+46
+00:01:53,500 --> 00:01:55,133
+you didn't choose.
+
+47
+00:01:55,400 --> 00:01:57,700
+Then the verifier takes over.
+
+48
+00:01:57,700 --> 00:02:00,267
+It repeats the run with the answers hidden,
+
+49
+00:02:00,267 --> 00:02:02,267
+adds fresh cases you haven't seen,
+
+50
+00:02:02,267 --> 00:02:05,000
+and recalculates a sample of real devices from
+
+51
+00:02:05,000 --> 00:02:07,067
+their raw readings.
+
+52
+00:02:07,700 --> 00:02:10,867
+One shared, open test, so a calculation
+
+53
+00:02:10,867 --> 00:02:13,800
+checked once can be trusted by every verifier
+
+54
+00:02:13,800 --> 00:02:15,000
+and registry.
+
+55
+00:02:15,000 --> 00:02:17,233
+It's offered to crediting programmes as a
+
+56
+00:02:17,233 --> 00:02:19,667
+proposal, prepared for Loughborough University
+
+57
+00:02:19,667 --> 00:02:21,967
+under the MECS programme.
