@@ -1,3 +1,5 @@
+<img src="doc/images/opencook-mark.svg" alt="OpenCook" width="72">
+
 # Validating metered electric-cooking calculations
 
 [![Watch the two-minute walkthrough](doc/images/walkthrough-poster.png)](doc/video/walkthrough.mp4)
