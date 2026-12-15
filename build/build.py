@@ -211,16 +211,37 @@ def t_gs_consultation():
                 note="Source: Gold Standard (2026f), draft for public consultation of 22 October 2026, not adopted. Clause numbers as in that version.")
 
 
-TABLES = {"levels": t_levels, "checklist": t_checklist, "vectors": t_vectors, "open-questions": t_open_questions,
+def t_vectors_short():
+    header = ["Vector", "What it tests", "Basis", "Cases"]
+    rows = [[v["id"], v["title"], BASIS[v["basis"]], str(len(v["cases"]))] for v in VECTORS]
+    return dict(cap="The 17 test vectors", header=header, rows=rows, widths=[0.55, 3.3, 1.15, 0.45], size=8,
+                note="L1: raw meter readings to device energy. L2: device energy to emission reductions. Documented failure: the vector reproduces an error recorded in the GS11817 verification. Every vector applies to MECD v2.0 and v2.1.")
+
+
+def t_checklist_binding():
+    header = ["Row", "Requirement", "Status", "Basis"]
+    rows = [[str(r["row"]), r["requirement"], r["status"], r["clause"].replace("MECD v2.0 ", "MECD ")]
+            for r in CHECKLIST if r["status"] != "Proposed"]
+    return dict(cap="The six checklist rows that bind under MECD or a programme condition", header=header, rows=rows,
+                widths=[0.35, 3.6, 0.9, 1.5], size=8,
+                note="The other 30 rows are the study's proposals. All 36 rows, with the evidence, test and proposed acceptance criterion for each, are in checklist/checklist.yaml and in the final report, Table 17.")
+
+
+TABLES = {"vectors-short": t_vectors_short, "checklist-binding": t_checklist_binding, "levels": t_levels, "checklist": t_checklist, "vectors": t_vectors, "open-questions": t_open_questions,
           "procedure-steps": t_procedure_steps, "procedure-parameters": t_procedure_parameters, "gs11817": t_gs11817,
           "evidence": t_evidence, "gs11817-checklist": t_gs11817_checklist, "layer1-boundary": t_layer1_boundary, "gs-consultation": t_gs_consultation}
 ANNEX_TABLES = {"evidence": "A1", "gs11817-checklist": "B1"}
+
+
+CITED_TEXT = ""  # the document's text, set by parse(): the reference list holds only the sources it cites
 
 
 def references():
     seen = []
     for key, s in SOURCES.items():
         if key.startswith("VERIFIER-INTERVIEW"):
+            continue
+        if CITED_TEXT and s.get("cite") and s["cite"] not in CITED_TEXT:
             continue
         ref = s["citation"]
         if s.get("url"):
@@ -232,8 +253,11 @@ def references():
 # ---------------------------------------------------------------- markdown source
 
 def parse(md):
+    global CITED_TEXT
     _, fm, body = md.split("---", 2)
     meta = yaml.safe_load(fm)
+    if meta:
+        CITED_TEXT = body
     blocks, buf, items = [], [], None
 
     def flush():
@@ -247,6 +271,15 @@ def parse(md):
 
     for line in body.splitlines():
         s = line.rstrip()
+        if s.startswith("|") and blocks and blocks[-1][0] == "dir" and blocks[-1][1] == "mdtable" and not buf and items is None:
+            cells = [c.strip().replace("<br>", "\n") for c in s.strip().strip("|").split("|")]
+            if not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                blocks[-1][3].append(cells)
+            continue
+        if s.startswith("::: mdtable "):
+            flush()
+            blocks.append(("dir", "mdtable", s[len("::: mdtable "):], []))
+            continue
         if s.startswith("::: "):
             flush()
             parts = s[4:].split(" ", 1)
@@ -270,16 +303,44 @@ def parse(md):
     return meta, blocks
 
 
+def md_spec(b):
+    """A table written in the document as Markdown: '::: mdtable widths | caption | note', then pipe rows."""
+    parts = [x.strip() for x in b[2].split(" | ")]
+    unnumbered = parts[0].startswith("u:")  # 'u:' before the widths: a table without a number
+    widths = [float(x) for x in parts[0].removeprefix("u:").split(",")]
+    rows = b[3]
+    return dict(cap=parts[1] if len(parts) > 1 else "", header=rows[0], rows=rows[1:], widths=widths, size=8,
+                note=parts[2] if len(parts) > 2 else None, unnumbered=unnumbered)
+
+
+def table_key(b):
+    return "md:" + b[2] if b[1] == "mdtable" else b[2]
+
+
+def table_spec(b):
+    return md_spec(b) if b[1] == "mdtable" else TABLES[b[2]]()
+
+
 def number_tables(blocks):
     n, nums = 0, {}
     for b in blocks:
-        if b[0] == "dir" and b[1] == "table":
-            if b[2] in ANNEX_TABLES:
+        if b[0] == "dir" and b[1] in ("table", "mdtable"):
+            if b[1] == "table" and b[2] in ANNEX_TABLES:
                 nums[b[2]] = ANNEX_TABLES[b[2]]
+            elif b[1] == "mdtable" and b[2].startswith("u:"):
+                nums[table_key(b)] = ""
             else:
                 n += 1
-                nums[b[2]] = str(n)
+                nums[table_key(b)] = str(n)
     return nums
+
+
+LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+
+
+def plain_links(s):
+    """Markdown links as plain text, for the Word file: the text, then the address in brackets."""
+    return LINK.sub(lambda m: f"{m.group(1)} ({m.group(2)})" if m.group(2).startswith("http") else m.group(1), s)
 
 
 # ---------------------------------------------------------------- Word document
@@ -433,15 +494,16 @@ def build_docx(meta, blocks, template, out):
         elif kind == "h2":
             heading(b[1], 2)
         elif kind == "p":
-            para(b[1])
+            para(plain_links(b[1]))
         elif kind == "ul":
             for k, it in enumerate(b[1]):
-                bullet(it, k == len(b[1]) - 1)
+                bullet(plain_links(it), k == len(b[1]) - 1)
         elif kind == "dir":
             name, arg = b[1], b[2]
-            if name == "table":
-                spec = TABLES[arg]()
-                table(f"Table {nums[arg]} {spec['cap']}", spec["header"], spec["rows"], spec["widths"], spec["size"], spec.get("note"), spec.get("shade", ()))
+            if name in ("table", "mdtable"):
+                spec = table_spec(b)
+                table((f"Table {nums[table_key(b)]} " if nums[table_key(b)] else "") + plain_links(spec['cap']), spec["header"], [[plain_links(c) for c in r] for r in spec["rows"]],
+                      spec["widths"], spec["size"], plain_links(spec["note"]) if spec.get("note") else None, spec.get("shade", ()))
             elif name == "include":
                 path = ROOT / arg
                 if path.exists():
@@ -453,6 +515,10 @@ def build_docx(meta, blocks, template, out):
                         elif ib[0] == "h2": heading(ib[1], 2)
                 else:
                     para(f"[Pending: {arg}]")
+            elif name == "box":
+                title, _, text = arg.partition(" | ")
+                para(title.strip(), after=60, bold=True, keep_next=True)
+                para(plain_links(text.strip()))
             elif name == "references":
                 for r in references():
                     p = para(r, after=50, size=8.5)
@@ -528,7 +594,8 @@ def h(s):
 
 
 def inline(s):
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", h(s))
+    out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", h(s))
+    return LINK.sub(lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', out)
 
 
 def page(title, body, depth=0):
@@ -582,8 +649,8 @@ def build_site(meta, blocks, out):
             parts.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + "</ul>")
         elif b[0] == "dir":
             name, arg = b[1], b[2]
-            if name == "table":
-                parts.append(vector_link_cells(html_table(TABLES[arg](), f"Table {nums[arg]}"), 0))
+            if name in ("table", "mdtable"):
+                parts.append(vector_link_cells(html_table(table_spec(b), f"Table {nums[table_key(b)]}" if nums[table_key(b)] else None), 0))
             elif name == "include":
                 path = ROOT / arg
                 if path.exists():
@@ -594,6 +661,9 @@ def build_site(meta, blocks, out):
                         elif ib[0] == "h2": parts.append(f"<h3>{h(ib[1])}</h3>")
                 else:
                     parts.append(f"<p>[Pending: {h(arg)}]</p>")
+            elif name == "box":
+                title, _, text = arg.partition(" | ")
+                parts.append(f"<aside class=\"box\"><p><strong>{h(title.strip())}</strong></p><p>{inline(text.strip())}</p></aside>")
             elif name == "references":
                 parts.append("<ul>" + "".join(f"<li>{h(r)}</li>" for r in references()) + "</ul>")
             elif name == "vectors-full":

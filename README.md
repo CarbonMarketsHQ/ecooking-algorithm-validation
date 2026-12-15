@@ -15,7 +15,8 @@ step-by-step procedure for the verifier. It is independent of Gold Standard: its
 sample sizes and re-test rules are proposals, and no crediting programme has adopted them yet.
 
 You do not need to install anything to read the checklist and the procedure. Start with the
-video above, then the [package document](doc/package.md).
+video above, then the package document: a ten-page
+[PDF](doc/validating-metered-electric-cooking-calculations.pdf), or the [same text on GitHub](doc/package.md).
 
 ## Who it is for
 
@@ -23,7 +24,7 @@ video above, then the [package document](doc/package.md).
 |---|---|
 | A project developer or digital MRV (dMRV) provider | Test your calculation before a verification, see where the methodology leaves you a choice, and give the verifier a test report. |
 | A verifier (VVB) | Run the test cases yourself with the expected answers kept back, recalculate a sample of devices from their raw data, and grade the system against the checklist. |
-| A crediting programme or standard setter | Use a ready-made test for algorithm validation, and see the [11 points where MECD v2.1 can still be interpreted two ways](doc/package.md#43-what-the-vectors-show-about-mecd). |
+| A crediting programme or standard setter | Use a ready-made test for algorithm validation, and see the [11 points where MECD v2.1 can still be interpreted two ways](doc/package.md#42-where-mecd-can-be-read-more-than-one-way). |
 
 ## What is in the package
 
@@ -169,10 +170,13 @@ Only needed if you want to regenerate the Word document and the website yourself
 pip install pyyaml jsonschema python-docx
 python build/check_vectors.py      # checks the file structure and re-checks the arithmetic
 python build/build.py              # writes dist/ecooking-algorithm-validation.docx and dist/site/
+pip install weasyprint
+python build/build_pdf.py          # writes the designed PDF to dist/
 ```
 
-The Word document and the website are built from the same source files, so their clause
-references always agree.
+The Word document, the website and the PDF are built from the same source files, so their clause
+references always agree. The PDF uses the design of the study's final report (`build/design/`,
+fonts under the SIL Open Font License).
 
 ## Versions, citing and contributing
 

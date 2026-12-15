@@ -1,0 +1,23 @@
+/* Additions to the final report's design (report.css) for the package document, which is short: sections run on
+   without page breaks, under a rule, with a smaller number than a report chapter's. */
+
+.cv-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.cv-mark { width: 12mm; height: 12mm; margin-top: -2mm; }
+.cover .cv-title { margin-top: 40mm; }
+.cv-auth { font-weight: 400; color: var(--ink-2); width: 150mm; }
+
+.main { }
+section.sec { margin-top: 16pt; padding-top: 11pt; border-top: 0.9pt solid var(--ink); }
+section.sec.first { margin-top: 0; padding-top: 0; border-top: none; }
+section.sec .opener { margin: 0 0 9pt 0; }
+section.sec .op-num { font-size: 38pt; line-height: 34pt; padding-right: 12pt; }
+section.sec .opener h1 { font-size: 21pt; line-height: 25pt; padding-top: 3pt; }
+section.sec .opener.front h1 { font-size: 27pt; line-height: 31pt; padding-top: 0; }
+section.sec h2 { margin-top: 13pt; font-size: 14pt; line-height: 17pt; }
+section.sec h2 .hn { font-size: 12.5pt; margin-right: 8pt; }
+
+table.t tr.req td { background: var(--tint); }
+table.t td ul > li { padding-left: 8pt; }
+.references { columns: 2; column-gap: 7mm; }
+a.url { word-break: break-all; }
+.table-block.keep { break-inside: avoid; }

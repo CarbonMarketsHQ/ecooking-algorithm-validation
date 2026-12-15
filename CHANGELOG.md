@@ -5,6 +5,7 @@
 - Walkthrough video with subtitles and narration transcript (`doc/video/`), carrying the OpenCook mark.
 - README rewritten for developers, verifiers and programmes, with a demo run (`examples/demo/`).
 - Package document links the repository and the walkthrough video on YouTube.
+- Package document cut from 44 pages to ten, after an independent review: the procedure is described once, the checklist, vector and drafting-question tables are shortened, and the full checklist, evidence package and vector specifications are left to the source files and the final report. A designed PDF in the final report's design is built by `build/build_pdf.py` and kept in `doc/`.
 - Package document edited for readability: plainer executive summary, the two calculation steps named layer 1 and layer 2 throughout, and clause interpretations no longer called readings.
 
 ## 1.0.0, December 2026
