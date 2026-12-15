@@ -1,25 +1,21 @@
 # Governance
 
-## Who holds what
+## Keeping the test independent
 
-The copyright in this package belongs to Loughborough University, for which CarbonMarketsHQ
-prepared it under the Modern Energy Cooking Services (MECS) programme. CarbonMarketsHQ maintains
-the repository.
-
-CarbonMarketsHQ also develops dMRV software that will be tested against this package. To keep
-the tests independent of any system they test, two things are not decided by CarbonMarketsHQ
-alone.
+CarbonMarketsHQ maintains this repository and also develops dMRV software that can be tested
+against it. So that the test stays independent of any system it tests, two things are not
+decided by the maintainer alone.
 
 - **Expected outputs:** a new or corrected expected output needs two independent hand
   calculations, or one hand calculation and a crediting programme's published calculation
   tool, at least one of them by someone outside CarbonMarketsHQ. An expected output is never
   taken from running an implementation.
-- **Pass marks and procedure parameters:** changes to the acceptance threshold, the production
-  sample, the treatment of failed cases and the re-test triggers are decided by a steering group
-  with MECS, a crediting programme or VVB, and developers.
+- **Pass marks and procedure values:** changes to the acceptance threshold, the production
+  sample, the treatment of failed cases and the re-test triggers are decided by a review group
+  that includes a crediting programme or verifier, and developers.
 
-Until the steering group is formed, such changes are proposed as pull requests and held open
-for its review.
+Until the review group is formed, such changes are proposed as pull requests and held open for
+its review.
 
 ## Changes
 

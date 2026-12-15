@@ -1,0 +1,32 @@
+{
+  "methodology": {
+    "name": "MECD",
+    "version": "2.1"
+  },
+  "implementation": {
+    "name": "demo-engine",
+    "version": "0.1.0",
+    "build_hash": "demo"
+  },
+  "declarations": {
+    "annual_scaling": "scaled by D ÷ 365",
+    "cap_scope": "fleet, users = operational devices × household size",
+    "ceiling_rule": "greater than the ceiling",
+    "cohort_reading": "cumulative cohort, five years from commissioning (text)",
+    "daily_ceiling_kwh": 48,
+    "duplicate_rule": "identical records collapse to one; empty records add nothing; conflicting values are an exception and the day counts as missing until resolved",
+    "flagged_day_treatment": "treated as missing data, so the gap rule applies",
+    "gap_fill": "25th percentile",
+    "hourly_ceiling_wh": 2000,
+    "investigation_threshold": "share of flagged readings greater than 1%",
+    "leakage_option": "de minimis (MECD v2.0 Option 1)",
+    "mpe_reading": "activity emissions only",
+    "percentile_basis": null,
+    "percentile_method": "linear interpolation between closest ranks (inclusive), as Excel PERCENTILE.INC",
+    "possible_data_start": "registration date of the end user",
+    "possible_data_unit": "device-days",
+    "start_rule": "registration date of the end user, inclusive",
+    "users_count": "devices included in the calculation",
+    "vintage_allocation_of_annual_terms": "by days in each year"
+  }
+}

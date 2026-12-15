@@ -1,7 +1,7 @@
 # Walkthrough video: narration
 
-The narration of `walkthrough.mp4` (2 minutes 25 seconds), by section. The video's subtitles are
-in `walkthrough.srt`.
+The narration of `walkthrough.mp4` (2 minutes 22 seconds), by section. The subtitles are in
+`walkthrough.srt`.
 
 ## What it is
 
@@ -43,4 +43,4 @@ Then the verifier takes over. It repeats the run with the answers hidden, adds f
 
 ## Closing
 
-One shared, open test, so a calculation checked once can be trusted by every verifier and registry. It's offered to crediting programmes as a proposal, prepared for Loughborough University under the MECS programme.
+One shared, open test, so a calculation checked once can be trusted by every verifier, registry and standard.

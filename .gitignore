@@ -7,3 +7,8 @@ __pycache__/
 .ruff_cache/
 .venv/
 *.egg-info/
+
+# demo run output
+demo-cases/
+demo-report.json
+demo-report.md

@@ -307,7 +307,7 @@ def build_docx(meta, blocks, template, out):
     else:
         d = docx.Document()
     d.core_properties.title = meta["title"]
-    d.core_properties.author = "CarbonMarketsHQ for Loughborough University"
+    d.core_properties.author = "CarbonMarketsHQ"
     d.core_properties.last_modified_by = ""
     sec = d.sections[0]
     sec.page_width, sec.page_height = Inches(8.27), Inches(11.69)
@@ -419,7 +419,7 @@ def build_docx(meta, blocks, template, out):
     tp = d.add_paragraph(style="Title")
     font(tp.add_run(meta["title"]), 26, False, color="000000")
     para(meta["subtitle"], italic=True, size=12, color="404040", after=60)
-    para(meta["prepared"], size=9, color="555555", after=40)
+    para(meta["audience"], size=9, color="555555", after=40)
     para(f"{meta['status']}. Package release {VERSION}.", size=9, color="555555")
 
     for i, b in enumerate(blocks):
@@ -536,7 +536,7 @@ def page(title, body, depth=0):
             f"<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{h(title)}</title>"
             f"<link rel=\"stylesheet\" href=\"{up}style.css\"></head><body>"
             f"<header class=\"site\"><nav>{nav}</nav></header><main>{body}</main>"
-            f"<footer class=\"site\"><main>Package release {h(VERSION)}. Copyright Loughborough University. Text and data CC BY 4.0, scripts MIT, maintained by CarbonMarketsHQ. "
+            f"<footer class=\"site\"><main>Package release {h(VERSION)}. Text and data CC BY 4.0, code MIT. Maintained by CarbonMarketsHQ. "
             f"Built from the package's source files.</main></footer></body></html>")
 
 
@@ -564,7 +564,7 @@ def build_site(meta, blocks, out):
 
     # Method page: the whole document.
     parts, sec = [f"<h1>{h(meta['title'])}</h1><p class=\"sub\">{h(meta['subtitle'])}</p>"
-                  f"<p class=\"note\">{h(meta['prepared'])}. {h(meta['status'])}.</p>"], 0
+                  f"<p class=\"note\">{h(meta['audience'])}. {h(meta['status'])}.</p>"], 0
     for b in blocks:
         if b[0] == "h1":
             m = re.match(r"^(\d+)\.", b[1]); anchor = f"sec-{m.group(1)}" if m else re.sub(r"\W+", "-", b[1].lower()).strip("-")
@@ -679,7 +679,7 @@ def build_site(meta, blocks, out):
             li.append(f"<li>{link}: {h(it['use'][0].lower() + it['use'][1:])}</li>")
         cards.append(f"<div class=\"card\"><h3>{h(a['name'])}</h3><p>{h(a['intro'])}</p><ul>{''.join(li)}</ul></div>")
     home = ("<h1>The digital value chain of an eCooking carbon credit</h1>"
-            "<p class=\"sub\">Outputs of a study for Modern Energy Cooking Services and IEC, by audience.</p>"
+            "<p class=\"sub\">What each reader can use, from the study and this package.</p>"
             f"<div class=\"cards\">{''.join(cards)}</div>"
             "<h2>For VVBs: validating the calculation</h2>"
             "<p>MECD requires the verifier to validate the software that turns meter readings into credits, without saying how. "

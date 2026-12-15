@@ -203,25 +203,13 @@ and recalculates a sample of real devices from
 their raw readings.
 
 52
-00:02:07,700 --> 00:02:10,867
+00:02:07,700 --> 00:02:10,900
 One shared, open test, so a calculation
 
 53
-00:02:10,867 --> 00:02:13,800
-checked once can be trusted by every verifier
+00:02:10,900 --> 00:02:14,167
+checked once can be trusted by every verifier,
 
 54
-00:02:13,800 --> 00:02:15,000
-and registry.
-
-55
-00:02:15,000 --> 00:02:17,233
-It's offered to crediting programmes as a
-
-56
-00:02:17,233 --> 00:02:19,667
-proposal, prepared for Loughborough University
-
-57
-00:02:19,667 --> 00:02:21,967
-under the MECS programme.
+00:02:14,167 --> 00:02:16,300
+registry and standard.
